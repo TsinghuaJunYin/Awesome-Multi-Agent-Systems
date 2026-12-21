@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>research-map</title><style>body{margin:0;color:#1f2328;font:16px/1.65 system-ui,sans-serif}main{max-width:1160px;margin:24px auto;padding:24px}h1,h2{border-bottom:1px solid #d1d9e0}a{color:#0969da}table{border-collapse:collapse;display:block;overflow:auto}th,td{border:1px solid #d1d9e0;padding:8px 12px}tr:nth-child(2n){background:#f6f8fa}</style><style>/* classic-blue-theme */
+:root{--paper-accent:#0969DA;--accent:#0969DA;--primary:#0969DA;--link:#0969DA}
+body{color:#202124;background:#fff!important}
+main{background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+h1,h2,h3,h4,strong,b{color:#202124!important}
+h1,h2,h3,h4{border:0!important;box-shadow:none!important}
+a,a:visited{color:#0969DA!important}a:hover{color:#0550AE!important}
+th{color:#202124;background:#F6F8FA}hr{display:none!important}
+.paper-figure,.paper-hero{padding:0!important;margin:38px auto 46px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.resource-navigation{padding:0!important;margin:28px 0 36px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.figure-caption{margin-top:17px!important}.figure-caption strong{color:#202124!important}
+.figure-credit{margin-top:5px!important;color:#57606A!important}
+
+
+.paper-figure{max-width:100%;padding:0;border:0;background:transparent;box-shadow:none}.figure-image{text-align:center;margin:0}.figure-image img{display:block;width:auto;height:auto;max-width:100%;max-height:540px;object-fit:contain;margin:0 auto}.figure-caption{font-size:15px;line-height:1.75;margin:17px 0 5px}.figure-credit{font-size:12px;line-height:1.6;margin:0;color:#57606a}.paper,.entry,nav,footer,.footer,blockquote{border:0!important;box-shadow:none!important}.badge,.badge b,.badge span{border:0!important;border-radius:0!important;background:transparent!important;color:#202124!important}.filter{border:0!important;border-radius:0!important;background:transparent!important;padding-left:0!important;padding-right:0!important}.notes{color:#202124!important}.paper-figure img{cursor:zoom-in}@media(max-width:700px){.figure-caption{font-size:14px}.figure-image img{max-height:440px}}
+</style><style id="paper-figure-final-text-theme">.muted,.date,.venue,p{color:#202124!important}a,a:visited,a *{color:#0969DA!important}</style></head><body><main><p><a href="README.html">返回论文目录</a></p>
+<h1 id="研究地图">研究地图</h1>
+<p>以协调机制和验证目标组织文献。多个角色名称不自动构成有效协作，更多资源也不能直接证明组织结构更好。</p>
+<table>
+<thead>
+<tr>
+  <th>研究轴</th>
+  <th>问题</th>
+  <th>代表路线</th>
+  <th>比较重点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>结构与编排</td>
+  <td>静态SOP/会话接口、离线提示/文法/图搜索、执行中路由</td>
+  <td>MetaGPT、AutoGen、Puppeteer、MASS、Grammar、GTD</td>
+  <td>先固定模块能力和优化费用，避免把搜索预算算成免费。</td>
+</tr>
+<tr>
+  <td>消息与错误传播</td>
+  <td>定向消息/意图、边缘澄清</td>
+  <td>BusMA、AgentAsk</td>
+  <td>谁能发什么信息、错误能否在下一节点前修复。</td>
+</tr>
+<tr>
+  <td>潜空间通信</td>
+  <td>训练适配器的hidden vs免训练同骨干KV</td>
+  <td>Interlat、LatentMAS</td>
+  <td>异构兼容、权重访问、表示容量和任务正确性分开。</td>
+</tr>
+<tr>
+  <td>异步执行</td>
+  <td>按推理步骤流水化下游</td>
+  <td>StreamMA</td>
+  <td>消息时间、完整时间和推算serial分母明确。</td>
+</tr>
+<tr>
+  <td>共享记忆与状态</td>
+  <td>跨角色经验池 vs轨迹选择性记忆</td>
+  <td>INMS、GMR</td>
+  <td>跨agent经验与额外检索上下文的独立贡献。</td>
+</tr>
+<tr>
+  <td>协作训练</td>
+  <td>数据合成、验证收益筛选与DPO</td>
+  <td>DITS</td>
+  <td>训练数据高回报不必然意味着更新最有用。</td>
+</tr>
+<tr>
+  <td>验证与韧性</td>
+  <td>交叉反思、超时与角色failover</td>
+  <td>MA-Mesh</td>
+  <td>任务层故障与控制层故障分开。</td>
+</tr>
+<tr>
+  <td>共识与群体行为</td>
+  <td>社会模拟、说服传播、全局一致</td>
+  <td>Generative Agents、Seed Alignment、Local/Global</td>
+  <td>行为可信、合作率、一致与真值准确互不替代。</td>
+</tr>
+<tr>
+  <td>评测边界</td>
+  <td>隐私约束、分布式排序、强单agent对照</td>
+  <td>PAC-Bench、MAS-Bench</td>
+  <td>固定模型、token/工具/信息和训练预算。</td>
+</tr>
+<tr>
+  <td>模型池与图的联合组织</td>
+  <td>选查询相关的角色内混合、角色间图或声明式实现</td>
+  <td>HieraMAS / MAS-Architect / AgentConductor</td>
+  <td>编排器与执行器分列，候选池/样本/执行反馈另计。</td>
+</tr>
+<tr>
+  <td>共享底座与状态隔离</td>
+  <td>记忆证据、引用排序、并发版本的一致性</td>
+  <td>EvoCF / ScaleMAS / Concurrency Position</td>
+  <td>记忆正确、检索相关、事务一致是三个不同条件。</td>
+</tr>
+<tr>
+  <td>协作后训练</td>
+  <td>TD集中critic、fresh rollout信赖域、共享参数角色奖励</td>
+  <td>CoLLM / TeamTR / DECOR</td>
+  <td>训练是否见全局状态、额外judge、每队总预算。</td>
+</tr>
+<tr>
+  <td>同质团队与公共信息</td>
+  <td>同模型也能因角色/任务条件得到不同动作</td>
+  <td>Theory of Scene / Zero-cost Cooperation</td>
+  <td>无通信不等无公共先验；能力强不保证愿意分享。</td>
+</tr>
+<tr>
+  <td>结构安全与博弈</td>
+  <td>安全责任分片、传播异常、互惠与不可排他收益</td>
+  <td>Architecture &amp;amp; Security / BPD / Communication Games</td>
+  <td>正常成功、安全拒绝、协作收益与个体激励同时评价。</td>
+</tr>
+<tr>
+  <td>协作证据与边界</td>
+  <td>事实是否披露、专家意见能否保留、陌生伙伴是否兼容</td>
+  <td>HiddenBench、Expertise Gap、ZSC/CFD</td>
+  <td>区分平均个体、多数团队、最强固定和逐题oracle。</td>
+</tr>
+<tr>
+  <td>科研协作</td>
+  <td>由检索到想法、摘要和可评分科学问答</td>
+  <td>VirSci、FIG-MAC、COS</td>
+  <td>记录参考语料、反馈来源、实际执行和新颖性代理。</td>
+</tr>
+<tr>
+  <td>机制诊断</td>
+  <td>消息存在、扰动与实际语义利用分层</td>
+  <td>LatentCommBench / Interlat / LatentMAS</td>
+  <td>先设单体与文本参照，再用另一题消息和随机采样控制判断。</td>
+</tr>
+<tr>
+  <td>证据保留与仲裁</td>
+  <td>事实检索、摘要交接、来源合并及冲突弃权</td>
+  <td>Evidence Handoff / CRT / AIM</td>
+  <td>检索覆盖、权限分类、选择准确、严格准确和并发一致分开。</td>
+</tr>
+<tr>
+  <td>工程组成贡献</td>
+  <td>迭代、角色、计划、日志及检索</td>
+  <td>Component Attribution / OMAC</td>
+  <td>相同模型下测单个模块作用，把搜索训练和部署费用分开。</td>
+</tr>
+<tr>
+  <td>运行服务</td>
+  <td>工作流DAG融合、长任务调度、未来调用缓存</td>
+  <td>HeraSys / ScaleSim / MOSAIC</td>
+  <td>模型推理、外部工具、状态预取与动作失败的端到端时间共同计。</td>
+</tr>
+<tr>
+  <td>信用归因</td>
+  <td>提示规则、轮次聚合、反事实与模型更新</td>
+  <td>TRUCE / Temporal–Structural Credit / CCPO / PrivAct</td>
+  <td>优化对象不同；代理归因、独立反事实和下游平均结果不能等同。</td>
+</tr>
+<tr>
+  <td>共享记忆治理</td>
+  <td>原始证据、冲突表面、语义撤回与权限</td>
+  <td>E-mem / StateFuse / AMU / GateMem</td>
+  <td>保留信息、表面一致、授权使用和事实正确分别验证。</td>
+</tr>
+<tr>
+  <td>多样性与筛选</td>
+  <td>同构/异构、表征相似、并行副本和视觉证据</td>
+  <td>Representation–Interaction / TIPEX / Debate with Images</td>
+  <td>多样性可能提升新颖却妨碍合作；筛选成本与错误传递须计。</td>
+</tr>
+<tr>
+  <td>训练期与部署期协作</td>
+  <td>教师造轨迹、运行修订器、部署多角色</td>
+  <td>Search-R2 / MAS-TTS / Retro-Expert</td>
+  <td>分别对照教师/微调/推理组织，训练成本不从部署账本消失。</td>
+</tr>
+<tr>
+  <td>终局验收与解释</td>
+  <td>模拟器、Lean、Z3、数值约束、调查/投票标签</td>
+  <td>Debate2Create / BFS / MAC-Reasoner / EngiAgent / CyberJurors</td>
+  <td>形式化或模拟器验收只在所建模型内成立，语言理由与现实正确性另验。</td>
+</tr>
+<tr>
+  <td>协作弃权与人机边界</td>
+  <td>在无收益时保持独立、在多轮交互中保护已有正确判断</td>
+  <td>CARL / Online Collaboration Calibration</td>
+  <td>平均收益、随机执行风险和累计规则错误不同；自治团队与人机边界研究分别标明。</td>
+</tr>
+</tbody>
+</table>
+<span hidden id="top"></span></main></body></html>

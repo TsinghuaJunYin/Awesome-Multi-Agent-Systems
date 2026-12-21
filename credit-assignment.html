@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>credit-assignment</title><style>body{margin:0;color:#1f2328;font:16px/1.65 system-ui,sans-serif}main{max-width:1160px;margin:24px auto;padding:24px}h1,h2{border-bottom:1px solid #d1d9e0}a{color:#0969da}table{border-collapse:collapse;display:block;overflow:auto}th,td{border:1px solid #d1d9e0;padding:8px 12px}tr:nth-child(2n){background:#f6f8fa}</style><style>/* classic-blue-theme */
+:root{--paper-accent:#0969DA;--accent:#0969DA;--primary:#0969DA;--link:#0969DA}
+body{color:#202124;background:#fff!important}
+main{background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+h1,h2,h3,h4,strong,b{color:#202124!important}
+h1,h2,h3,h4{border:0!important;box-shadow:none!important}
+a,a:visited{color:#0969DA!important}a:hover{color:#0550AE!important}
+th{color:#202124;background:#F6F8FA}hr{display:none!important}
+.paper-figure,.paper-hero{padding:0!important;margin:38px auto 46px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.resource-navigation{padding:0!important;margin:28px 0 36px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.figure-caption{margin-top:17px!important}.figure-caption strong{color:#202124!important}
+.figure-credit{margin-top:5px!important;color:#57606A!important}
+
+
+.paper-figure{max-width:100%;padding:0;border:0;background:transparent;box-shadow:none}.figure-image{text-align:center;margin:0}.figure-image img{display:block;width:auto;height:auto;max-width:100%;max-height:540px;object-fit:contain;margin:0 auto}.figure-caption{font-size:15px;line-height:1.75;margin:17px 0 5px}.figure-credit{font-size:12px;line-height:1.6;margin:0;color:#57606a}.paper,.entry,nav,footer,.footer,blockquote{border:0!important;box-shadow:none!important}.badge,.badge b,.badge span{border:0!important;border-radius:0!important;background:transparent!important;color:#202124!important}.filter{border:0!important;border-radius:0!important;background:transparent!important;padding-left:0!important;padding-right:0!important}.notes{color:#202124!important}.paper-figure img{cursor:zoom-in}@media(max-width:700px){.figure-caption{font-size:14px}.figure-image img{max-height:440px}}
+</style><style id="paper-figure-final-text-theme">.muted,.date,.venue,p{color:#202124!important}a,a:visited,a *{color:#0969DA!important}</style></head><body><main><p><a href="README.html">返回论文目录</a></p>
+<h1 id="信用分配编辑什么奖励谁怎样验证">信用分配：编辑什么、奖励谁、怎样验证</h1>
+<p>固定角色、优化提示、改组织图和更新模型权重是四种不同干预。先说明反馈指向哪个对象，再检查反馈来自结果、裁判代理还是独立反事实；最后把搜索、训练与部署费用分别列出。</p>
+<table>
+<thead>
+<tr>
+  <th>方法</th>
+  <th>被更新的对象</th>
+  <th>信用信号与分配方式</th>
+  <th>关键比较</th>
+  <th>证据边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="https://arxiv.org/abs/2502.02533">MASS</a></td>
+  <td>角色提示与拓扑</td>
+  <td>先局部提示，再拓扑，再全局提示</td>
+  <td>提示与拓扑分别消融</td>
+  <td>离线搜索成本进入训练/设计账本，不能当部署免费。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/wu26bp.html">TRUCE</a></td>
+  <td>固定结构中的提示规则单元</td>
+  <td>逐段轨迹LLM归因→规则增删改→跨题聚合</td>
+  <td>GPT组任务63.36→69.00；Qwen MBPP92.30→91.00</td>
+  <td>文字credit是代理；235B/GPT4o优化器的能力和费用另计。</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2605.30227">Temporal–Structural Credit</a></td>
+  <td>跨轮角色提示与逐轮聚合提示</td>
+  <td>状态瓶颈分时间、stationary role分结构，交替编辑弱环节</td>
+  <td>Llama MedMCQA改善而GPQA39.75→36.75</td>
+  <td>judge代理不是梯度/因果贡献，100优化题不当零样本。</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2603.21563">CCPO / SEPO</a></td>
+  <td>Thinker/Solver模型策略</td>
+  <td>独立Solver-only作为Thinker baseline；或验证器锚定自互评</td>
+  <td>同GRPO/GSPO比较；Qwen7B AMC23会退步</td>
+  <td>减方差有条件，非Shapley；训练耗时+31.7%，单run小差异慎读。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/cheng26o.html">PrivAct</a></td>
+  <td>验证/修订两个模型</td>
+  <td>末端隐私效用奖励沿分支均值传播，节点构偏好DPO</td>
+  <td>394训练/99测试，十采样，多个reward配置重训</td>
+  <td>传播值不是单角色因果效果；模型judge和十次泄漏风险另列。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/mishra26a.html">CORE</a></td>
+  <td>协作模型的生成分布</td>
+  <td>冷采样成功者教失败者，恢复bonus+差异探索</td>
+  <td>个体分与Team oracle分别报，另有三模型多数</td>
+  <td>正确答案可判定的训练条件不能搬到开放任务；候选存在不等选对。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/he26u.html">Strat-Reasoner</a></td>
+  <td>博弈代理的结构化推理</td>
+  <td>对手自报意图与实际动作代理+累计回报</td>
+  <td>训练顺序/先后手和微采样消融</td>
+  <td>同主轨迹对手响应评分，非未来分支干预。</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2603.19677">GoAgent</a></td>
+  <td>组级拓扑生成器</td>
+  <td>候选图执行筛成功稀疏教师，再teacher forcing</td>
+  <td>去组/去CIB均有消融</td>
+  <td>只改变可生成图，不等学习运行期安全通信策略。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/fang26d.html">GAPG / Device–Cloud</a></td>
+  <td>同一小模型解题与求助策略</td>
+  <td>本地正确高奖励、云正确低奖励，组采样与难度筛选</td>
+  <td>总体准确和保留子集条件准确并报</td>
+  <td>条件正确率含选择效应；云上限靠截断和训练经验分别控制。</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2603.06859">C3 / Trace Is the State</a></td>
+  <td>模型消息策略</td>
+  <td>固定前缀注入备选、独立下游续跑与加权留一</td>
+  <td>4续跑对独立参考秩相关.69，critic.29</td>
+  <td>轨迹含完整工具/记忆/路由状态或正确重采样才无偏；十角色可靠性.01。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/fioresi26a.html">Learning to Share</a></td>
+  <td>共享记忆准入控制器</td>
+  <td>最终聚合/首队结果与被取用bonus</td>
+  <td>只训控制器，任务模型冻结</td>
+  <td>被取用是代理而非因果贡献；全共享准确可能退步。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/he26o.html">Search-R2</a></td>
+  <td>Actor/Refiner共享权重</td>
+  <td>修订后结果与证据效用联合GRPO</td>
+  <td>训练期定位、截断、重生；部署不修订</td>
+  <td>不把修订收益分解的过强理论陈述当实际学习保证。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="接口预算与评价条件">接口、预算与评价条件</h2>
+<table>
+<thead>
+<tr>
+  <th>研究</th>
+  <th>机制</th>
+  <th>协议</th>
+  <th>结果</th>
+  <th>比较条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="https://aclanthology.org/2026.acl-long.1399/">MHGPO</a></td>
+  <td>Rewriter、Reranker和Answerer共享同一LLM骨干，用终端答案F1沿依赖关系反向平均传播，再加角色格式惩罚。MHGPO在同组不同局部输入的rollout间计算相对优势，免去critic；IS只保留同质组，FoF从首角色分叉，RR按角色随机分叉，FoF(os)增加终端采样。</td>
+  <td>Llama3.1-8B-Instruct只用HotpotQA做一轮RL，无任务SFT热身；训练90,447题，批512、176步、默认组4，RR概率(.7,.1,.2)。Wikipedia与Contriever固定检索环境，8张80GB H100。每五步在固定500题验证集评测；角色训练及奖励消融报告三种随机种子。</td>
+  <td>HotpotQA的FoF(os) F1为50.858，MAPPO为46.400，未训练MAS为21.452；域外2Wiki/MuSiQue为40.368/22.677。RR为49.724/39.388/21.144。移除格式惩罚后RR F1从49.72降至45.14，无效选择从0.01%升至2.80%；FoF仅训练回答器时F1为29.027，对联合49.534。</td>
+  <td>全局共享奖励与同质/异质分组共同改变优化分布，角色消融需同时保留格式控制。FoF(os)用更多终端rollout，性能与训练成本分开比较。单上下文GRPO等价依赖参数共享、确定性提示构建和强上下文充分性假设；局部上下文压缩时作为理想化参照。组内输出趋同伴随验证F1提高，仍未排除熵坍缩或证明更大团队泛化。</td>
+</tr>
+</tbody>
+</table>
+<span hidden id="top"></span></main></body></html>

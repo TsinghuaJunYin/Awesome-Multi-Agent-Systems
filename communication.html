@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>communication</title><style>body{margin:0;color:#1f2328;font:16px/1.65 system-ui,sans-serif}main{max-width:1160px;margin:24px auto;padding:24px}h1,h2{border-bottom:1px solid #d1d9e0}a{color:#0969da}table{border-collapse:collapse;display:block;overflow:auto}th,td{border:1px solid #d1d9e0;padding:8px 12px}tr:nth-child(2n){background:#f6f8fa}</style><style>/* classic-blue-theme */
+:root{--paper-accent:#0969DA;--accent:#0969DA;--primary:#0969DA;--link:#0969DA}
+body{color:#202124;background:#fff!important}
+main{background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+h1,h2,h3,h4,strong,b{color:#202124!important}
+h1,h2,h3,h4{border:0!important;box-shadow:none!important}
+a,a:visited{color:#0969DA!important}a:hover{color:#0550AE!important}
+th{color:#202124;background:#F6F8FA}hr{display:none!important}
+.paper-figure,.paper-hero{padding:0!important;margin:38px auto 46px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.resource-navigation{padding:0!important;margin:28px 0 36px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.figure-caption{margin-top:17px!important}.figure-caption strong{color:#202124!important}
+.figure-credit{margin-top:5px!important;color:#57606A!important}
+
+
+.paper-figure{max-width:100%;padding:0;border:0;background:transparent;box-shadow:none}.figure-image{text-align:center;margin:0}.figure-image img{display:block;width:auto;height:auto;max-width:100%;max-height:540px;object-fit:contain;margin:0 auto}.figure-caption{font-size:15px;line-height:1.75;margin:17px 0 5px}.figure-credit{font-size:12px;line-height:1.6;margin:0;color:#57606a}.paper,.entry,nav,footer,.footer,blockquote{border:0!important;box-shadow:none!important}.badge,.badge b,.badge span{border:0!important;border-radius:0!important;background:transparent!important;color:#202124!important}.filter{border:0!important;border-radius:0!important;background:transparent!important;padding-left:0!important;padding-right:0!important}.notes{color:#202124!important}.paper-figure img{cursor:zoom-in}@media(max-width:700px){.figure-caption{font-size:14px}.figure-image img{max-height:440px}}
+</style><style id="paper-figure-final-text-theme">.muted,.date,.venue,p{color:#202124!important}a,a:visited,a *{color:#0969DA!important}</style></head><body><main><p><a href="README.html">返回论文目录</a></p>
+<h1 id="通信传什么何时传谁能理解">通信：传什么、何时传、谁能理解</h1>
+<p>文本、结构消息、隐状态和KV缓存不能只按输出token量比较。训练适配、访问权限、缓存兼容与完整任务时间须同时列出。</p>
+<table>
+<thead>
+<tr>
+  <th>方法</th>
+  <th>通信单位与路由</th>
+  <th>训练/模型访问</th>
+  <th>实测与代价</th>
+  <th>适用边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="https://aclanthology.org/2026.aacl-long.31/">BusMA</a></td>
+  <td>带讨论/质疑/指导/澄清意图的定向消息；Bus注册/FIFO</td>
+  <td>黑箱LLM+工具；共享消息史/私有推理</td>
+  <td>主实验仅串行激活；GAIA48.5 vs44.2</td>
+  <td>消息可追踪，但Chair看到的全史仍可膨胀。</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.acl-long.1294/">AgentAsk</a></td>
+  <td>边缘是否澄清、向谁问、问什么</td>
+  <td>额外4B澄清器SFT+E-GRPO</td>
+  <td>固定编排，GSM8K延迟100→108</td>
+  <td>额外模型/训练和调用成本不是零。</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.acl-long.1248/">Interlat</a></td>
+  <td>末层hidden经过attention+projection，另训短latent发送方</td>
+  <td>可读权重/hidden、训练接收方和适配器；可训异构</td>
+  <td>8latent .20秒为消息生成，unseen60.45 vs完整65.42</td>
+  <td>跨模型需适配，不能替代任意黑箱API通信。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/zou26k.html">LatentMAS</a></td>
+  <td>同骨干连续隐思维、逐层KV工作记忆传递</td>
+  <td>免训练；需hidden/KV/嵌入矩阵与兼容缓存</td>
+  <td>Qwen14B HumanEval+86.5 vs81.1；部分ARC退步</td>
+  <td>缓存等价在同模型同输入下成立，不保证语义真值。</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.244/">StreamMA</a></td>
+  <td>END_STEP步骤到达即调用下游，DAG并发</td>
+  <td>API流式输出；前缀缓存可选</td>
+  <td>FanOutQA29.1 vs34.1秒，仅1.17倍</td>
+  <td>早错晚纠时serial可能更好，步骤级理论不直接等终局分数。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/guan26i.html">MOC</a></td>
+  <td>K-hop原消息去重后语义/拓扑合并</td>
+  <td>黑箱执行骨干+额外9B合并器、每对5候选</td>
+  <td>7agent单题合并约80秒；部分输入统计不含合并成本</td>
+  <td>保留原文证据有益，但不能只报目标模型输入减少。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/yu26bf.html">L²-VMAS</a></td>
+  <td>分离视觉/推理hidden池，entropy触发8latent</td>
+  <td>冻结VLM+三阶段训练外部compressor/gate</td>
+  <td>Qwen思考72.5→76.5、6154→3473生成token</td>
+  <td>白箱访问与外部训练不免费；个别模型/数据集退步。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/wu26bg.html">LMNet</a></td>
+  <td>去掉中间词表层，seq2seq边传dense表示</td>
+  <td>可训练边+共享模型节点，最终输出监督</td>
+  <td>14次节点前向+约.6B新边；另小结构适配</td>
+  <td>属于模型模块网络；不能直接替代黑箱异构agent消息。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/geng26a.html">RelayCaching</a></td>
+  <td>同模型KV复用+层/词重算</td>
+  <td>开放权重、缓存及离线profiler</td>
+  <td>0.6B受控TTFT4.71倍；主MMLU降4.24pp</td>
+  <td>同骨干缓存接口前提，不能当整个MAS4.71倍。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/jin26c.html">Agent Primitives</a></td>
+  <td>latent审阅/投票/规划组合</td>
+  <td>兼容KV及额外GPT5.2 Organizer</td>
+  <td>变量组合数，在线token含Organizer</td>
+  <td>输入输出KV对齐近似，不能直接推广到异构黑箱。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/pei26a.html">CLSR / LSF</a></td>
+  <td>可路由LSF符号卡及中间推理</td>
+  <td>离线多worker演化协议、在线LLM路由</td>
+  <td>GPQA49.1→47.7/1085→228token</td>
+  <td>完整费用还含协议输入与离线搜索，非无损语义压缩。</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2610.25851">ACTS</a></td>
+  <td>通信模式+角色定向伙伴</td>
+  <td>冻结LLM、训练GNN/GRU和value mixer</td>
+  <td>3角色、同轮上限、3种子</td>
+  <td>固定上下文下Q单调≠环境最优；经验IG诊断非信息论实测。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/du26l.html">ProtocolBench</a></td>
+  <td>A2A/ACP/ANP/Agora原生SDK与模块桥接</td>
+  <td>同模型/流程，保留原生重试语义</td>
+  <td>ACP/A2A流式延迟近似；路由均值快但方差可更高</td>
+  <td>安全结论限部署探针，字段桥不传递端到端安全保证。</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2610.04672">MASBench-PO</a></td>
+  <td>类型化消息、门控收件者、状态记忆</td>
+  <td>按任务允许不同机制</td>
+  <td>游戏58.98→60.71，消息3916→2105token</td>
+  <td>费用不含本地推理，不能称总推理减半；基线信息权限须相同。</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2612.03355">LatentCommBench</a></td>
+  <td>同骨干KV、异构可训练桥及文本对照</td>
+  <td>1.7B/4B、双A100、batch32，部分方法需训练</td>
+  <td>文本81.27 vs Dense69.45，载荷差约12700倍</td>
+  <td>GPU秒/样本与单请求wall time不同；Interlat不在该七方法对照中。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/xiong26p.html">FusionRoute</a></td>
+  <td>逐token专家选择+router logits相加</td>
+  <td>同家族可访问词表/logits；路由器SFT+CDPO</td>
+  <td>Llama均分.566 vs同训单模型.536</td>
+  <td>不保证每域更好；多模型解码与训练成本不能按一份输出计算。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/wang26jo.html">BACO</a></td>
+  <td>基础/对齐模型逐词边界接力</td>
+  <td>标准熵/最大概率/词类启发式</td>
+  <td>整体Coverage.403；整体Dominance32.7%低于Aligned39.0%</td>
+  <td>需双模型前向与词表处理；质量奖励是代理，非自治角色通信。</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-emnlp.979/">MACRO-LLM</a></td>
+  <td>邻域提案与分组均值/方差</td>
+  <td>无LLM权重更新；执行反馈改语义策略</td>
+  <td>追赶车距稳定改善，减速速度误差可能更差</td>
+  <td>LLM后果模拟非环境验收；一阶抵消/理想排序是理论前提。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/ramesh26a.html">Hanabi Cooperation</a></td>
+  <td>在2–5人Hanabi中，每个位置是独立LLM实例，经合法线索和动作合作。Watson给基本状态，Sherlock增加引擎推导及概率推理提示，Mycroft让每位玩家自行维护跨轮推断。再以动作评级数据对4B模型开展SFT或GRPO，并测试混合骨干cross-play。</td>
+  <td>17种评测LLM，每人数通常10个固定种子；推理模型适用时用High，Gemini推理预算20K。Qwen3-4B后训练模型使用不相交的4/6/8/10/12种子，每人数5局。RL在8×A100上以16 rollout、批512、LoRA r32训练，Sherlock检查点继续训练Mycroft；SFT分支独立。</td>
+  <td>Qwen3-4B的Sherlock得分4.8→12.3，Mycroft1.7→8.3。Group Guessing两次胜率61.0→73.0、60.5→71.5；EventQA 800K检索设置37.2→43.6。Mycroft每回合输出随2→5人从5435升至6801 token，Sherlock为4707→5022。</td>
+  <td>cross-play只测试一个Grok-3-mini加入其余o4-mini的组合，结论依该搭配。引擎显式状态和自行追踪对应不同信息支持。种子隔离减少轨迹复用，规则及任务仍相同；160局与MAPPO环境游戏数的比较包含预训练及教师先验差异，无法当作总数据效率比。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="接口预算与评价条件">接口、预算与评价条件</h2>
+<table>
+<thead>
+<tr>
+  <th>研究</th>
+  <th>机制</th>
+  <th>协议</th>
+  <th>结果</th>
+  <th>比较条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="https://aclanthology.org/2026.acl-long.468/">ExtAgents</a></td>
+  <td>Seeking Agents分块读取外部知识并同步排序消息，Reasoning Agent按1、2、4、8、全部消息逐步累积上下文。默认最多五次同步，KAR推理只在首次同步触发；QA由自判断可回答或迭代上限终止。长文档依赖消息评分，HotpotQA按检索优先级排序；逻辑带宽表示可访问智能体池。</td>
+  <td>使用GPT-4o-mini-2024-07-18、GPT-4o-2024-08-06、Llama3.1-8B与Llama3.2-3B，闭源温度0、开源0.1，三次运行取中位数。主表允许各方法选择最优输入/块大小。另在相同512K输入和32K块、4张A100且不并行条件下比较异构角色。</td>
+  <td>GPT-4o-mini在HotpotQA达F1 .534/1024K，对DRAG .482/128K；英文/中文为.382/.482。匹配512K输入时8B双角色为.383/115.87秒，3B双角色.328/36.06秒，3B检索+8B推理.363/36.52秒。可回答性消融中，被判可回答的279题有149题正确、130题错误。</td>
+  <td>异构配置以一定F1损失换取相对8B更低延迟；主表最优设置比较与固定输入对照分开解释。综述对照去掉AutoSurvey反思/细化阶段；QA的Helmet指标可与F1趋势不同。自判断允许错误回答，130/201为全部错误中的比例，不能写成被接受答案的错误率。最终∞Bench+集合含重新加入的长样本，全部样本需要多跳的过滤结论不适用于整个最终集合。</td>
+</tr>
+</tbody>
+</table>
+<span hidden id="top"></span></main></body></html>

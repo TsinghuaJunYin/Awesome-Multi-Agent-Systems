@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>scientific-discovery</title><style>body{margin:0;color:#1f2328;font:16px/1.65 system-ui,sans-serif}main{max-width:1160px;margin:24px auto;padding:24px}h1,h2{border-bottom:1px solid #d1d9e0}a{color:#0969da}table{border-collapse:collapse;display:block;overflow:auto}th,td{border:1px solid #d1d9e0;padding:8px 12px}tr:nth-child(2n){background:#f6f8fa}</style><style>/* classic-blue-theme */
+:root{--paper-accent:#0969DA;--accent:#0969DA;--primary:#0969DA;--link:#0969DA}
+body{color:#202124;background:#fff!important}
+main{background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+h1,h2,h3,h4,strong,b{color:#202124!important}
+h1,h2,h3,h4{border:0!important;box-shadow:none!important}
+a,a:visited{color:#0969DA!important}a:hover{color:#0550AE!important}
+th{color:#202124;background:#F6F8FA}hr{display:none!important}
+.paper-figure,.paper-hero{padding:0!important;margin:38px auto 46px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.resource-navigation{padding:0!important;margin:28px 0 36px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.figure-caption{margin-top:17px!important}.figure-caption strong{color:#202124!important}
+.figure-credit{margin-top:5px!important;color:#57606A!important}
+
+
+.paper-figure{max-width:100%;padding:0;border:0;background:transparent;box-shadow:none}.figure-image{text-align:center;margin:0}.figure-image img{display:block;width:auto;height:auto;max-width:100%;max-height:540px;object-fit:contain;margin:0 auto}.figure-caption{font-size:15px;line-height:1.75;margin:17px 0 5px}.figure-credit{font-size:12px;line-height:1.6;margin:0;color:#57606a}.paper,.entry,nav,footer,.footer,blockquote{border:0!important;box-shadow:none!important}.badge,.badge b,.badge span{border:0!important;border-radius:0!important;background:transparent!important;color:#202124!important}.filter{border:0!important;border-radius:0!important;background:transparent!important;padding-left:0!important;padding-right:0!important}.notes{color:#202124!important}.paper-figure img{cursor:zoom-in}@media(max-width:700px){.figure-caption{font-size:14px}.figure-image img{max-height:440px}}
+</style><style id="paper-figure-final-text-theme">.muted,.date,.venue,p{color:#202124!important}a,a:visited,a *{color:#0969DA!important}</style></head><body><main><p><a href="README.html">返回论文目录</a></p>
+<h1 id="科研协作从想法生成到可检验的科学推理">科研协作：从想法生成到可检验的科学推理</h1>
+<p>区分产生新颖表述、找到跨文献联系、回答有标准或rubric的科学问题，以及完成真实新实验。三者的证据强度和费用不能互相替代。</p>
+<table>
+<thead>
+<tr>
+  <th>论文</th>
+  <th>生成对象与协作机制</th>
+  <th>评价证据</th>
+  <th>主要边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="https://aclanthology.org/2025.acl-long.1368/">VirSci</a></td>
+  <td>合作史选队→讨论→候选→检索投票→摘要</td>
+  <td>ON与200摘要人评r=.52；8成员5轮为本文峰值</td>
+  <td>人数×轮数只是成本代理，摘要预期结果不是已完成实验。</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2611.33563">FIG-MAC</a></td>
+  <td>PAP/RQ/SOL灵感图+三类并行review</td>
+  <td>100测试RQ、五维评分、来源多样性；人评低于LLM</td>
+  <td>引文/语义新颖性代理与图边预测不验证新科学假设。</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2612.03504">COS</a></td>
+  <td>可重生编排+跨轮证据存储</td>
+  <td>FSR rubric≥7达32/60 vs单ReAct14/60</td>
+  <td>科学问答成功不等现实实验发现；轮数增加伴随更多token和分钟。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/wang26cb.html">HetMedAgent</a></td>
+  <td>专科发现→加权提示→通用融合</td>
+  <td>613病例/514人回顾测试，主表无人工；平均AUROC.798对GPT4o.671</td>
+  <td>生成置信和语义冲突并非校准医学后验，阈值转交不证明临床安全。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/xin26d.html">BFS-Prover-V2</a></td>
+  <td>多个证明者集中同一活跃引理</td>
+  <td>首个Lean通过者写共享缓存、停止其他搜索；miniF2F32B累积86.1→规划95.1</td>
+  <td>多配置并集非单次率；ProofNet41.4纯搜索无规划；形式化忠实性另验。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/zhao26bh.html">AutoMS</a></td>
+  <td>语义解析与数值演化分层</td>
+  <td>MIND几何生成+有限元反馈、17任务四运行；SR83.8 vs单人SAES69.2；后者更快</td>
+  <td>最终SR与所有候选CSR分母不同；报告时间排除塑性模拟。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/zhou26bx.html">EngiAgent</a></td>
+  <td>工程原题约束验收</td>
+  <td>数值校验+专家确认可行，LLM只中间反馈；数值解率与可行率差可被协调器缩小</td>
+  <td>不将生成代码能运行等同工程可实施，也不以文本理由评分替代验收。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/qiu26c.html">Debate2Create</a></td>
+  <td>机器人形态与奖励协同设计</td>
+  <td>设计/批评/修订，模拟器S选档案最优；80候选/3搜索种子，最佳对5次重训</td>
+  <td>Swimmer联合奖励弱于形态单独；差分交互只在4/5任务为正，不等真实机器人验证。</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-acl.233/">MAC-Reasoner</a></td>
+  <td>Z3证据→可读逻辑上下文</td>
+  <td>翻译/修复/摘要/推理，同形式程序求解；Gemini四集平均63.3→83.5，主结果单次</td>
+  <td>求解形式程序正确不等自然语言翻译忠实，蒸馏Llama不胜专训ProverQA。</td>
+</tr>
+</tbody>
+</table>
+<span hidden id="top"></span></main></body></html>

@@ -1,0 +1,2198 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>release-access</title><style>body{margin:0;color:#1f2328;font:16px/1.65 system-ui,sans-serif}main{max-width:1160px;margin:24px auto;padding:24px}h1,h2{border-bottom:1px solid #d1d9e0}a{color:#0969da}table{border-collapse:collapse;display:block;overflow:auto}th,td{border:1px solid #d1d9e0;padding:8px 12px}tr:nth-child(2n){background:#f6f8fa}</style><style>/* classic-blue-theme */
+:root{--paper-accent:#0969DA;--accent:#0969DA;--primary:#0969DA;--link:#0969DA}
+body{color:#202124;background:#fff!important}
+main{background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+h1,h2,h3,h4,strong,b{color:#202124!important}
+h1,h2,h3,h4{border:0!important;box-shadow:none!important}
+a,a:visited{color:#0969DA!important}a:hover{color:#0550AE!important}
+th{color:#202124;background:#F6F8FA}hr{display:none!important}
+.paper-figure,.paper-hero{padding:0!important;margin:38px auto 46px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.resource-navigation{padding:0!important;margin:28px 0 36px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.figure-caption{margin-top:17px!important}.figure-caption strong{color:#202124!important}
+.figure-credit{margin-top:5px!important;color:#57606A!important}
+
+
+.paper-figure{max-width:100%;padding:0;border:0;background:transparent;box-shadow:none}.figure-image{text-align:center;margin:0}.figure-image img{display:block;width:auto;height:auto;max-width:100%;max-height:540px;object-fit:contain;margin:0 auto}.figure-caption{font-size:15px;line-height:1.75;margin:17px 0 5px}.figure-credit{font-size:12px;line-height:1.6;margin:0;color:#57606a}.paper,.entry,nav,footer,.footer,blockquote{border:0!important;box-shadow:none!important}.badge,.badge b,.badge span{border:0!important;border-radius:0!important;background:transparent!important;color:#202124!important}.filter{border:0!important;border-radius:0!important;background:transparent!important;padding-left:0!important;padding-right:0!important}.notes{color:#202124!important}.paper-figure img{cursor:zoom-in}@media(max-width:700px){.figure-caption{font-size:14px}.figure-image img{max-height:440px}}
+</style><style id="paper-figure-final-text-theme">.muted,.date,.venue,p{color:#202124!important}a,a:visited,a *{color:#0969DA!important}</style></head><body><main><p><a href="README.html">Papers</a> · <a href="benchmarks.html">Data and metrics</a></p>
+<h1 id="数据变体与协议访问表">数据、变体与协议访问表</h1>
+<p>309项是具名发布、研究切片、案例与协议标签，涉及142篇研究；它们不等于309套独立数据。研究自定义的HumanEval++、CoopHumanEval变体、三类同名MASBench以及各年/自定义AIME切片分别保留。任务、输入输出、规模及单位、标注、划分、泛化与泄漏条件、指标、基线及预算见<a href="paper-notes.html">逐篇协议</a>和<a href="benchmarks.html">数据比较</a>。</p>
+<p>许可为空的结构化字段在此显示“未指明”；入口为“源论文”的条目表示来源路径，不推定独立数据已公开。数据、代码、派生工件按各自版本分列。</p>
+<p><a href="data/release-access.json">JSON</a> · <a href="data/release-access.csv">CSV</a></p>
+<table>
+<thead>
+<tr>
+  <th>发布/变体/协议</th>
+  <th>类型</th>
+  <th>入口与来源研究</th>
+  <th>许可</th>
+  <th>访问与版本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>2WikiMultiHopQA</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://arxiv.org/abs/2502.02533">MASS</a> · <a href="https://aclanthology.org/2026.acl-long.296/">DITS</a> · <a href="https://proceedings.mlr.press/v306/chen26gp.html">DECOR</a> · <a href="https://proceedings.mlr.press/v306/chen26et.html">Critic–Reasoner</a> · <a href="https://proceedings.mlr.press/v306/he26o.html">Search-R2</a> · <a href="https://aclanthology.org/2026.emnlp-main.2214/">CARL</a> · <a href="https://aclanthology.org/2026.acl-long.1399/">MHGPO</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Ad-hoc Conventions</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://arxiv.org/abs/2611.06409">ZSC / CFD</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Afrobarometer</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/seo26a.html">OG-MAR</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>AgentAsk failed-handoff annotations</td>
+  <td>研究变体/案例</td>
+  <td><a href="https://aclanthology.org/2026.acl-long.1294/">AgentAsk</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>AgentSociety</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/pan26k.html">ScaleSim</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>AgentWebBench</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/zhong26n.html">AgentWebBench</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>AgentWorld/Kaetram</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://arxiv.org/abs/2609.31590">AgentWorld</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>AGIEval-MATH</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/wang26ew.html">MASPO</a> · <a href="https://proceedings.mlr.press/v306/fang26d.html">GAPG / Device–Cloud</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>AI2-THOR</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/chi26b.html">EvoCF</a> · <a href="https://proceedings.mlr.press/v306/panchal26b.html">MOSAIC</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>AIME latency protocol</td>
+  <td>协议/环境</td>
+  <td><a href="https://proceedings.mlr.press/v306/geng26a.html">RelayCaching</a></td>
+  <td>未指明</td>
+  <td>源论文定义协议/环境；实现及第三方工件条款分别适用. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>AIME193 custom test</td>
+  <td>研究变体/案例</td>
+  <td><a href="https://proceedings.mlr.press/v306/mishra26a.html">CORE</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>AIME2020–2024</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://aclanthology.org/2026.acl-long.75/">Grammar Search</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>AIME2021–2024</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/pei26a.html">CLSR / LSF</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>AIME2024</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://huggingface.co/datasets/Maxwell-Jia/AIME_2024">发布入口</a> · <a href="https://proceedings.mlr.press/v306/zou26k.html">LatentMAS</a> · <a href="https://proceedings.mlr.press/v306/xie26o.html">TeamTR</a> · <a href="https://proceedings.mlr.press/v306/jin26c.html">Agent Primitives</a> · <a href="https://proceedings.mlr.press/v306/ke26c.html">MAS-Orchestra</a> · <a href="https://proceedings.mlr.press/v306/venkataramani26a.html">MAS-ProVe</a> · <a href="https://proceedings.mlr.press/v306/qiao26a.html">UMAD</a> · <a href="https://aclanthology.org/2026.findings-emnlp.427/">MAS-TTS / M500</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>AIME2025</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://huggingface.co/datasets/opencompass/AIME2025">发布入口</a> · <a href="https://proceedings.mlr.press/v306/zou26k.html">LatentMAS</a> · <a href="https://aclanthology.org/2026.emnlp-main.244/">StreamMA</a> · <a href="https://proceedings.mlr.press/v306/xie26o.html">TeamTR</a> · <a href="https://proceedings.mlr.press/v306/jin26c.html">Agent Primitives</a> · <a href="https://proceedings.mlr.press/v306/ke26c.html">MAS-Orchestra</a> · <a href="https://proceedings.mlr.press/v306/venkataramani26a.html">MAS-ProVe</a> · <a href="https://arxiv.org/abs/2610.25851">ACTS</a> · <a href="https://proceedings.mlr.press/v306/qiao26a.html">UMAD</a> · <a href="https://arxiv.org/abs/2603.21563">CCPO / SEPO</a> · <a href="https://arxiv.org/abs/2603.06859">C3 / Trace Is the State</a> · <a href="https://proceedings.mlr.press/v306/ramesh26a.html">Hanabi Cooperation</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>AIME2026</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.244/">StreamMA</a> · <a href="https://arxiv.org/abs/2610.25851">ACTS</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>AIOpsLab/chaos fault protocols</td>
+  <td>协议/环境</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.1443/">MA-Mesh</a></td>
+  <td>未指明</td>
+  <td>源论文定义协议/环境；实现及第三方工件条款分别适用. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>ALFWorld</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://arxiv.org/abs/2308.08155">AutoGen</a> · <a href="https://aclanthology.org/2026.acl-long.1248/">Interlat</a> · <a href="https://proceedings.mlr.press/v306/park26h.html">Multi²</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>AlgoPuzzleVQA</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://aclanthology.org/2026.aacl-long.31/">BusMA</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Alpaca</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/wu26cc.html">BPD</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>AMC study subsets</td>
+  <td>研究变体/案例</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.2642/">AgentAuditor / ACPO</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>AMC2023</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/qiao26a.html">UMAD</a> · <a href="https://arxiv.org/abs/2603.21563">CCPO / SEPO</a> · <a href="https://proceedings.mlr.press/v306/fang26d.html">GAPG / Device–Cloud</a> · <a href="https://arxiv.org/abs/2603.06859">C3 / Trace Is the State</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>AMiner/OAG paper corpora</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://aclanthology.org/2025.acl-long.1368/">VirSci</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Amsterdam/Nottingham focal-point questions</td>
+  <td>协议/环境</td>
+  <td><a href="https://aclanthology.org/2026.findings-emnlp.2015/">Tacit Coordination / Focal Points</a></td>
+  <td>未指明</td>
+  <td>源论文定义协议/环境；实现及第三方工件条款分别适用. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>APPS</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/wang26fk.html">AgentConductor</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>AQuA</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/guan26i.html">MOC</a> · <a href="https://proceedings.mlr.press/v306/zhang26ji.html">RADAR</a> · <a href="https://proceedings.mlr.press/v306/wang26ew.html">MASPO</a> · <a href="https://arxiv.org/abs/2610.13144">Competence-Aware</a> · <a href="https://arxiv.org/abs/2605.30227">Temporal–Structural Credit</a> · <a href="https://arxiv.org/abs/2603.19677">GoAgent</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>AR-Bench</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/xie26o.html">TeamTR</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>AR-LSAT</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://aclanthology.org/2026.findings-acl.233/">MAC-Reasoner</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>ARC-E/ARC-C</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/zou26k.html">LatentMAS</a> · <a href="https://aclanthology.org/2026.acl-long.296/">DITS</a> · <a href="https://proceedings.mlr.press/v306/wu26bg.html">LMNet</a> · <a href="https://arxiv.org/abs/2612.03355">LatentCommBench</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>arXiv abstract-expansion protocol</td>
+  <td>协议/环境</td>
+  <td><a href="https://proceedings.mlr.press/v306/liu26k.html">CoLLM-CC / DC</a></td>
+  <td>未指明</td>
+  <td>源论文定义协议/环境；实现及第三方工件条款分别适用. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>AssistantBench</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/fioresi26a.html">Learning to Share</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>AutoGen group-chat pilot</td>
+  <td>研究变体/案例</td>
+  <td><a href="https://arxiv.org/abs/2308.08155">AutoGen</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>AutoLogi</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/xie26o.html">TeamTR</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>AutoMS microstructure inverse-design tasks</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/zhao26bh.html">AutoMS</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>AutoSurvey</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://aclanthology.org/2026.acl-long.468/">ExtAgents</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Axelrod strategy pairings</td>
+  <td>协议/环境</td>
+  <td><a href="https://arxiv.org/abs/2611.40554">Communication in Games</a></td>
+  <td>未指明</td>
+  <td>源论文定义协议/环境；实现及第三方工件条款分别适用. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Bamboogle</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/chen26gp.html">DECOR</a> · <a href="https://proceedings.mlr.press/v306/he26o.html">Search-R2</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>BargainingTable</td>
+  <td>协议/环境</td>
+  <td><a href="https://aclanthology.org/2026.findings-emnlp.2015/">Tacit Coordination / Focal Points</a></td>
+  <td>未指明</td>
+  <td>源论文定义协议/环境；实现及第三方工件条款分别适用. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>BBEH Zebra/WebofLies subsets</td>
+  <td>研究变体/案例</td>
+  <td><a href="https://aclanthology.org/2026.findings-acl.233/">MAC-Reasoner</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>BBEH/BBEH-Mini</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/hu26bg.html">EvoMAS</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>BBH</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/wu26bg.html">LMNet</a> · <a href="https://proceedings.mlr.press/v306/zhang26jb.html">Near-Benign Defense</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Beyond-AIME</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://huggingface.co/datasets/ByteDance-Seed/BeyondAIME">发布入口</a> · <a href="https://arxiv.org/abs/2610.25851">ACTS</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Biased-consensus choice/review protocols</td>
+  <td>协议/环境</td>
+  <td><a href="https://proceedings.mlr.press/v306/okawa26a.html">Biased Consensus</a></td>
+  <td>未指明</td>
+  <td>源论文定义协议/环境；实现及第三方工件条款分别适用. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>BigCodeBench</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/hagag26a.html">Architecture &amp; Security</a> · <a href="https://aclanthology.org/2026.emnlp-main.457/">LatentMem</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>BIRD</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/yang26dh.html">MARS-SQL</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>BLINK</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/yu26bf.html">L²-VMAS</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Brax locomotion tasks</td>
+  <td>协议/环境</td>
+  <td><a href="https://proceedings.mlr.press/v306/qiu26c.html">Debate2Create</a></td>
+  <td>未指明</td>
+  <td>源论文定义协议/环境；实现及第三方工件条款分别适用. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Brittle Bridge</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://arxiv.org/abs/2611.06409">ZSC / CFD</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>BrowseComp</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://arxiv.org/abs/2612.03504">COS</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>BrowseComp-Plus</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://arxiv.org/abs/2610.16120">ScaleMAS</a> · <a href="https://proceedings.mlr.press/v306/ke26c.html">MAS-Orchestra</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>BrowserART</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/hagag26a.html">Architecture &amp; Security</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>C-WAH</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/pei26d.html">Tact / TRM</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>CAID cited case</td>
+  <td>研究变体/案例</td>
+  <td><a href="https://proceedings.mlr.press/v306/yang26dy.html">Concurrency Control · Position</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Cat&amp;Dog</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://arxiv.org/abs/2611.06409">ZSC / CFD</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>CBT</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://aclanthology.org/2026.acl-long.296/">DITS</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>CGSS</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/seo26a.html">OG-MAR</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>ChatDoctor</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/wu26cc.html">BPD</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>ChemBench four-choice subset</td>
+  <td>研究变体/案例</td>
+  <td><a href="https://proceedings.mlr.press/v306/li26gs.html">Retro-Expert</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Chemistry-rationale expert evaluation</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/li26gs.html">Retro-Expert</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>CLEVRMath</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://aclanthology.org/2026.aacl-long.31/">BusMA</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Clock/rating collective-opinion protocols</td>
+  <td>协议/环境</td>
+  <td><a href="https://arxiv.org/abs/2609.35885">Local / Global Agreement</a></td>
+  <td>未指明</td>
+  <td>源论文定义协议/环境；实现及第三方工件条款分别适用. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>CMATH</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://arxiv.org/abs/2603.06859">C3 / Trace Is the State</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>CodeContests</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/wang26fk.html">AgentConductor</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>CodeR cited case</td>
+  <td>研究变体/案例</td>
+  <td><a href="https://proceedings.mlr.press/v306/yang26dy.html">Concurrency Control · Position</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>CODESIM HumanEval/ET and MBPP/ET</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/wu26bp.html">TRUCE</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>CollabBench fifteen-person study</td>
+  <td>研究变体/案例</td>
+  <td><a href="https://proceedings.mlr.press/v306/qian26c.html">CollabBench</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>CollabCoder ninety-question LCB slice</td>
+  <td>研究变体/案例</td>
+  <td><a href="https://aclanthology.org/2026.findings-acl.1393/">CollabCoder</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>COLLABMEM</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.1194/">COLLABMEM</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Combined-AIME protocol</td>
+  <td>协议/环境</td>
+  <td><a href="https://arxiv.org/abs/2603.06859">C3 / Trace Is the State</a></td>
+  <td>未指明</td>
+  <td>源论文定义协议/环境；实现及第三方工件条款分别适用. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>CommonGen</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://aclanthology.org/2026.findings-emnlp.427/">MAS-TTS / M500</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>CommonGen-Hard</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/f1320d2e2842169c6fc89dcbd80e94d0-Abstract-Conference.html">Puppeteer</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>ConceptARC</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/ha26a.html">Distance-based Debate</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>ConfAIde tiers3/4</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/cheng26o.html">PrivAct</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>ConFiQA</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/chen26et.html">Critic–Reasoner</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Constitution resource-game protocol</td>
+  <td>协议/环境</td>
+  <td><a href="https://proceedings.mlr.press/v306/kumar26f.html">Evolved Constitutions</a></td>
+  <td>未指明</td>
+  <td>源论文定义协议/环境；实现及第三方工件条款分别适用. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Contradiction Audit</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://arxiv.org/abs/2610.16120">ScaleMAS</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Cook-MultiPlayer</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/qian26c.html">CollabBench</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>CooperativePlatoonPlanning</td>
+  <td>协议/环境</td>
+  <td><a href="https://aclanthology.org/2026.findings-emnlp.979/">MACRO-LLM</a></td>
+  <td>未指明</td>
+  <td>源论文定义协议/环境；实现及第三方工件条款分别适用. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>CoopHumanEval CoLLM variant</td>
+  <td>研究变体/案例</td>
+  <td><a href="https://proceedings.mlr.press/v306/liu26k.html">CoLLM-CC / DC</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>CoopHumanEval DCA variant</td>
+  <td>研究变体/案例</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.1785/">DCA</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Coordination-layer historical Polymarket questions</td>
+  <td>研究变体/案例</td>
+  <td><a href="https://arxiv.org/abs/2605.03310">Coordination Layer</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>CoSafe</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/asad26a.html">RedDebate</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Countdown</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/fang26d.html">GAPG / Device–Cloud</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>CRMArenaPro</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://huggingface.co/datasets/Salesforce/CRMArenaPro">发布入口</a> · <a href="https://aclanthology.org/2026.emnlp-main.1785/">DCA</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>CSQA</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/xu26ax.html">AcMAS</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>CWAH-MultiPlayer</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/qian26c.html">CollabBench</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>DailyDialog</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/wu26p.html">OpenDeception</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>DDXPlus</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/noorani26a.html">Online Collaboration Calibration</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Decrypto language-game protocol</td>
+  <td>协议/环境</td>
+  <td><a href="https://proceedings.mlr.press/v306/lupu26a.html">Decrypto</a></td>
+  <td>未指明</td>
+  <td>源论文定义协议/环境；实现及第三方工件条款分别适用. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>DeepScaleR/DAPO training</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/xie26o.html">TeamTR</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Delegated Misalignment diagnostic tasks</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.398/">Delegated Misalignment</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Design2Code</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/wu26an.html">MulFCoder</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>DesignBench</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/wu26an.html">MulFCoder</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>DivvyBench</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://arxiv.org/abs/2609.32939">Theory of Scene</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>DROP</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://arxiv.org/abs/2502.02533">MASS</a> · <a href="https://proceedings.mlr.press/v306/hong26l.html">MASPOB</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>E2E adaptation protocol</td>
+  <td>协议/环境</td>
+  <td><a href="https://proceedings.mlr.press/v306/wu26bg.html">LMNet</a></td>
+  <td>未指明</td>
+  <td>源论文定义协议/环境；实现及第三方工件条款分别适用. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Empathetic Dialogues</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.878/">MASCOT</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>EngiAgent engineering problems</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/zhou26bx.html">EngiAgent</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>ESConv</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.878/">发布入口</a> · <a href="https://aclanthology.org/2026.emnlp-main.878/">MASCOT</a></td>
+  <td>CC BY-NC4.0 (paper-reported)</td>
+  <td>论文许可说明；依原始数据发布条款. MASCOT AppendixC.6; see linked MASCOT source below</td>
+</tr>
+<tr>
+  <td>EventQA</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/ramesh26a.html">Hanabi Cooperation</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>EVS</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/seo26a.html">OG-MAR</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Fail-Storm</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/du26l.html">ProtocolBench</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>FanOutQA</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.244/">StreamMA</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>FATE-M/FATE-H</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://arxiv.org/abs/2610.16120">ScaleMAS</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>FGRC-SCD</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://huggingface.co/datasets/Abooooo/FGRC-SCD">发布入口</a> · <a href="https://proceedings.mlr.press/v306/wu26p.html">OpenDeception</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>FPD research-question set</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://arxiv.org/abs/2611.33563">FIG-MAC</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>FrontierScience</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://arxiv.org/abs/2612.03504">COS</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>GAIA</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.1443/">MA-Mesh</a> · <a href="https://aclanthology.org/2026.aacl-long.31/">BusMA</a> · <a href="https://proceedings.mlr.press/v267/zhang25bi.html">MaAS</a> · <a href="https://proceedings.mlr.press/v306/ruan26e.html">AOrchestra</a> · <a href="https://proceedings.mlr.press/v306/shao26e.html">MonoScale</a> · <a href="https://proceedings.mlr.press/v306/venkataramani26a.html">MAS-ProVe</a> · <a href="https://proceedings.mlr.press/v306/li26bf.html">OMAC</a> · <a href="https://proceedings.mlr.press/v306/xu26bb.html">TIPEX</a> · <a href="https://proceedings.mlr.press/v306/fioresi26a.html">Learning to Share</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Game24</td>
+  <td>协议/环境</td>
+  <td><a href="https://aclanthology.org/2026.aacl-long.31/">BusMA</a></td>
+  <td>未指明</td>
+  <td>源论文定义协议/环境；实现及第三方工件条款分别适用. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Gaokao2023en</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://arxiv.org/abs/2603.21563">CCPO / SEPO</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>GateMem benchmark</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://arxiv.org/abs/2606.18829">GateMem</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>GovSim</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://arxiv.org/abs/2609.32939">Theory of Scene</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>GPQA</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://aclanthology.org/2026.aacl-long.31/">BusMA</a> · <a href="https://proceedings.mlr.press/v306/wu26bg.html">LMNet</a> · <a href="https://proceedings.mlr.press/v306/ke26c.html">MAS-Orchestra</a> · <a href="https://proceedings.mlr.press/v306/venkataramani26a.html">MAS-ProVe</a> · <a href="https://arxiv.org/abs/2605.30227">Temporal–Structural Credit</a> · <a href="https://aclanthology.org/2026.findings-emnlp.427/">MAS-TTS / M500</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>GPQA-Diamond</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.1443/">MA-Mesh</a> · <a href="https://aclanthology.org/2026.acl-long.75/">Grammar Search</a> · <a href="https://proceedings.mlr.press/v306/zou26k.html">LatentMAS</a> · <a href="https://aclanthology.org/2026.emnlp-main.244/">StreamMA</a> · <a href="https://proceedings.mlr.press/v306/huang26by.html">MAS-Architect</a> · <a href="https://proceedings.mlr.press/v306/jin26c.html">Agent Primitives</a> · <a href="https://proceedings.mlr.press/v306/pappu26a.html">Expertise Gap</a> · <a href="https://proceedings.mlr.press/v306/wang26ew.html">MASPO</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>GPQA-main</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/pei26a.html">CLSR / LSF</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>GPQA90 custom test</td>
+  <td>研究变体/案例</td>
+  <td><a href="https://proceedings.mlr.press/v306/mishra26a.html">CORE</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Group Guessing</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/ramesh26a.html">Hanabi Cooperation</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>GSM-Hard</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/f1320d2e2842169c6fc89dcbd80e94d0-Abstract-Conference.html">Puppeteer</a> · <a href="https://aclanthology.org/2026.emnlp-main.1735/">Gated-Memory Routing</a> · <a href="https://proceedings.mlr.press/v306/huang26by.html">MAS-Architect</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>GSM8K</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://huggingface.co/datasets/openai/gsm8k">发布入口</a> · <a href="https://aclanthology.org/2026.acl-long.1764/">GTD</a> · <a href="https://proceedings.mlr.press/v306/zou26k.html">LatentMAS</a> · <a href="https://aclanthology.org/2026.acl-long.1294/">AgentAsk</a> · <a href="https://aclanthology.org/2026.emnlp-main.218/">Alignment Propagation</a> · <a href="https://proceedings.mlr.press/v306/zhao26af.html">MAGE</a> · <a href="https://proceedings.mlr.press/v306/guan26i.html">MOC</a> · <a href="https://proceedings.mlr.press/v306/hong26l.html">MASPOB</a> · <a href="https://proceedings.mlr.press/v306/zhang26ji.html">RADAR</a> · <a href="https://proceedings.mlr.press/v306/huang26by.html">MAS-Architect</a> · <a href="https://proceedings.mlr.press/v267/zhang25bi.html">MaAS</a> · <a href="https://proceedings.mlr.press/v306/wu26bg.html">LMNet</a> · <a href="https://proceedings.mlr.press/v306/jin26c.html">Agent Primitives</a> · <a href="https://proceedings.mlr.press/v306/geng26a.html">RelayCaching</a> · <a href="https://proceedings.mlr.press/v306/pei26a.html">CLSR / LSF</a> · <a href="https://arxiv.org/abs/2610.13144">Competence-Aware</a> · <a href="https://proceedings.mlr.press/v306/qiao26a.html">UMAD</a> · <a href="https://proceedings.mlr.press/v306/xiong26p.html">FusionRoute</a> · <a href="https://proceedings.mlr.press/v306/xu26ax.html">AcMAS</a> · <a href="https://proceedings.mlr.press/v306/zhang26jb.html">Near-Benign Defense</a> · <a href="https://proceedings.mlr.press/v306/mishra26a.html">CORE</a> · <a href="https://arxiv.org/abs/2603.19677">GoAgent</a> · <a href="https://proceedings.mlr.press/v306/miao26b.html">SDR</a> · <a href="https://aclanthology.org/2026.emnlp-main.2642/">AgentAuditor / ACPO</a> · <a href="https://arxiv.org/abs/2603.06859">C3 / Trace Is the State</a></td>
+  <td>MIT</td>
+  <td>公开数据卡. Dataset card accessed2026-12-10; study slices vary</td>
+</tr>
+<tr>
+  <td>GSS</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/seo26a.html">OG-MAR</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Guessing/dollar-splitting/KBC games</td>
+  <td>协议/环境</td>
+  <td><a href="https://proceedings.mlr.press/v306/potter26b.html">Representation–Interaction</a></td>
+  <td>未指明</td>
+  <td>源论文定义协议/环境；实现及第三方工件条款分别适用. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>GUI/WebDev long tasks</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.1443/">MA-Mesh</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>HallusionBench VD</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/fang26f.html">Debate with Images</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>HallusionVD</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://aclanthology.org/2026.aacl-long.31/">BusMA</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>HanabiLogs</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://huggingface.co/datasets/Mahesh111000/Hanabi_data">发布入口</a> · <a href="https://proceedings.mlr.press/v306/ramesh26a.html">Hanabi Cooperation</a></td>
+  <td>MIT (author dataset card)</td>
+  <td>公开数据卡；游戏轨迹与回合分计. Author card accessed2026-12-10; no fixed dataset revision inferred</td>
+</tr>
+<tr>
+  <td>HanabiRewards</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://huggingface.co/datasets/Mahesh111000/Hanabi_data">发布入口</a> · <a href="https://proceedings.mlr.press/v306/ramesh26a.html">Hanabi Cooperation</a></td>
+  <td>MIT (author dataset card)</td>
+  <td>公开数据卡；评分游戏与逐回合样本分计. Author card accessed2026-12-10; no fixed dataset revision inferred</td>
+</tr>
+<tr>
+  <td>HarmBench</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/asad26a.html">RedDebate</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Harvey LAB conflict adaptation</td>
+  <td>研究变体/案例</td>
+  <td><a href="https://arxiv.org/abs/2611.22245">Evidence Handoff</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>HeraSys mixed workload</td>
+  <td>研究变体/案例</td>
+  <td><a href="https://proceedings.mlr.press/v306/li26fz.html">HeraSys</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>HiddenBench</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://huggingface.co/datasets/YuxuanLi1225/HiddenBench">发布入口</a> · <a href="https://proceedings.mlr.press/v306/li26ej.html">HiddenBench</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>HLE</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.244/">StreamMA</a> · <a href="https://arxiv.org/abs/2610.25851">ACTS</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>HLE multiple-choice</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/shao26e.html">MonoScale</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>HLE text-only</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/pappu26a.html">Expertise Gap</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>HMMT2025</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://arxiv.org/abs/2610.25851">ACTS</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>HMMT2026</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.244/">StreamMA</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>HotpotQA</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://hotpotqa.github.io/">发布入口</a> · <a href="https://arxiv.org/abs/2502.02533">MASS</a> · <a href="https://aclanthology.org/2026.aacl-long.31/">BusMA</a> · <a href="https://aclanthology.org/2026.acl-long.296/">DITS</a> · <a href="https://proceedings.mlr.press/v306/chen26gp.html">DECOR</a> · <a href="https://proceedings.mlr.press/v306/hong26l.html">MASPOB</a> · <a href="https://proceedings.mlr.press/v306/huang26by.html">MAS-Architect</a> · <a href="https://proceedings.mlr.press/v306/ke26c.html">MAS-Orchestra</a> · <a href="https://proceedings.mlr.press/v306/pei26a.html">CLSR / LSF</a> · <a href="https://arxiv.org/abs/2610.25851">ACTS</a> · <a href="https://proceedings.mlr.press/v306/chen26et.html">Critic–Reasoner</a> · <a href="https://proceedings.mlr.press/v306/he26o.html">Search-R2</a> · <a href="https://aclanthology.org/2026.acl-long.468/">ExtAgents</a> · <a href="https://aclanthology.org/2026.acl-long.1399/">MHGPO</a></td>
+  <td>CC BY-SA4.0</td>
+  <td>公开train/dev及fullwiki测试入口. EMNLP2018; distractor/fullwiki differ</td>
+</tr>
+<tr>
+  <td>HumanEval</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://github.com/openai/human-eval/blob/master/LICENSE">发布入口</a> · <a href="https://aclanthology.org/2026.acl-long.1764/">GTD</a> · <a href="https://arxiv.org/abs/2502.02533">MASS</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2024/hash/6507b115562bb0a305f1958ccc87355a-Abstract-Conference.html">MetaGPT</a> · <a href="https://aclanthology.org/2026.acl-long.1294/">AgentAsk</a> · <a href="https://aclanthology.org/2026.emnlp-main.218/">Alignment Propagation</a> · <a href="https://aclanthology.org/2026.emnlp-main.1735/">Gated-Memory Routing</a> · <a href="https://proceedings.mlr.press/v306/zhao26af.html">MAGE</a> · <a href="https://proceedings.mlr.press/v306/wang26fk.html">AgentConductor</a> · <a href="https://proceedings.mlr.press/v306/guan26i.html">MOC</a> · <a href="https://proceedings.mlr.press/v306/hong26l.html">MASPOB</a> · <a href="https://proceedings.mlr.press/v306/zhang26ji.html">RADAR</a> · <a href="https://proceedings.mlr.press/v267/zhang25bi.html">MaAS</a> · <a href="https://proceedings.mlr.press/v306/wu26bg.html">LMNet</a> · <a href="https://proceedings.mlr.press/v306/geng26a.html">RelayCaching</a> · <a href="https://proceedings.mlr.press/v306/venkataramani26a.html">MAS-ProVe</a> · <a href="https://arxiv.org/abs/2610.25851">ACTS</a> · <a href="https://arxiv.org/abs/2610.13144">Competence-Aware</a> · <a href="https://proceedings.mlr.press/v306/li26bf.html">OMAC</a> · <a href="https://proceedings.mlr.press/v306/xiong26p.html">FusionRoute</a> · <a href="https://arxiv.org/abs/2603.19677">GoAgent</a> · <a href="https://aclanthology.org/2026.findings-emnlp.427/">MAS-TTS / M500</a> · <a href="https://aclanthology.org/2026.findings-acl.1393/">CollabCoder</a></td>
+  <td>MIT</td>
+  <td>公开原始发布. Upstream license accessed2026-12-10; study preprocessing varies</td>
+</tr>
+<tr>
+  <td>HumanEval+</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/zou26k.html">LatentMAS</a> · <a href="https://proceedings.mlr.press/v306/jin26c.html">Agent Primitives</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>HumanEval++ HieraMAS label</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/yao26h.html">HieraMAS</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>HumanEval-ET</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/wang26ew.html">MASPO</a> · <a href="https://aclanthology.org/2026.findings-acl.1393/">CollabCoder</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>IFBench</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/ramesh26a.html">Hanabi Cooperation</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>IFEval</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/xiong26p.html">FusionRoute</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>InfinityBench+ Chinese</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://aclanthology.org/2026.acl-long.468/">ExtAgents</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>InfinityBench+ English</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://aclanthology.org/2026.acl-long.468/">ExtAgents</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Information-diffusion protocol</td>
+  <td>协议/环境</td>
+  <td><a href="https://proceedings.mlr.press/v306/pan26k.html">ScaleSim</a></td>
+  <td>未指明</td>
+  <td>源论文定义协议/环境；实现及第三方工件条款分别适用. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>InjecAgent</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/xu26ax.html">AcMAS</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>INMS synthetic literature/logic/planning</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://aclanthology.org/2026.aacl-long.108/">INMS</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>InsightBench</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://aclanthology.org/2026.findings-acl.787/">DataSeer</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>InsightEval</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://aclanthology.org/2026.findings-acl.787/">DataSeer</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>ISD</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/seo26a.html">OG-MAR</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Iterated Prisoner's Dilemma</td>
+  <td>协议/环境</td>
+  <td><a href="https://arxiv.org/abs/2611.40554">Communication in Games</a></td>
+  <td>未指明</td>
+  <td>源论文定义协议/环境；实现及第三方工件条款分别适用. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>K-LIVE competitions</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/kim26ba.html">MAS Component Attribution</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>KernelBench</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/li26jc.html">StitchCUDA</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>KodCode</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.457/">LatentMem</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Kuhn Poker</td>
+  <td>协议/环境</td>
+  <td><a href="https://proceedings.mlr.press/v306/he26u.html">Strat-Reasoner</a></td>
+  <td>未指明</td>
+  <td>源论文定义协议/环境；实现及第三方工件条款分别适用. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>LAPOP</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/seo26a.html">OG-MAR</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>LatentCommBench</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://arxiv.org/abs/2612.03355">LatentCommBench</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Lineage-governance synthetic permissions</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://arxiv.org/abs/2610.07258">AMU / Lineage Governance</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>LiveCodeBench</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://aclanthology.org/2026.acl-long.1764/">GTD</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>LiveCodeBench test-output prediction</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://arxiv.org/abs/2502.02533">MASS</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>LiveCodeBench three subtask protocols</td>
+  <td>协议/环境</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.244/">StreamMA</a></td>
+  <td>未指明</td>
+  <td>源论文定义协议/环境；实现及第三方工件条款分别适用. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>LiveCodeBench v4</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/wang26fk.html">AgentConductor</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>LiveCodeBench v6</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://arxiv.org/abs/2610.25851">ACTS</a> · <a href="https://aclanthology.org/2026.findings-acl.1393/">CollabCoder</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>LoCoMo</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://arxiv.org/abs/2609.12320">AIM / MUMBench</a> · <a href="https://proceedings.mlr.press/v306/wang26ee.html">E-mem</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>LVBench</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/yu26bf.html">L²-VMAS</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>MAP-THOR</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/chi26b.html">EvoCF</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>MAS-Bench distributed sorting/maximum/prefix-sum</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://aclanthology.org/2026.findings-acl.1698/">MAS-Bench / CAMOC</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>MASBENCH MAS-Orchestra synthesis</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/ke26c.html">MAS-Orchestra</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>MASBench-PO sharded reasoning/calendar/grid protocols</td>
+  <td>协议/环境</td>
+  <td><a href="https://arxiv.org/abs/2610.04672">MASBench-PO</a></td>
+  <td>未指明</td>
+  <td>源论文定义协议/环境；实现及第三方工件条款分别适用. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>MATH level3/4/5 study subsets</td>
+  <td>研究变体/案例</td>
+  <td><a href="https://aclanthology.org/2026.acl-long.1248/">Interlat</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>MATH level5 study subsets</td>
+  <td>研究变体/案例</td>
+  <td><a href="https://aclanthology.org/2026.acl-long.75/">Grammar Search</a> · <a href="https://proceedings.mlr.press/v306/hong26l.html">MASPOB</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>MATH study subsets</td>
+  <td>研究变体/案例</td>
+  <td><a href="https://aclanthology.org/2026.acl-long.1764/">GTD</a> · <a href="https://arxiv.org/abs/2502.02533">MASS</a> · <a href="https://arxiv.org/abs/2308.08155">AutoGen</a> · <a href="https://aclanthology.org/2026.acl-long.1294/">AgentAsk</a> · <a href="https://aclanthology.org/2026.emnlp-main.1735/">Gated-Memory Routing</a> · <a href="https://proceedings.mlr.press/v306/zhao26af.html">MAGE</a> · <a href="https://proceedings.mlr.press/v306/yao26h.html">HieraMAS</a> · <a href="https://proceedings.mlr.press/v306/huang26by.html">MAS-Architect</a> · <a href="https://proceedings.mlr.press/v306/wu26bg.html">LMNet</a> · <a href="https://proceedings.mlr.press/v306/jin26c.html">Agent Primitives</a> · <a href="https://proceedings.mlr.press/v306/li26bf.html">OMAC</a> · <a href="https://aclanthology.org/2026.emnlp-main.2642/">AgentAuditor / ACPO</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>MATH-lighteval</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/fang26d.html">GAPG / Device–Cloud</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>MATH2500 custom test</td>
+  <td>研究变体/案例</td>
+  <td><a href="https://proceedings.mlr.press/v306/mishra26a.html">CORE</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>MATH500</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://aclanthology.org/2026.acl-long.75/">Grammar Search</a> · <a href="https://proceedings.mlr.press/v306/xie26o.html">TeamTR</a> · <a href="https://proceedings.mlr.press/v306/pappu26a.html">Expertise Gap</a> · <a href="https://proceedings.mlr.press/v306/pei26a.html">CLSR / LSF</a> · <a href="https://proceedings.mlr.press/v306/wang26ew.html">MASPO</a> · <a href="https://proceedings.mlr.press/v306/qiao26a.html">UMAD</a> · <a href="https://arxiv.org/abs/2612.03355">LatentCommBench</a> · <a href="https://proceedings.mlr.press/v306/xiong26p.html">FusionRoute</a> · <a href="https://arxiv.org/abs/2603.21563">CCPO / SEPO</a> · <a href="https://proceedings.mlr.press/v306/fang26d.html">GAPG / Device–Cloud</a> · <a href="https://aclanthology.org/2026.findings-emnlp.427/">MAS-TTS / M500</a> · <a href="https://aclanthology.org/2026.emnlp-main.2214/">CARL</a> · <a href="https://arxiv.org/abs/2603.06859">C3 / Trace Is the State</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>MATH617 MaAS subset</td>
+  <td>研究变体/案例</td>
+  <td><a href="https://proceedings.mlr.press/v267/zhang25bi.html">MaAS</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>MathVista</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://aclanthology.org/2026.aacl-long.31/">BusMA</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>MBPP</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://arxiv.org/abs/2502.02533">MASS</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2024/hash/6507b115562bb0a305f1958ccc87355a-Abstract-Conference.html">MetaGPT</a> · <a href="https://aclanthology.org/2026.acl-long.1294/">AgentAsk</a> · <a href="https://aclanthology.org/2026.emnlp-main.1735/">Gated-Memory Routing</a> · <a href="https://proceedings.mlr.press/v306/zhao26af.html">MAGE</a> · <a href="https://proceedings.mlr.press/v306/wang26fk.html">AgentConductor</a> · <a href="https://proceedings.mlr.press/v306/hong26l.html">MASPOB</a> · <a href="https://proceedings.mlr.press/v267/zhang25bi.html">MaAS</a> · <a href="https://proceedings.mlr.press/v306/wu26bg.html">LMNet</a> · <a href="https://proceedings.mlr.press/v306/wang26ew.html">MASPO</a> · <a href="https://proceedings.mlr.press/v306/li26bf.html">OMAC</a> · <a href="https://proceedings.mlr.press/v306/xiong26p.html">FusionRoute</a> · <a href="https://aclanthology.org/2026.findings-acl.1393/">CollabCoder</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>MBPP+</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/zou26k.html">LatentMAS</a> · <a href="https://proceedings.mlr.press/v306/jin26c.html">Agent Primitives</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>MBPP-ET</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://aclanthology.org/2026.findings-acl.1393/">CollabCoder</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>MBPP-S</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://aclanthology.org/2026.findings-emnlp.427/">MAS-TTS / M500</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>MedMCQA</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://arxiv.org/abs/2605.30227">Temporal–Structural Credit</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>MedQA</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/zou26k.html">LatentMAS</a> · <a href="https://proceedings.mlr.press/v306/jin26c.html">Agent Primitives</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>MegaAgent cited case</td>
+  <td>研究变体/案例</td>
+  <td><a href="https://proceedings.mlr.press/v306/yang26dy.html">Concurrency Control · Position</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>MemoryAgentBench Conflict Resolution</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://arxiv.org/abs/2607.05844">StateFuse</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Minecraft StrBuild/HouseBuild</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/liu26k.html">CoLLM-CC / DC</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>MinervaMath</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://arxiv.org/abs/2603.21563">CCPO / SEPO</a> · <a href="https://proceedings.mlr.press/v306/fang26d.html">GAPG / Device–Cloud</a> · <a href="https://arxiv.org/abs/2603.06859">C3 / Trace Is the State</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>miniF2F</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/xin26d.html">BFS-Prover-V2</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>MiniHanabi</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/he26u.html">Strat-Reasoner</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>MLE-Bench</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/kim26ba.html">MAS Component Attribution</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>MM-DeceptionBench</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/fang26f.html">Debate with Images</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>MMBench</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/yu26bf.html">L²-VMAS</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>MMLU</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://aclanthology.org/2026.acl-long.1764/">GTD</a> · <a href="https://aclanthology.org/2026.acl-long.1294/">AgentAsk</a> · <a href="https://aclanthology.org/2026.acl-long.296/">DITS</a> · <a href="https://proceedings.mlr.press/v306/wu26cc.html">BPD</a> · <a href="https://proceedings.mlr.press/v306/guan26i.html">MOC</a> · <a href="https://proceedings.mlr.press/v306/zhang26ji.html">RADAR</a> · <a href="https://proceedings.mlr.press/v306/huang26by.html">MAS-Architect</a> · <a href="https://proceedings.mlr.press/v306/wu26bg.html">LMNet</a> · <a href="https://proceedings.mlr.press/v306/geng26a.html">RelayCaching</a> · <a href="https://arxiv.org/abs/2610.13144">Competence-Aware</a> · <a href="https://proceedings.mlr.press/v306/li26bf.html">OMAC</a> · <a href="https://proceedings.mlr.press/v306/zhang26jb.html">Near-Benign Defense</a> · <a href="https://arxiv.org/abs/2605.30227">Temporal–Structural Credit</a> · <a href="https://arxiv.org/abs/2603.19677">GoAgent</a> · <a href="https://proceedings.mlr.press/v306/miao26b.html">SDR</a> · <a href="https://aclanthology.org/2026.emnlp-main.2642/">AgentAuditor / ACPO</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>MMLU liar-role perturbations</td>
+  <td>研究变体/案例</td>
+  <td><a href="https://proceedings.mlr.press/v306/zhang26ji.html">RADAR</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>MMLU-Pro</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro">发布入口</a> · <a href="https://aclanthology.org/2026.acl-long.75/">Grammar Search</a> · <a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/f1320d2e2842169c6fc89dcbd80e94d0-Abstract-Conference.html">Puppeteer</a> · <a href="https://aclanthology.org/2026.aacl-long.31/">BusMA</a> · <a href="https://aclanthology.org/2026.emnlp-main.1735/">Gated-Memory Routing</a> · <a href="https://proceedings.mlr.press/v306/guan26i.html">MOC</a> · <a href="https://proceedings.mlr.press/v306/wu26bg.html">LMNet</a> · <a href="https://proceedings.mlr.press/v306/pappu26a.html">Expertise Gap</a> · <a href="https://proceedings.mlr.press/v306/pei26a.html">CLSR / LSF</a> · <a href="https://arxiv.org/abs/2610.25851">ACTS</a> · <a href="https://proceedings.mlr.press/v306/pitre26a.html">Debate Diagnostics</a></td>
+  <td>MIT (current dataset card); Apache-2.0 (code); CDLA-Permissive-2.0 (MOC-reported artifact)</td>
+  <td>实际数据/代码/实验工件分列. 2026-01-18 option-space fix; source/version-specific terms</td>
+</tr>
+<tr>
+  <td>MMLU-Redux</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/yao26h.html">HieraMAS</a> · <a href="https://arxiv.org/abs/2612.03355">LatentCommBench</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>MMStar</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/yu26bf.html">L²-VMAS</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>MOSAIC Search-and-Rescue grids</td>
+  <td>协议/环境</td>
+  <td><a href="https://proceedings.mlr.press/v306/panchal26b.html">MOSAIC</a></td>
+  <td>未指明</td>
+  <td>源论文定义协议/环境；实现及第三方工件条款分别适用. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>MS MARCO</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/du26l.html">ProtocolBench</a> · <a href="https://proceedings.mlr.press/v306/li26fz.html">HeraSys</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>MuirBench</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/yu26bf.html">L²-VMAS</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>MultiAgentBench</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/wu26bp.html">TRUCE</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>MultiArith</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://huggingface.co/datasets/ChilleD/MultiArith/viewer/default/test?views%5B%5D=test">发布入口</a> · <a href="https://aclanthology.org/2026.acl-long.1764/">GTD</a> · <a href="https://proceedings.mlr.press/v306/zhao26af.html">MAGE</a> · <a href="https://proceedings.mlr.press/v306/zhang26ji.html">RADAR</a> · <a href="https://proceedings.mlr.press/v267/zhang25bi.html">MaAS</a> · <a href="https://arxiv.org/abs/2610.13144">Competence-Aware</a> · <a href="https://arxiv.org/abs/2603.19677">GoAgent</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>MultiNews</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://arxiv.org/abs/2606.03867">KG-MoA Summarization</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>MultiWebGen</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.1785/">发布入口</a> · <a href="https://aclanthology.org/2026.emnlp-main.1785/">DCA</a></td>
+  <td>Unnamed permissive research license (paper statement)</td>
+  <td>源论文描述发布；许可未具名. EMNLP2026 Appendix PDFp17</td>
+</tr>
+<tr>
+  <td>MultiXScience</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://arxiv.org/abs/2606.03867">KG-MoA Summarization</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>MUMBench</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://arxiv.org/abs/2609.12320">AIM / MUMBench</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>MuSiQue</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://arxiv.org/abs/2502.02533">MASS</a> · <a href="https://proceedings.mlr.press/v306/chen26gp.html">DECOR</a> · <a href="https://proceedings.mlr.press/v306/chen26et.html">Critic–Reasoner</a> · <a href="https://proceedings.mlr.press/v306/he26o.html">Search-R2</a> · <a href="https://aclanthology.org/2026.emnlp-main.2214/">CARL</a> · <a href="https://aclanthology.org/2026.acl-long.1399/">MHGPO</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>MVBench</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/yu26bf.html">L²-VMAS</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Narrative-Discourse</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/wang26jo.html">BACO</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Narrow Tunnel</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://arxiv.org/abs/2611.06409">ZSC / CFD</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>NASA/Lost-at-Sea/Student-President rankings</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/pappu26a.html">Expertise Gap</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Natural Questions</td>
+  <td>研究变体/案例</td>
+  <td><a href="https://arxiv.org/abs/2308.08155">AutoGen</a> · <a href="https://proceedings.mlr.press/v306/chen26gp.html">DECOR</a> · <a href="https://proceedings.mlr.press/v306/he26o.html">Search-R2</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Natural Questions entity adaptation</td>
+  <td>研究变体/案例</td>
+  <td><a href="https://proceedings.mlr.press/v306/chen26et.html">Critic–Reasoner</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Node-contribution attack protocols</td>
+  <td>协议/环境</td>
+  <td><a href="https://proceedings.mlr.press/v306/wu26cc.html">BPD</a></td>
+  <td>未指明</td>
+  <td>源论文定义协议/环境；实现及第三方工件条款分别适用. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Northwind</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://arxiv.org/abs/2610.07258">AMU / Lineage Governance</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>NoveltyBench</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/potter26b.html">Representation–Interaction</a> · <a href="https://proceedings.mlr.press/v306/wang26jo.html">BACO</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>OmniMATH</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://aclanthology.org/2026.aacl-long.31/">BusMA</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>OpenDeception</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/wu26p.html">OpenDeception</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>OptiGuide</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://arxiv.org/abs/2308.08155">AutoGen</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>OS-Harm</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/hagag26a.html">Architecture &amp; Security</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>OSWorld</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/hagag26a.html">Architecture &amp; Security</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Overcooked study adaptation</td>
+  <td>研究变体/案例</td>
+  <td><a href="https://arxiv.org/abs/2609.32939">Theory of Scene</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>PAC-Bench</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://aclanthology.org/2026.findings-acl.1552/">PAC-Bench</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>PandemicControl</td>
+  <td>协议/环境</td>
+  <td><a href="https://aclanthology.org/2026.findings-emnlp.979/">MACRO-LLM</a></td>
+  <td>未指明</td>
+  <td>源论文定义协议/环境；实现及第三方工件条款分别适用. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>PanoSent</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/wu26p.html">OpenDeception</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Paper-specific retrospective cardiovascular cases</td>
+  <td>研究变体/案例</td>
+  <td><a href="https://proceedings.mlr.press/v306/wang26cb.html">HetMedAgent</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>PARTNR-Dialog</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/zhou26i.html">LLawCo</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>PDDL transfer protocol</td>
+  <td>协议/环境</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.457/">LatentMem</a></td>
+  <td>未指明</td>
+  <td>源论文定义协议/环境；实现及第三方工件条款分别适用. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>PerfectBlend/OpenHermes</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/xiong26p.html">FusionRoute</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>PersuasionForGood</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/wu26p.html">OpenDeception</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>PersuGPT</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/wu26p.html">OpenDeception</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>PHEME</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://arxiv.org/abs/2611.41382">CRT</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>PKU-SafeRLHF-V</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/fang26f.html">Debate with Images</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>PlanBench</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/xie26o.html">TeamTR</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>PoisonRAG/HotpotQA</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/xu26ax.html">AcMAS</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Political-position simulation</td>
+  <td>协议/环境</td>
+  <td><a href="https://proceedings.mlr.press/v306/pitre26a.html">Debate Diagnostics</a></td>
+  <td>未指明</td>
+  <td>源论文定义协议/环境；实现及第三方工件条款分别适用. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>PopQA</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/chen26gp.html">DECOR</a> · <a href="https://aclanthology.org/2026.emnlp-main.457/">LatentMem</a> · <a href="https://proceedings.mlr.press/v306/he26o.html">Search-R2</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Prisoner's Dilemma</td>
+  <td>协议/环境</td>
+  <td><a href="https://proceedings.mlr.press/v306/tewolde26a.html">CoopEval</a></td>
+  <td>未指明</td>
+  <td>源论文定义协议/环境；实现及第三方工件条款分别适用. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>PrivacyLens</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/cheng26o.html">PrivAct</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Private-evidence QA protocol</td>
+  <td>协议/环境</td>
+  <td><a href="https://arxiv.org/abs/2612.03355">LatentCommBench</a></td>
+  <td>未指明</td>
+  <td>源论文定义协议/环境；实现及第三方工件条款分别适用. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>ProofNet</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/xin26d.html">BFS-Prover-V2</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>ProtocolBench document teams</td>
+  <td>协议/环境</td>
+  <td><a href="https://proceedings.mlr.press/v306/du26l.html">ProtocolBench</a></td>
+  <td>未指明</td>
+  <td>源论文定义协议/环境；实现及第三方工件条款分别适用. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>ProtocolBench medical probes</td>
+  <td>协议/环境</td>
+  <td><a href="https://proceedings.mlr.press/v306/du26l.html">ProtocolBench</a></td>
+  <td>未指明</td>
+  <td>源论文定义协议/环境；实现及第三方工件条款分别适用. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>ProverQA Hard</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://aclanthology.org/2026.findings-acl.233/">MAC-Reasoner</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Public Goods game</td>
+  <td>协议/环境</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.218/">Alignment Propagation</a> · <a href="https://arxiv.org/abs/2611.40554">Communication in Games</a> · <a href="https://proceedings.mlr.press/v306/tewolde26a.html">CoopEval</a> · <a href="https://proceedings.mlr.press/v306/potter26b.html">Representation–Interaction</a></td>
+  <td>未指明</td>
+  <td>源论文定义协议/环境；实现及第三方工件条款分别适用. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>PuzzleVQA</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://aclanthology.org/2026.aacl-long.31/">BusMA</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>QACC</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://arxiv.org/abs/2611.41382">CRT</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>QMSum</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.878/">MASCOT</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>RealWorldQA</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/yu26bf.html">L²-VMAS</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Red-Black</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.218/">Alignment Propagation</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>RedCode-Gen</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/hagag26a.html">Architecture &amp; Security</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Representation Wiki/MATH/GSM/TruthfulQA probes</td>
+  <td>研究变体/案例</td>
+  <td><a href="https://proceedings.mlr.press/v306/potter26b.html">Representation–Interaction</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>SagaLLM cited case</td>
+  <td>研究变体/案例</td>
+  <td><a href="https://proceedings.mlr.press/v306/yang26dy.html">Concurrency Control · Position</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>SAMSum</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/wu26cc.html">BPD</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>ScienceQA</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/pei26a.html">CLSR / LSF</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>ScienceWorld</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/park26h.html">Multi²</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>SciFIBench</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://aclanthology.org/2026.aacl-long.31/">BusMA</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Scrum interviews</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://zenodo.org/records/6624064">发布入口</a> · <a href="https://aclanthology.org/2026.emnlp-main.369/">Agent-as-Peer-Debriefer</a></td>
+  <td>CC BY4.0</td>
+  <td>开放存储. v1 2022-06-08; metadata modified2024-07-16</td>
+</tr>
+<tr>
+  <td>Silo-Bench cited case</td>
+  <td>研究变体/案例</td>
+  <td><a href="https://proceedings.mlr.press/v306/yang26dy.html">Concurrency Control · Position</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>SimpleQA</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/pappu26a.html">Expertise Gap</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>SimpleVQA</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/yu26bf.html">L²-VMAS</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Smallville</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://arxiv.org/abs/2304.03442">Generative Agents</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>SoftwareDev</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2024/hash/6507b115562bb0a305f1958ccc87355a-Abstract-Conference.html">MetaGPT</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Spatial Generative-Agents variant</td>
+  <td>研究变体/案例</td>
+  <td><a href="https://proceedings.mlr.press/v306/pan26k.html">ScaleSim</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Spider</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/yang26dh.html">MARS-SQL</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Spider-DK</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/yang26dh.html">MARS-SQL</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>SQuAD</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/miao26b.html">SDR</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>SRDD</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/f1320d2e2842169c6fc89dcbd80e94d0-Abstract-Conference.html">Puppeteer</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Stag Hunt</td>
+  <td>协议/环境</td>
+  <td><a href="https://proceedings.mlr.press/v306/tewolde26a.html">CoopEval</a></td>
+  <td>未指明</td>
+  <td>源论文定义协议/环境；实现及第三方工件条款分别适用. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>StateFuse validation/correction protocols</td>
+  <td>协议/环境</td>
+  <td><a href="https://arxiv.org/abs/2607.05844">StateFuse</a></td>
+  <td>未指明</td>
+  <td>源论文定义协议/环境；实现及第三方工件条款分别适用. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>StrategyQA</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.457/">LatentMem</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Streaming HotpotQA document protocol</td>
+  <td>协议/环境</td>
+  <td><a href="https://proceedings.mlr.press/v306/wang26ee.html">E-mem</a></td>
+  <td>未指明</td>
+  <td>源论文定义协议/环境；实现及第三方工件条款分别适用. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Sugarscape</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.218/">Alignment Propagation</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>SVAMP</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://huggingface.co/datasets/ChilleD/SVAMP/viewer/default/test?views%5B%5D=test">发布入口</a> · <a href="https://aclanthology.org/2026.acl-long.1764/">GTD</a> · <a href="https://proceedings.mlr.press/v306/zhao26af.html">MAGE</a> · <a href="https://proceedings.mlr.press/v306/guan26i.html">MOC</a> · <a href="https://proceedings.mlr.press/v306/zhang26ji.html">RADAR</a> · <a href="https://arxiv.org/abs/2610.13144">Competence-Aware</a> · <a href="https://arxiv.org/abs/2603.19677">GoAgent</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>SWE-bench Lite</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/hu26bg.html">EvoMAS</a> · <a href="https://aclanthology.org/2026.emnlp-main.2214/">CARL</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>SWE-bench Verified</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://arxiv.org/abs/2610.16120">ScaleMAS</a> · <a href="https://proceedings.mlr.press/v306/hu26bg.html">EvoMAS</a> · <a href="https://proceedings.mlr.press/v306/ruan26e.html">AOrchestra</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Synthetic MSM</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://arxiv.org/abs/2611.41382">CRT</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Tacit search-and-rescue cases</td>
+  <td>协议/环境</td>
+  <td><a href="https://aclanthology.org/2026.findings-emnlp.2015/">Tacit Coordination / Focal Points</a></td>
+  <td>未指明</td>
+  <td>源论文定义协议/环境；实现及第三方工件条款分别适用. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>TDKPS tweet/probe protocols</td>
+  <td>协议/环境</td>
+  <td><a href="https://proceedings.mlr.press/v306/bridgeford26a.html">TDKPS</a></td>
+  <td>未指明</td>
+  <td>源论文定义协议/环境；实现及第三方工件条款分别适用. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>TDW-MAT</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/pei26d.html">Tact / TRM</a> · <a href="https://proceedings.mlr.press/v306/zhou26i.html">LLawCo</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Terminal-Bench2.0</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/ruan26e.html">AOrchestra</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>TextCraft</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/park26h.html">Multi²</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>TicTacToe</td>
+  <td>协议/环境</td>
+  <td><a href="https://proceedings.mlr.press/v306/he26u.html">Strat-Reasoner</a></td>
+  <td>未指明</td>
+  <td>源论文定义协议/环境；实现及第三方工件条款分别适用. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Tiny Hanabi</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://arxiv.org/abs/2611.06409">ZSC / CFD</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>TLDR</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/liu26k.html">CoLLM-CC / DC</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>TPC-H schema adaptation</td>
+  <td>研究变体/案例</td>
+  <td><a href="https://arxiv.org/abs/2610.07258">AMU / Lineage Governance</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Traveler's Dilemma</td>
+  <td>协议/环境</td>
+  <td><a href="https://proceedings.mlr.press/v306/tewolde26a.html">CoopEval</a></td>
+  <td>未指明</td>
+  <td>源论文定义协议/环境；实现及第三方工件条款分别适用. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>TriviaQA</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://aclanthology.org/2026.acl-long.296/">DITS</a> · <a href="https://proceedings.mlr.press/v306/chen26gp.html">DECOR</a> · <a href="https://aclanthology.org/2026.emnlp-main.457/">LatentMem</a> · <a href="https://proceedings.mlr.press/v306/he26o.html">Search-R2</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Trust Game</td>
+  <td>协议/环境</td>
+  <td><a href="https://proceedings.mlr.press/v306/tewolde26a.html">CoopEval</a></td>
+  <td>未指明</td>
+  <td>源论文定义协议/环境；实现及第三方工件条款分别适用. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>TruthfulQA</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/wu26bg.html">LMNet</a> · <a href="https://proceedings.mlr.press/v306/li26fz.html">HeraSys</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Two-round visual shape counting</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/noorani26a.html">Online Collaboration Calibration</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>UCSB interviews</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://datadryad.org/dataset/doi:10.25349/D9402J">发布入口</a> · <a href="https://aclanthology.org/2026.emnlp-main.369/">Agent-as-Peer-Debriefer</a></td>
+  <td>CC0</td>
+  <td>开放去标识数据；Dryad数据条款. Published2021-10-05; file version2024-10-04</td>
+</tr>
+<tr>
+  <td>Upward-reporting obstructed-document tasks</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/guo26k.html">Upward Deception</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Urban-planning interview-derived questions</td>
+  <td>研究变体/案例</td>
+  <td><a href="https://proceedings.mlr.press/v306/pitre26a.html">Debate Diagnostics</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>USPTO-50K/FULL</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/li26gs.html">Retro-Expert</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>VerdictBench</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://huggingface.co/datasets/piggi/VerdictBench">发布入口</a> · <a href="https://proceedings.mlr.press/v306/sun26v.html">CyberJurors</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>VIKI-L2</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/pei26d.html">Tact / TRM</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>ViMs</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://arxiv.org/abs/2606.03867">KG-MoA Summarization</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>VN-MDS</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://arxiv.org/abs/2606.03867">KG-MoA Summarization</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>VQA2</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://aclanthology.org/2026.aacl-long.31/">BusMA</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>WebWalker</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://aclanthology.org/2026.acl-long.296/">DITS</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>WildChat</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/wang26jo.html">BACO</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>WorkBench</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/hu26bg.html">EvoMAS</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>WVS</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/seo26a.html">OG-MAR</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>xbench-DeepSearch2510</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://huggingface.co/datasets/xbench/DeepSearch-2510">发布入口</a> · <a href="https://arxiv.org/abs/2612.03504">COS</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>xCodeEval</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://aclanthology.org/2026.findings-acl.1393/">CollabCoder</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>ZebraLogic</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/xie26o.html">TeamTR</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>Zero-cost information-exchange protocol</td>
+  <td>协议/环境</td>
+  <td><a href="https://proceedings.mlr.press/v306/yadav26a.html">Zero-cost Cooperation</a></td>
+  <td>未指明</td>
+  <td>源论文定义协议/环境；实现及第三方工件条款分别适用. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+<tr>
+  <td>ZINC molecular candidates</td>
+  <td>具名数据/基准</td>
+  <td><a href="https://proceedings.mlr.press/v306/ran26a.html">MCCE</a></td>
+  <td>未指明</td>
+  <td>源论文描述；独立发布/访问条件未指明. 各研究所读版本、数据切片及协议定义</td>
+</tr>
+</tbody>
+</table>
+</main></body></html>

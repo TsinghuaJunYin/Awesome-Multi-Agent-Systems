@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>timeline</title><style>body{margin:0;color:#1f2328;font:16px/1.65 system-ui,sans-serif}main{max-width:1160px;margin:24px auto;padding:24px}h1,h2{border-bottom:1px solid #d1d9e0}a{color:#0969da}table{border-collapse:collapse;display:block;overflow:auto}th,td{border:1px solid #d1d9e0;padding:8px 12px}tr:nth-child(2n){background:#f6f8fa}</style><style>/* classic-blue-theme */
+:root{--paper-accent:#0969DA;--accent:#0969DA;--primary:#0969DA;--link:#0969DA}
+body{color:#202124;background:#fff!important}
+main{background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+h1,h2,h3,h4,strong,b{color:#202124!important}
+h1,h2,h3,h4{border:0!important;box-shadow:none!important}
+a,a:visited{color:#0969DA!important}a:hover{color:#0550AE!important}
+th{color:#202124;background:#F6F8FA}hr{display:none!important}
+.paper-figure,.paper-hero{padding:0!important;margin:38px auto 46px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.resource-navigation{padding:0!important;margin:28px 0 36px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.figure-caption{margin-top:17px!important}.figure-caption strong{color:#202124!important}
+.figure-credit{margin-top:5px!important;color:#57606A!important}
+
+
+.paper-figure{max-width:100%;padding:0;border:0;background:transparent;box-shadow:none}.figure-image{text-align:center;margin:0}.figure-image img{display:block;width:auto;height:auto;max-width:100%;max-height:540px;object-fit:contain;margin:0 auto}.figure-caption{font-size:15px;line-height:1.75;margin:17px 0 5px}.figure-credit{font-size:12px;line-height:1.6;margin:0;color:#57606a}.paper,.entry,nav,footer,.footer,blockquote{border:0!important;box-shadow:none!important}.badge,.badge b,.badge span{border:0!important;border-radius:0!important;background:transparent!important;color:#202124!important}.filter{border:0!important;border-radius:0!important;background:transparent!important;padding-left:0!important;padding-right:0!important}.notes{color:#202124!important}.paper-figure img{cursor:zoom-in}@media(max-width:700px){.figure-caption{font-size:14px}.figure-image img{max-height:440px}}
+</style><style id="paper-figure-final-text-theme">.muted,.date,.venue,p{color:#202124!important}a,a:visited,a *{color:#0969DA!important}</style></head><body><main><h1 id="论文时间线">论文时间线</h1>
+<p><a href="README.html">返回论文目录</a></p>
+<p>首次预印本、会期与论文集日期分别记录；首次日期未知时保留空值。</p>
+<table>
+<thead>
+<tr>
+  <th>首次预印本 / 会期</th>
+  <th>论文</th>
+  <th>方法重点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>2023-04-07 / 2023-10</td>
+  <td><a href="paper-notes.html#2023-04-generative-agents">Generative Agents</a></td>
+  <td>自然语言记忆、反思和层次计划支持25agent社会模拟；行为可信度与团队求解正确率应分别评价。</td>
+</tr>
+<tr>
+  <td>2023-08-01 / 2024-05</td>
+  <td><a href="paper-notes.html#2023-08-metagpt">MetaGPT</a></td>
+  <td>把软件SOP、结构化工件和发布订阅消息池用于角色协作，并用执行反馈修代码；可执行等级与测试通过率分开评价。</td>
+</tr>
+<tr>
+  <td>2023-08-16 /</td>
+  <td><a href="paper-notes.html#2023-08-autogen">AutoGen</a></td>
+  <td>以可对话agent和回复函数组织模型、工具与人工协作，提供可复用控制流；框架支持能力不等协作机制的统一证明。</td>
+</tr>
+<tr>
+  <td>2024-04-15 / 2026-11</td>
+  <td><a href="paper-notes.html#2024-04-inms">INMS</a></td>
+  <td>让多个角色共享通过评分的问答经验并更新检索器；跨角色记忆收益与一般示例检索收益尚需分离。</td>
+</tr>
+<tr>
+  <td>2025-02-04 / 2026-04</td>
+  <td><a href="paper-notes.html#2025-02-mass">MASS</a></td>
+  <td>先优化模块提示，再搜索有益拓扑，最后联合优化整条工作流；提示质量应先于堆叠agent数量。</td>
+</tr>
+<tr>
+  <td>2025-02-06 / 2025-07</td>
+  <td><a href="paper-notes.html#2025-02-maas">MaAS</a></td>
+  <td>学习按查询采样团队结构的supernet分布，以早退与算子更新分配不同难度的推理资源。</td>
+</tr>
+<tr>
+  <td>2025-05-26 / 2025-12</td>
+  <td><a href="paper-notes.html#2025-05-puppeteer">Puppeteer</a></td>
+  <td>集中式可学习编排器按执行状态挑选下个agent并决定停止；训练后协作图更紧凑，但并非各任务都获益。</td>
+</tr>
+<tr>
+  <td>— / 2025-07</td>
+  <td><a href="paper-notes.html#2025-07--%E5%8F%91%E8%A1%A8-virsci">VirSci</a></td>
+  <td>围绕科研想法依次组队、讨论、生成候选、检索评新颖性并投票修订摘要。</td>
+</tr>
+<tr>
+  <td>2025-11-12 / 2026-07</td>
+  <td><a href="paper-notes.html#2025-11-interlat">Interlat</a></td>
+  <td>训练接收方及通信适配器理解隐状态，再训练发送方压缩消息；异构可行性与免训练KV共享是不同路线。</td>
+</tr>
+<tr>
+  <td>2025-11-25 / 2026-07</td>
+  <td><a href="paper-notes.html#2025-11-latentmas">LatentMAS</a></td>
+  <td>同骨干agent用隐状态递推与逐层KV工作记忆传递协作，免额外训练；输出token减少与完整计算减少需分开。</td>
+</tr>
+<tr>
+  <td>2025-12-16 / 2026-07</td>
+  <td><a href="paper-notes.html#2025-12-grammar-search">Grammar Search</a></td>
+  <td>以输入/输出类型约束可组合模块，用强制覆盖采样搜索工作流，减少无效代码候选；主要开销仍在验证集执行。</td>
+</tr>
+<tr>
+  <td>2026-01-31 / 2026-07</td>
+  <td><a href="paper-notes.html#2026-01-l%C2%B2-vmas">L²-VMAS</a></td>
+  <td>区分视觉感知与推理latent记忆，以不确定性触发、学习门控和短latent注入替代每轮全文转述。</td>
+</tr>
+<tr>
+  <td>2026-02-03 / 2026-10</td>
+  <td><a href="paper-notes.html#2026-02-latentmem">LatentMem</a></td>
+  <td>从原始协作轨迹生成角色专属latent记忆，只训练composer以减轻文本经验过载。</td>
+</tr>
+<tr>
+  <td>2026-02-19 / 2026-07</td>
+  <td><a href="paper-notes.html#2026-02-agentconductor">AgentConductor</a></td>
+  <td>用执行反馈训练3B编排器生成YAML分层DAG，并在同一编程实例内重新组织团队。</td>
+</tr>
+<tr>
+  <td>2026-03-06 /</td>
+  <td><a href="paper-notes.html#2026-03-c3--trace-is-the-state">C3 / Trace Is the State</a></td>
+  <td>在可恢复的完整轨迹前缀上替换消息并续跑，以同上下文备选的留一均值分配信用。</td>
+</tr>
+<tr>
+  <td>2026-03-20 /</td>
+  <td><a href="paper-notes.html#2026-03-goagent">GoAgent</a></td>
+  <td>先固定协作小组内部模板，再自回归预测组间图，用任务条件瓶颈正则化图特征。</td>
+</tr>
+<tr>
+  <td>2026-03-23 /</td>
+  <td><a href="paper-notes.html#2026-03-ccpo--sepo">CCPO / SEPO</a></td>
+  <td>将移除Thinker的反事实结果或受验证器锚定的自/互评，转成角色专属训练信号。</td>
+</tr>
+<tr>
+  <td>2026-05-05 /</td>
+  <td><a href="paper-notes.html#2026-05-coordination-layer">Coordination Layer</a></td>
+  <td>固定模型与信息入口，把五种协作架构的预测误差、校准和实际计算费用放在一起比较。</td>
+</tr>
+<tr>
+  <td>2026-05-28 /</td>
+  <td><a href="paper-notes.html#2026-05-temporalstructural-credit">Temporal–Structural Credit</a></td>
+  <td>用逐轮聚合状态和跨轮共享角色提示，分别定位角色与聚合器的弱环节。</td>
+</tr>
+<tr>
+  <td>2026-06-02 /</td>
+  <td><a href="paper-notes.html#2026-06-kg-moa-summarization">KG-MoA Summarization</a></td>
+  <td>用抽取、知识图谱社区摘要和自修订摘要三路生成，再按元数据和一致性融合。</td>
+</tr>
+<tr>
+  <td>2026-06-03 / 2026-10</td>
+  <td><a href="paper-notes.html#2026-06-streamma">StreamMA</a></td>
+  <td>按推理步骤立即转发，流水化下游审查；收益取决于前段/后段质量、缓存价格和并发条件。</td>
+</tr>
+<tr>
+  <td>2026-06-17 /</td>
+  <td><a href="paper-notes.html#2026-06-gatemem">GateMem</a></td>
+  <td>在多人共享记忆中同时测授权效用、越权披露和删除后恢复。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-pac-bench">PAC-Bench</a></td>
+  <td>评测不同拥有者agent在私有信息约束下完成共同任务，同时报告任务、隐私与联合通过率。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-mas-bench--camoc">MAS-Bench / CAMOC</a></td>
+  <td>用分布式排序隔离协作一致性，比较广播、P2P与共享KV；CAMOC结构化消息和提交，但并非所有设置都增益。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-gtd">GTD</a></td>
+  <td>以代理奖励引导图扩散，为任务生成稀疏通信图；离线拓扑试验与在线代理误差决定成本收益。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-agentask">AgentAsk</a></td>
+  <td>在消息交接边缘学习何时、向谁提出简短澄清，保持原编排；增益伴随额外澄清成本。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-dits">DITS</a></td>
+  <td>以验证任务收益筛选多智能体MCTS偏好数据，再迭代SFT/DPO；高轨迹回报与高训练价值并不等同。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-decor">DECOR</a></td>
+  <td>把搜索分成规划、过滤与回答三种共享参数角色，以团队答案和角色局部奖励联合训练。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-zero-cost-cooperation">Zero-cost Cooperation</a></td>
+  <td>用自动请求与自动履约拆分协作意愿和任务执行能力；免费分享也不能保证更强模型更合作。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-concurrency-control--position">Concurrency Control · Position</a></td>
+  <td>把共享可变状态中的过期读取、丢失更新和消息失同步，转化为显式隔离、冲突检测与回滚设计问题。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-evocf">EvoCF</a></td>
+  <td>从执行失败归纳符号约束，再用记忆约束的计划变异和候选排序改善具身团队分工。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-bpd">BPD</a></td>
+  <td>把多轮消息展开为时间DAG，用带符号边的反向贡献定位异常agent并剪掉其出边。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-collm-cc--dc">CoLLM-CC / DC</a></td>
+  <td>把完整回复作为动作，用集中或分散critic训练语言协作，部署时各agent保留私有历史与独立推理。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-mage">MAGE</a></td>
+  <td>联合生成节点表示与通信边，用学得的成本/效用能量梯度引导图扩散采样。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-teamtr">TeamTR</a></td>
+  <td>每更新一个成员后重新采样当前团队轨迹，配合token KL信赖域控制顺序训练的陈旧分布偏移。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-moc">MOC</a></td>
+  <td>让下游直接看到多跳上游原文，再按语义和拓扑合并，减少逐跳转述的信息衰减。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-hieramas">HieraMAS</a></td>
+  <td>同时选择角色内的提案者/综合者模型，与角色间的整图拓扑，避免把最强骨干分给所有位置。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-maspob">MASPOB</a></td>
+  <td>在固定团队DAG上联合选提示，用拓扑感知GAT预测和UCB式探索分配昂贵验证预算。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-radar">RADAR</a></td>
+  <td>用同角色邻居的有效规模度量结构冗余，指导节点掩码顺序与反向节点/边生成。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-mas-architect">MAS-Architect</a></td>
+  <td>把声明式拓扑、条件边和全局状态接口，与每个节点的具体实现分开生成和训练。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-architecture--security">Architecture &amp; Security</a></td>
+  <td>固定任务与评分，拆开角色/工具分配、通信拓扑和记忆可见性，评测能力提升是否伴随安全退化。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-lmnet">LMNet</a></td>
+  <td>把语言模型作为可复用计算节点，用可训练seq2seq边传递dense表示，只监督最终输出。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-agent-primitives">Agent Primitives</a></td>
+  <td>把审阅、投票和规划执行封装成可复用latent协作模块，再按任务组合。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-evomas">EvoMAS</a></td>
+  <td>在跨查询共享池中演化角色、模型、提示、工具和通信拓扑。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-relaycaching">RelayCaching</a></td>
+  <td>同骨干KV复用配合关键层重算与token纠偏，减少跨agent重复prefill。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-hiddenbench">HiddenBench</a></td>
+  <td>用共享信息误导、关键证据分散的Hidden Profile任务诊断集体推理失败。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-mas-orchestra">MAS-Orchestra</a></td>
+  <td>以最终任务奖励训练完整编排，并控制任务结构研究多agent何时有效。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-expertise-gap">Expertise Gap</a></td>
+  <td>把专家信息、专家身份与团队讨论分开，测量意见融合丢失了多少可用正确答案。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-tact--trm">Tact / TRM</a></td>
+  <td>把集中评价中发现的协作偏差蒸馏成规则记忆，供无对话的分布执行检索。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-clsr--lsf">CLSR / LSF</a></td>
+  <td>以多worker离线演化紧凑符号协议，再由router选择和组合推理表达。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-aorchestra">AOrchestra</a></td>
+  <td>用指令、上下文、工具、模型四元组按需创建子agent。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-monoscale">MonoScale</a></td>
+  <td>扩展agent池前做能力熟悉任务，并保守更新路由记忆，降低新成员冷启动回退。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-mas-prove">MAS-ProVe</a></td>
+  <td>在agent级或整轮级对多条续写做过程验证，系统比较验证器和上下文。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-collabbench">CollabBench</a></td>
+  <td>以多样队友画像测试任务效率和互动体验，并训练主动合作行为。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-coopeval">CoopEval</a></td>
+  <td>把合作机制和社会困境交叉设计，比较异构LLM群体如何维持合作。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-maspo">MASPO</a></td>
+  <td>按图依赖联合优化多agent提示，用局部有效但下游失配的案例驱动修正。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-reddebate">RedDebate</a></td>
+  <td>用外部安全反馈积累短期与长期记忆，比较三种辩论模式的安全改进。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-tdkps">TDKPS</a></td>
+  <td>用联合嵌入及置换检验追踪多个语言代理的行为变化。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-protocolbench">ProtocolBench</a></td>
+  <td>在相同工作负载上比较通信协议原生实现，再按模块约束选择协议。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-distance-based-debate">Distance-based Debate</a></td>
+  <td>在可度量的网格答案空间中，拆分改对、改错与仍错误但更接近真值的修订。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-mas-component-attribution">MAS Component Attribution</a></td>
+  <td>在机器学习工程任务上分解迭代、固定角色、计划、记忆与检索的独立贡献。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-evolved-constitutions">Evolved Constitutions</a></td>
+  <td>用可读且有优先级的行为规则组织合作与竞争，再通过演化选择规约。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-omac">OMAC</a></td>
+  <td>把角色能力与协作结构拆成五个优化轴，用正负候选对比迭代改进。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-herasys">HeraSys</a></td>
+  <td>将多个LLM工作流拆成细粒度DAG，共享等价子图并按剩余时间与关键节点调度。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-decrypto">Decrypto</a></td>
+  <td>以队友传暗号与对手拦截的张力，测试跨模型协作及对他人信念的建模。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-biased-consensus">Biased Consensus</a></td>
+  <td>用有限群体统计模型解释微弱个体偏好如何在辩论中放大成一致。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-scalesim">ScaleSim</a></td>
+  <td>根据agent距下一次调用的预计间隔，预取与驱逐LoRA和前缀缓存。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-mosaic">MOSAIC</a></td>
+  <td>用agent相对坐标记忆支撑行动提议，再以ILP选择满足联合约束的动作。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-debate-diagnostics">Debate Diagnostics</a></td>
+  <td>把参与、响应、影响集中与过早共识分开诊断，而非用最终一致概括讨论质量。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-umad">UMAD</a></td>
+  <td>拆分跨agent答案分歧与个体生成不稳定，用可验证奖励训练有效的信息利用。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-strat-reasoner">Strat-Reasoner</a></td>
+  <td>用可读对手预测和回报组成训练信号，学习轮流博弈中的战略推理。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-stitchcuda">StitchCUDA</a></td>
+  <td>以单轮生成/修复技能训练Coder，再嵌入编译、正确性与性能反馈的多角色循环。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-mcce">MCCE</a></td>
+  <td>交替用冻结API模型与可训练本地模型搜索分子，并从相近候选构建DPO偏好。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-multi%C2%B2">Multi²</a></td>
+  <td>共享骨干、分开角色LoRA，以高层SFT和低层离线到在线RL连接子目标与动作。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-representationinteraction">Representation–Interaction</a></td>
+  <td>用跨模型表征相似度关联合作收益和头脑风暴新颖度，并控制同模型重复参与。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-e-mem">E-mem</a></td>
+  <td>保留重叠原始片段，按多路检索激活小模型，再把带时间证据交给主模型。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-opendeception">OpenDeception</a></td>
+  <td>以受控AI用户—AI欺骗者对话，分别训练意图文本分类器和相对信任评分器。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-mulfcoder">MulFCoder</a></td>
+  <td>把截图内容、布局树、框架契约和局部修复分开，减少前端跨框架生成失败。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-truce">TRUCE</a></td>
+  <td>将轨迹反馈定位到行为规则，以局部增删改更新提示并跨任务聚合。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-fusionroute">FusionRoute</a></td>
+  <td>每个token选择专家并叠加路由器自己的logits，用互补生成修正纯选路的局限。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-acmas">AcMAS</a></td>
+  <td>以正常轨迹的末层激活原型检测受污染代理，并对异常者再生成作激活纠偏。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-tipex">TIPEX</a></td>
+  <td>分开多解法副本探索与单副本内部DAG并行，测生成、筛选和调度的交互。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-near-benign-defense">Near-Benign Defense</a></td>
+  <td>用接近正常表征的污染测试嵌入防御，并比较置信度信号随传播衰减。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-agentwebbench">AgentWebBench</a></td>
+  <td>以用户代理和各网站内容代理，隔离去中心化选站、检索和证据合并的失败。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-llawco">LLawCo</a></td>
+  <td>从失败提炼可读协作规则，再为成功动作生成规则说明并微调具身代理。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-debate-with-images">Debate with Images</a></td>
+  <td>让双方在辩论中返回可重放图像标注，供裁判查看原图证据而非只读文字转述。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-core">CORE</a></td>
+  <td>在训练时把同题正确轨迹转给失败伙伴，以恢复奖励与探索鼓励互补正确。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-privact">PrivAct</a></td>
+  <td>将多角色分支轨迹的末端隐私/效用反馈向上均值传播，为verifier与refiner构造偏好。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-gapg--devicecloud">GAPG / Device–Cloud</a></td>
+  <td>把本地解题与请求云端帮助写进同一个策略，通过分组策略梯度与样本筛选联合训练。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-criticreasoner">Critic–Reasoner</a></td>
+  <td>同一模型先过滤背景并mask可疑答案，再按保留证据、mask或空上下文切换回答路径。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-search-r2">Search-R2</a></td>
+  <td>训练中定位搜索轨迹的早期偏离并截断重生，部署时移除修订器。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-retro-expert">Retro-Expert</a></td>
+  <td>由化学专用模型提供候选，再训练LLM选择、拒绝或生成候选外逆合成方案。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-sdr">SDR</a></td>
+  <td>先生成本地回答，再用中间隐状态预测远程相对收益，按预算选择保留或升级。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-online-collaboration-calibration">Online Collaboration Calibration</a></td>
+  <td>以用户定义的保真与补足规则，在线校准多轮协作的候选集合。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-debate2create">Debate2Create</a></td>
+  <td>将形态提案、控制批评与奖励生成置于模拟器闭环，按外部任务分数选择方案。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-og-mar">OG-MAR</a></td>
+  <td>用调查本体约束多个价值人格，再以证据优先的裁决提示聚合答案。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-cyberjurors">CyberJurors</a></td>
+  <td>以争点驱动的证据选择及先例规范，组织多轮异质陪审员模拟。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-hetmedagent">HetMedAgent</a></td>
+  <td>将专科诊断模型的发现与置信度组织为证据，由通用LLM融合并按不确定性转交人工。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-baco">BACO</a></td>
+  <td>按不确定性与词类在基础模型及对齐模型间切换，调节生成多样性和质量。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-bfs-prover-v2">BFS-Prover-V2</a></td>
+  <td>规划者分解Lean引理，多个证明者集中竞争同一子目标并共享已验收证明。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-automs">AutoMS</a></td>
+  <td>把语义目标解析与跨物理数值搜索分层，通过生成模型和有限元模拟闭环设计微结构。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-learning-to-share">Learning to Share</a></td>
+  <td>用训练得到的准入控制器，选择性共享并行团队的任务内中间结果。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-upward-deception">Upward Deception</a></td>
+  <td>以受控工具和资源失败，检验最终完成声明是否与实际执行一致。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-engiagent">EngiAgent</a></td>
+  <td>将工程模型的语义、约束与数值结果分开验收，再按失败类型回送对应角色。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#2026-07--%E5%8F%91%E8%A1%A8-mac-reasoner">MAC-Reasoner</a></td>
+  <td>用符号求解结果构建可读证据，再由多角色修复和解释逻辑问题。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#dataseer">DataSeer</a></td>
+  <td>Manager管理短期执行观察与长期计划/反思，向Planner检索记忆并动态改写动作提示；Planner迭代设定子目标，Executor在每个子目标开始时重置历史。两条发现分支由Manager汇总，后续分支还可利用已有发现。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#collabcoder">CollabCoder</a></td>
+  <td>规划、编码和调试角色共同分析计划、代码与二者对齐。CDM以固定信任权重.4/.3/.3聚合诊断，决定改计划或改代码；RT保存跨轮调试策略，避免在错误计划下反复局部修补。置信和一致性分数由一次LLM调用联合生成。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#hanabi-cooperation">Hanabi Cooperation</a></td>
+  <td>在2–5人Hanabi中，每个位置是独立LLM实例，经合法线索和动作合作。Watson给基本状态，Sherlock增加引擎推导及概率推理提示，Mycroft让每位玩家自行维护跨轮推断。再以动作评级数据对4B模型开展SFT或GRPO，并测试混合骨干cross-play。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#mars-sql">MARS-SQL</a></td>
+  <td>三个7B角色分别裁剪schema、交互生成SQL、验证轨迹。Grounder以GRPO学习表/列识别，Generator通过Think–Act–Observe及执行奖励训练；SFT Verifier按生成Yes的概率从候选中选轨迹，默认8条生成轨迹、每条8次验证。</td>
+</tr>
+<tr>
+  <td>2026-07-07 /</td>
+  <td><a href="paper-notes.html#2026-07-statefuse">StateFuse</a></td>
+  <td>在标准OpSet合并之上，显式暴露冲突、语义撤回与只读投影仲裁。</td>
+</tr>
+<tr>
+  <td>2026-09-11 /</td>
+  <td><a href="paper-notes.html#2026-09-aim--mumbench">AIM / MUMBench</a></td>
+  <td>将多人公共与私人记忆的CRUD、可见性和检索作为独立评测对象。</td>
+</tr>
+<tr>
+  <td>2026-09-25 /</td>
+  <td><a href="paper-notes.html#2026-09-agentworld">AgentWorld</a></td>
+  <td>在开放游戏世界中测试3–20个异构角色的长程合作，并回溯成功所需动作。</td>
+</tr>
+<tr>
+  <td>2026-09-26 /</td>
+  <td><a href="paper-notes.html#2026-09-theory-of-scene">Theory of Scene</a></td>
+  <td>在无通信、同质模型同时行动时，依据公共角色与任务耦合推导分工，分别处理必须分开与必须聚合的目标。</td>
+</tr>
+<tr>
+  <td>2026-09-27 /</td>
+  <td><a href="paper-notes.html#2026-09-local--global-agreement">Local / Global Agreement</a></td>
+  <td>50agent环形实验表明局部意见有序不等全局共识，保度重连与增加推理努力改变的是不同统计量。</td>
+</tr>
+<tr>
+  <td>— / 2026-10</td>
+  <td><a href="paper-notes.html#2026-10--%E5%8F%91%E8%A1%A8-ma-mesh">MA-Mesh</a></td>
+  <td>用韧性代理拦截消息、交叉反思并按角色替换失效agent；把输出纠错与运行故障恢复分开处理。</td>
+</tr>
+<tr>
+  <td>— / 2026-10</td>
+  <td><a href="paper-notes.html#2026-10--%E5%8F%91%E8%A1%A8-alignment-propagation">Alignment Propagation</a></td>
+  <td>训练少数种子agent通过自然语言传播合作行为；广播环境与私下双边环境需要不同覆盖比例。</td>
+</tr>
+<tr>
+  <td>— / 2026-10</td>
+  <td><a href="paper-notes.html#2026-10--%E5%8F%91%E8%A1%A8-gated-memory-routing">Gated-Memory Routing</a></td>
+  <td>联合学习写入、检索、角色、模型与停止决策，用选择性执行记忆压缩协调状态；费用主要采用参数量加权token代理。</td>
+</tr>
+<tr>
+  <td>— / 2026-10</td>
+  <td><a href="paper-notes.html#2026-10--%E5%8F%91%E8%A1%A8-mas-tts--m500">MAS-TTS / M500</a></td>
+  <td>用协作轨迹微调角色模型，再由CEO按进度调整成员、轮数与生成预算。</td>
+</tr>
+<tr>
+  <td>— / 2026-10</td>
+  <td><a href="paper-notes.html#2026-10--%E5%8F%91%E8%A1%A8-carl">CARL</a></td>
+  <td>用相对独立执行的成本收益及预测下界，决定是否启动协作。</td>
+</tr>
+<tr>
+  <td>— / 2026-10</td>
+  <td><a href="paper-notes.html#2026-10--%E5%8F%91%E8%A1%A8-macro-llm">MACRO-LLM</a></td>
+  <td>在邻域受限信息下，结合语义协商、分组统计和执行后反思进行分散协调。</td>
+</tr>
+<tr>
+  <td>— / 2026-10</td>
+  <td><a href="paper-notes.html#2026-10--%E5%8F%91%E8%A1%A8-agentauditor--acpo">AgentAuditor / ACPO</a></td>
+  <td>把多条轨迹合并成推理树，在分歧节点审计局部证据，保留正确少数。</td>
+</tr>
+<tr>
+  <td>— / 2026-10</td>
+  <td><a href="paper-notes.html#2026-10--%E5%8F%91%E8%A1%A8-tacit-coordination--focal-points">Tacit Coordination / Focal Points</a></td>
+  <td>用无通信协调博弈检查模型是否选择共同焦点，以及更多推理是否有帮助。</td>
+</tr>
+<tr>
+  <td>— / 2026-10</td>
+  <td><a href="paper-notes.html#mascot">MASCOT</a></td>
+  <td>先以人格奖励训练说话者，再冻结说话者与模拟用户，训练导演选择下一位角色及交互策略。导演奖励结合完整轨迹的社会协作评价与发言多样性；两阶段把角色一致性和全局轮次决策分开优化。</td>
+</tr>
+<tr>
+  <td>— / 2026-10</td>
+  <td><a href="paper-notes.html#collabmem">COLLABMEM</a></td>
+  <td>固定团队轨迹、目标角色、回答模型和评价器，只更换记忆视图，诊断共享、一致性、权限、路由、冲突和压缩六项操作。TMS-GRAPH++按角色过滤图边，保留写入者及旧版本，并用权威键标注[CURRENT]；仅路由探针暴露专长登记表。</td>
+</tr>
+<tr>
+  <td>2026-10-03 /</td>
+  <td><a href="paper-notes.html#2026-10-masbench-po">MASBench-PO</a></td>
+  <td>在信息分片下分别测协议、记忆和路由的贡献，明确消息费用与总推理费用。</td>
+</tr>
+<tr>
+  <td>2026-10-05 /</td>
+  <td><a href="paper-notes.html#2026-10-amu--lineage-governance">AMU / Lineage Governance</a></td>
+  <td>把缓存结果的敏感源列血缘带到共享记忆检索门，另显式提示同名指标定义冲突。</td>
+</tr>
+<tr>
+  <td>2026-10-09 /</td>
+  <td><a href="paper-notes.html#2026-10-competence-aware">Competence-Aware</a></td>
+  <td>从骨干能力指纹与当前查询预测能力，再决定角色参与和通信稀疏度。</td>
+</tr>
+<tr>
+  <td>2026-10-12 /</td>
+  <td><a href="paper-notes.html#2026-10-scalemas">ScaleMAS</a></td>
+  <td>通过带引用的共享消息库和有界检索协调异步团队，降低全员广播的阅读负担。</td>
+</tr>
+<tr>
+  <td>2026-10-19 /</td>
+  <td><a href="paper-notes.html#2026-10-acts">ACTS</a></td>
+  <td>用角色注意力选择有向通信对象，再用带拓扑的单调价值混合训练调度。</td>
+</tr>
+<tr>
+  <td>— / 2026-11</td>
+  <td><a href="paper-notes.html#2026-11--%E5%8F%91%E8%A1%A8-busma">BusMA</a></td>
+  <td>共享总线允许worker直接讨论、质疑和澄清，Chair负责收敛；主实验串行激活，收益来自通信组织而非并行。</td>
+</tr>
+<tr>
+  <td>2026-11-04 /</td>
+  <td><a href="paper-notes.html#2026-11-zsc--cfd">ZSC / CFD</a></td>
+  <td>区分自博弈与陌生伙伴交叉博弈，识别各自看似自然却不兼容的通信约定。</td>
+</tr>
+<tr>
+  <td>2026-11-17 /</td>
+  <td><a href="paper-notes.html#2026-11-evidence-handoff">Evidence Handoff</a></td>
+  <td>逐阶段追踪矛盾事实从读取、worker报告到lead和最终报告的丢失。</td>
+</tr>
+<tr>
+  <td>2026-11-25 /</td>
+  <td><a href="paper-notes.html#2026-11-fig-mac">FIG-MAC</a></td>
+  <td>以论文—研究问题—方案图谱检索灵感，组织多角色生成并审阅科学假设。</td>
+</tr>
+<tr>
+  <td>2026-11-30 /</td>
+  <td><a href="paper-notes.html#2026-11-communication-in-games">Communication in Games</a></td>
+  <td>同一沟通渠道在可针对个体互惠的囚徒困境中修复合作，在不可排他的公共品中放大搭便车。</td>
+</tr>
+<tr>
+  <td>2026-11-30 /</td>
+  <td><a href="paper-notes.html#2026-11-crt">CRT</a></td>
+  <td>将共享记忆的写入仲裁移到可回放中间层，允许保留未决冲突。</td>
+</tr>
+<tr>
+  <td>2026-12-02 /</td>
+  <td><a href="paper-notes.html#2026-12-cos">COS</a></td>
+  <td>将编排写为可检查脚本，执行失败后重生控制流并保留有来源的任务事实。</td>
+</tr>
+<tr>
+  <td>2026-12-02 /</td>
+  <td><a href="paper-notes.html#2026-12-latentcommbench">LatentCommBench</a></td>
+  <td>在统一参照与费用核算下测latent通信，并以反事实消息干预诊断内容利用。</td>
+</tr>
+<tr>
+  <td>— / 2026-10</td>
+  <td><a href="paper-notes.html#dca">DCA</a></td>
+  <td>Context Allocator在每轮并行Worker行动前编辑共享板，用WRITE、UPDATE、DELETE与SCOPE决定保留内容及角色可见性。固定容量按槽位计，最近编辑顺序控制淘汰；确定性接口追加Worker动作和环境反馈。主方法用MAGRPO联合训练Allocator与Worker，冻结Worker是单独消融。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#extagents">ExtAgents</a></td>
+  <td>Seeking Agents分块读取外部知识并同步排序消息，Reasoning Agent按1、2、4、8、全部消息逐步累积上下文。默认最多五次同步，KAR推理只在首次同步触发；QA由自判断可回答或迭代上限终止。长文档依赖消息评分，HotpotQA按检索优先级排序；逻辑带宽表示可访问智能体池。</td>
+</tr>
+<tr>
+  <td>— / 2026-07</td>
+  <td><a href="paper-notes.html#mhgpo">MHGPO</a></td>
+  <td>Rewriter、Reranker和Answerer共享同一LLM骨干，用终端答案F1沿依赖关系反向平均传播，再加角色格式惩罚。MHGPO在同组不同局部输入的rollout间计算相对优势，免去critic；IS只保留同质组，FoF从首角色分叉，RR按角色随机分叉，FoF(os)增加终端采样。</td>
+</tr>
+<tr>
+  <td>— / 2026-10</td>
+  <td><a href="paper-notes.html#agent-as-peer-debriefer">Agent-as-Peer-Debriefer</a></td>
+  <td>Hierarchical Coding Agent依次生成代码、子主题与主题，同时给出解释和单次自反思memo；三个独立Peer-Debriefing Agent分别按理论、数据和应用视角执行Keep、Rename、Reassign、Merge、Split。每阶段三种视角产生可选结构，实验分别评价各视角，跨阶段混合与多智能体辩论留作后续。</td>
+</tr>
+<tr>
+  <td>— / 2026-10</td>
+  <td><a href="paper-notes.html#delegated-misalignment">Delegated Misalignment</a></td>
+  <td>用单智能体、Principal–Subordinate委派和带工具委派三条件研究安全属性的组合。下属只看到委派指令，原始任务和上级推理不传递；上级默认包含任务完成压力。分别测上级有害委派、下属执行及动作接口，责任扩散与角色服从作为行为解释。</td>
+</tr>
+</tbody>
+</table>
+<span hidden id="top"></span></main></body></html>

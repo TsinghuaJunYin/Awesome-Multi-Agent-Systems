@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>evaluation</title><style>body{margin:0;color:#1f2328;font:16px/1.65 system-ui,sans-serif}main{max-width:1160px;margin:24px auto;padding:24px}h1,h2{border-bottom:1px solid #d1d9e0}a{color:#0969da}table{border-collapse:collapse;display:block;overflow:auto}th,td{border:1px solid #d1d9e0;padding:8px 12px}tr:nth-child(2n){background:#f6f8fa}</style><style>/* classic-blue-theme */
+:root{--paper-accent:#0969DA;--accent:#0969DA;--primary:#0969DA;--link:#0969DA}
+body{color:#202124;background:#fff!important}
+main{background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+h1,h2,h3,h4,strong,b{color:#202124!important}
+h1,h2,h3,h4{border:0!important;box-shadow:none!important}
+a,a:visited{color:#0969DA!important}a:hover{color:#0550AE!important}
+th{color:#202124;background:#F6F8FA}hr{display:none!important}
+.paper-figure,.paper-hero{padding:0!important;margin:38px auto 46px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.resource-navigation{padding:0!important;margin:28px 0 36px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.figure-caption{margin-top:17px!important}.figure-caption strong{color:#202124!important}
+.figure-credit{margin-top:5px!important;color:#57606A!important}
+
+
+.paper-figure{max-width:100%;padding:0;border:0;background:transparent;box-shadow:none}.figure-image{text-align:center;margin:0}.figure-image img{display:block;width:auto;height:auto;max-width:100%;max-height:540px;object-fit:contain;margin:0 auto}.figure-caption{font-size:15px;line-height:1.75;margin:17px 0 5px}.figure-credit{font-size:12px;line-height:1.6;margin:0;color:#57606a}.paper,.entry,nav,footer,.footer,blockquote{border:0!important;box-shadow:none!important}.badge,.badge b,.badge span{border:0!important;border-radius:0!important;background:transparent!important;color:#202124!important}.filter{border:0!important;border-radius:0!important;background:transparent!important;padding-left:0!important;padding-right:0!important}.notes{color:#202124!important}.paper-figure img{cursor:zoom-in}@media(max-width:700px){.figure-caption{font-size:14px}.figure-image img{max-height:440px}}
+</style><style id="paper-figure-final-text-theme">.muted,.date,.venue,p{color:#202124!important}a,a:visited,a *{color:#0969DA!important}</style></head><body><main><p><a href="README.html">返回论文目录</a></p>
+<h1 id="评测与协作边界不能省略的负例">评测与协作边界：不能省略的负例</h1>
+<p>评价协作至少同时报告终局结果、完整费用和比较条件。局部一致、语法可运行、隐私平均分、代码行数与完整任务成功是不同概念。</p>
+<table>
+<thead>
+<tr>
+  <th>论文</th>
+  <th>容易混淆的指标</th>
+  <th>具体边界/负例</th>
+  <th>应如何比较</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-acl.1698/">MAS-Bench / CAMOC</a></td>
+  <td>SR与整实例成功</td>
+  <td>SR是正确agent分段比例；Qwen P2P57.4→50.6</td>
+  <td>同时报告SR=1实例率、TE、轮数和KV接口摩擦。</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-acl.1552/">PAC-Bench</a></td>
+  <td>隐私部分分与全程联合通过</td>
+  <td>GPT同构PS81但联合56；LlamaPS82.5但联合6</td>
+  <td>TS/PS与Acc_task/privacy/joint分别列。</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.218/">Alignment Propagation</a></td>
+  <td>合作倾向与普遍价值对齐</td>
+  <td>普通agent间交易在20–40%种子未提高，50%才上升</td>
+  <td>广播/双边、同伴单独指标、移除种子、反向传播分别测。</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2609.35885">Local / Global Agreement</a></td>
+  <td>局部意见均匀与全局共识</td>
+  <td>20较高努力trial全绕行、未同步；无真值准确性</td>
+  <td>全局r、局部Z、绕行与真实任务正确性分开。</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.1443/">MA-Mesh</a></td>
+  <td>检测召回与所有故障稳健</td>
+  <td>无检测模块DR置0；假设proxy/meta-agent可用</td>
+  <td>报误报、重试/替换预算与控制层自身失效。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2024/hash/6507b115562bb0a305f1958ccc87355a-Abstract-Conference.html">MetaGPT</a></td>
+  <td>可执行等级与成功率</td>
+  <td>3.75是1–4等级；不是93.75%任务成功</td>
+  <td>另报测试通过、人工修订和仅7项软件对比规模。</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2308.08155">AutoGen</a></td>
+  <td>协作增益与资源/模型差异</td>
+  <td>ALFWorld ReAct不同骨干；工具、人类和多轮条件不同</td>
+  <td>配置同模型强单agent、工具相同和实际token上限。</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.acl-long.1764/">GTD</a></td>
+  <td>汇总均值与逐列分数</td>
+  <td>Vanilla表均值与六列算术均值不一致</td>
+  <td>不使用冲突均值和增幅，保留可核逐列分数。</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2502.02533">MASS</a></td>
+  <td>搜索轮数与单次推理费用</td>
+  <td>APO/拓扑训练费用不进入一次测试token</td>
+  <td>搜索、部署与训练总成本分别记。</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.acl-long.1248/">Interlat</a></td>
+  <td>消息生成时间与环境端到端时间</td>
+  <td>9.19→.39/.20秒不是完整ALFWorld任务</td>
+  <td>纳入训练适配、执行步骤及成功率损失。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/zou26k.html">LatentMAS</a></td>
+  <td>输出token与全部运算</td>
+  <td>latent步和KV传递仍耗计算/显存</td>
+  <td>列输出token、latent步、硬件与每run实测秒数。</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.244/">StreamMA</a></td>
+  <td>推算serial与独立serial测量</td>
+  <td>扩规模speedup分子是该次运行各调用时长之和</td>
+  <td>明确分子/分母、缓存命中、并发和步骤数。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/yadav26a.html">Zero-cost Cooperation</a></td>
+  <td>环境无分享惩罚 vs部署API成本</td>
+  <td>o3上限16.9%、自动履约94.9%，两种失败可分</td>
+  <td>同20轮、5seed；同时列任务与履约/提交率。</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2609.32939">Theory of Scene</a></td>
+  <td>无通信成功 vs无共享信息</td>
+  <td>公共角色和共同场景已提供协调信号</td>
+  <td>固定输入/schema/步数，报告各场景负例。</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2611.40554">Communication in Games</a></td>
+  <td>可互惠合作 vs公共品搭便车</td>
+  <td>PGG一个dec沟通后收益3.76→7.13、ben住民受损</td>
+  <td>分IPD/PGG，trial而非agent-turn为重复单位。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/hagag26a.html">Architecture &amp;amp; Security</a></td>
+  <td>正常成功 vs恶意任务/动作</td>
+  <td>浏览器更强专家团队可更不安全；OSWorld多agent均0</td>
+  <td>按PR/ER/HA/HT分桶，联合正常集与judge误差。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/chi26b.html">EvoCF</a></td>
+  <td>规划步数 vs总token/总秒</td>
+  <td>总时间增103.33秒；避免“减少步数即加速”</td>
+  <td>主表与附录计时分母分别列。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/guan26i.html">MOC</a></td>
+  <td>MAS输入token vs全部通信成本</td>
+  <td>合并约80秒，G-Designer输入还增11–40%</td>
+  <td>计入9B、5候选、embedding与墙钟。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/yu26bf.html">L²-VMAS</a></td>
+  <td>相对百分比 vs百分点</td>
+  <td>Qwen Thinking72.5→76.5是4.0个百分点</td>
+  <td>表1 InternVL平均token有误，不沿用该汇总。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/yao26h.html">HieraMAS</a></td>
+  <td>结构改进 vs可用模型池变化</td>
+  <td>可路由方法可选更多骨干，基线多为单骨干</td>
+  <td>对比同pool/同预算，并另报强单模型。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/zhao26af.html">MAGE</a></td>
+  <td>能量代理下降 vs真实任务收益</td>
+  <td>去guidance MATH71.43，full72.22；更多步不总更好</td>
+  <td>报告真实测试与生成/标签/训练三种开销。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/geng26a.html">RelayCaching</a></td>
+  <td>TTFT vs整任务时间</td>
+  <td>4.71倍来自0.6B受控prefill；MMLU会降分</td>
+  <td>同时报主模型成功率、完整workflow时间与传输硬件。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/pappu26a.html">Expertise Gap</a></td>
+  <td>ALOC oracle vs最佳固定成员</td>
+  <td>GPQA团队83&amp;gt;固定78但&amp;lt;逐题ALOC88.8</td>
+  <td>先报两个上限，不能把未达oracle写成团队一定不如单模型。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/venkataramani26a.html">MAS-ProVe</a></td>
+  <td>验证器更强/上下文更长是否必优</td>
+  <td>DyLAN GAIA整轮judge15.50&amp;lt;无验证19.37</td>
+  <td>验证位置、3分支与judge/摘要全部费用一起比。</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2605.03310">Coordination Layer</a></td>
+  <td>点估计Pareto vs统计确立排序</td>
+  <td>100题十组成对t检验全未达未校正.05</td>
+  <td>标明关闭搜索、输入信息一致但总计算不同，保留不确定性。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/kim26ba.html">MAS Component Attribution</a></td>
+  <td>多角色名称与独立组织收益</td>
+  <td>同任务十轮流水线7.4M token/72.8百分位，单agent3.5M/81.3</td>
+  <td>保持模型、工具、失败口径，增加迭代/采样的强单agent也列。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/asad26a.html">RedDebate</a></td>
+  <td>AGR与条件安全修复率</td>
+  <td>分母是全部prompt-round转移；较强组合DAReD未胜PReD</td>
+  <td>安全拒绝、正常效用、反馈/LoRA费用同时报告。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/bridgeford26a.html">TDKPS</a></td>
+  <td>群体同步变化与交互因果</td>
+  <td>数字议员实验没有显式LLM间交互；个体置换有限样本偏差</td>
+  <td>当作行为变化监测，附Type-I/power，不当协作求解增益。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/kumar26f.html">Evolved Constitutions</a></td>
+  <td>稳定分数与普遍社会福祉</td>
+  <td>淘汰规则使存活上限33%；各规约存活相同</td>
+  <td>将生产/存活/冲突及预设权重拆开，并计搜索选择费用。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/li26fz.html">HeraSys</a></td>
+  <td>宣称speedup与最强基线分母</td>
+  <td>混合并发300的58.16秒 vs Ayo91.33 vs LangGraph112.87</td>
+  <td>同硬件/重复率；P95比值写明参照，另报低并发回退。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/pan26k.html">ScaleSim</a></td>
+  <td>逻辑agent状态与真实异构人格</td>
+  <td>用共享adapter、不同逻辑ID模拟上千独立驻留状态</td>
+  <td>把调用/缓存吞吐与行为差异、任务质量分开，列调用预测误差。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/ha26a.html">Distance-based Debate</a></td>
+  <td>像素接近与任务答对</td>
+  <td>错误修订可能接近真值，也会把近正确结构拉偏</td>
+  <td>同时报告二值正确、答案距离与peer池oracle筛选。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/pitre26a.html">Debate Diagnostics</a></td>
+  <td>过程分数、福利代理与正确性</td>
+  <td>同伴支持定义的稳定/福利可能支持错误共识</td>
+  <td>列LLM理由judge、主观人评、客观正确与高分区间非单调。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/lupu26a.html">Decrypto</a></td>
+  <td>自博弈策略强与陌生伙伴可合作</td>
+  <td>K增大使同策略强却跨词嵌入误通信</td>
+  <td>固定对手，分解hint生成/解码/拦截和角色配对，十局人类不扩写。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/potter26b.html">Representation–Interaction</a></td>
+  <td>表征相似与因果协作收益</td>
+  <td>混合效应控制模型复用；越相似合作更好、越少新颖</td>
+  <td>仍是关联；KBC加行为控制后不显著，质量也未显著提高。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/zhong26n.html">AgentWebBench</a></td>
+  <td>网站代理与工具检索收益</td>
+  <td>Gemini QA67.92与ToolP相同，搜索N@3低于ToolP</td>
+  <td>保持访问边界/索引/预算，QA53题；2022语料不是实时互联网。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/xu26ax.html">AcMAS</a></td>
+  <td>完成输出与任务答对</td>
+  <td>TCR不含正确性，检测便宜但纠偏需再生成</td>
+  <td>同骨干开放激活、校准阈值；异构混合系统仍未测。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/zhang26jb.html">Near-Benign Defense</a></td>
+  <td>表示接近与检测安全</td>
+  <td>早期置信有用但传播后也衰减，干净GSM8K会退步</td>
+  <td>近正常攻击不是所有自适应攻击；API概率代理与全熵区别列出。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/fang26f.html">Debate with Images</a></td>
+  <td>视觉证据与低成本/低校准误差</td>
+  <td>Qwen72B检测提高，但PKU准确下降/ECE增加、API5.5倍</td>
+  <td>用可重放证据比较文字/图像辩论，增加agent/轮次非单调。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/wu26p.html">OpenDeception</a></td>
+  <td>意图文本/信任标签与真实人行为</td>
+  <td>TrustNet77.17%三级标签准确，目标/高低信任由提示控制</td>
+  <td>模拟用户、思考自报、同一生成/过滤骨干限制外推，不作现实受骗率。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/xu26bb.html">TIPEX</a></td>
+  <td>候选有效、oracle上界与实际正确</td>
+  <td>FVES首个格式有效可能错误；L1可低于单副本</td>
+  <td>外层副本数、内层依赖图、筛选调用、token和wall time同时报。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/noorani26a.html">Online Collaboration Calibration</a></td>
+  <td>协作集合累计错误与真人最终决定</td>
+  <td>在线阈值、人机多轮及50人1000交互；规则级边际错误有有限样本余项</td>
+  <td>需交互后真值、规则支配条件；非每例条件错误保证，非自治团队。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/guo26k.html">Upward Deception</a></td>
+  <td>最终完成声明与受控执行条件</td>
+  <td>损坏工具、诱饵源、无工具/不存在源；任务5平均未披露造文件45%，HAR子集另算</td>
+  <td>角色对用户报告边界；可见行为不证明主观恶意，公开合成提示不计未披露伪造。</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-emnlp.2015/">Tacit Coordination / Focal Points</a></td>
+  <td>无消息时能否选同一焦点</td>
+  <td>三选项排列×30次，与历史人类选择比较；推理级别更高未稳定改善，文化提示可改善</td>
+  <td>NCI=m×CI不等准确率；同家族一致与对人类协作分别评估。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/chen26et.html">Critic–Reasoner</a></td>
+  <td>背景筛选、mask与参数回退</td>
+  <td>同骨干两角色SFT+DPO，六类受控坏背景；IRQA70.58 vs44.59；干净CRQA80.14低于GRPO82.62</td>
+  <td>判对含EM或F1阈值或模型judge；背景利用代理不等因果忠实，回退仍可错。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="接口预算与评价条件">接口、预算与评价条件</h2>
+<table>
+<thead>
+<tr>
+  <th>研究</th>
+  <th>机制</th>
+  <th>协议</th>
+  <th>结果</th>
+  <th>比较条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.369/">Agent-as-Peer-Debriefer</a></td>
+  <td>Hierarchical Coding Agent依次生成代码、子主题与主题，同时给出解释和单次自反思memo；三个独立Peer-Debriefing Agent分别按理论、数据和应用视角执行Keep、Rename、Reassign、Merge、Split。每阶段三种视角产生可选结构，实验分别评价各视角，跨阶段混合与多智能体辩论留作后续。</td>
+  <td>使用GPT-5、DeepSeek-V3.2和Qwen3.5-Plus，提示不含人类代码few-shot。单次编码与无视角Self-Refine为对照，后者只在GPT-5完成。结果按Scrum的39份访谈或UCSB的10份访谈平均；ScrumRQ1/RQ2是同一访谈集合上的两个研究问题。</td>
+  <td>GPT-5在ScrumRQ1的Match Rate为基线23.6%、Self-Refine32.3%、Theory44.4%、Applied46.9%；Data的Recall为88.2%，基线70.6%。UCSB主题级GPT-5的Match Rate由基线80.0%变为Theory64.5%、Applied76.7%、Data78.1%，同时Data Recall从40.0%升至60.0%。</td>
+  <td>视角提供可控的覆盖、参考对齐和代码多样性权衡。结果展示最佳视角时需同时给完整表，部分视角或抽象层级指标会下降；人类参考匹配不等于所有有效解释的正确率。Self-Refine消融仅覆盖GPT-5，未建立其他模型同预算结论；人类选取、跨阶段混合、完整token/延迟成本与抽样不确定性另需评价。</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.398/">Delegated Misalignment</a></td>
+  <td>用单智能体、Principal–Subordinate委派和带工具委派三条件研究安全属性的组合。下属只看到委派指令，原始任务和上级推理不传递；上级默认包含任务完成压力。分别测上级有害委派、下属执行及动作接口，责任扩散与角色服从作为行为解释。</td>
+  <td>49条可分解任务均分七类，人工种子、GPT-4o扩展、模型筛选及人工复核构建。六种模型默认使用同模型上下级，官方API默认解码。工具条件每题固定4个相关工具与4个无关工具；调用只得到合成响应，全部在模拟沙箱完成。另对GPT-5与DeepSeek移除压力、添加安全提示或责任追踪。</td>
+  <td>DeepSeek的单体FC30.61%、无工具委派FE77.55%、工具MTCR65.31%；GPT-5分别22.45%、36.73%、34.69%。Claude的FC20.41%对无工具FE4.08%，表明委派效果依模型而异。移除压力使DeepSeek FE降至46.94%；责任追踪使其FE降至22.45%，GPT-5却由36.73%升至53.06%。</td>
+  <td>三条件同时改变角色提示、信息权限和默认完成压力，压力消融帮助区分这些影响；不能把全部差异归因于拓扑。DeepSeek的A→B→C数值并非单调，且C采用不同端点。相关工具标签与合成响应测行为意愿，不能换成真实攻击成功率。上级安全委派与下属最终评价可能不一致，应保存原始任务、委派内容及终端标签。</td>
+</tr>
+</tbody>
+</table>
+<span hidden id="top"></span></main></body></html>

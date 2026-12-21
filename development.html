@@ -1,0 +1,1239 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>development</title><style>body{margin:0;color:#1f2328;font:16px/1.65 system-ui,sans-serif}main{max-width:1160px;margin:24px auto;padding:24px}h1,h2{border-bottom:1px solid #d1d9e0}a{color:#0969da}table{border-collapse:collapse;display:block;overflow:auto}th,td{border:1px solid #d1d9e0;padding:8px 12px}tr:nth-child(2n){background:#f6f8fa}</style><style>/* classic-blue-theme */
+:root{--paper-accent:#0969DA;--accent:#0969DA;--primary:#0969DA;--link:#0969DA}
+body{color:#202124;background:#fff!important}
+main{background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+h1,h2,h3,h4,strong,b{color:#202124!important}
+h1,h2,h3,h4{border:0!important;box-shadow:none!important}
+a,a:visited{color:#0969DA!important}a:hover{color:#0550AE!important}
+th{color:#202124;background:#F6F8FA}hr{display:none!important}
+.paper-figure,.paper-hero{padding:0!important;margin:38px auto 46px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.resource-navigation{padding:0!important;margin:28px 0 36px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.figure-caption{margin-top:17px!important}.figure-caption strong{color:#202124!important}
+.figure-credit{margin-top:5px!important;color:#57606A!important}
+
+
+.paper-figure{max-width:100%;padding:0;border:0;background:transparent;box-shadow:none}.figure-image{text-align:center;margin:0}.figure-image img{display:block;width:auto;height:auto;max-width:100%;max-height:540px;object-fit:contain;margin:0 auto}.figure-caption{font-size:15px;line-height:1.75;margin:17px 0 5px}.figure-credit{font-size:12px;line-height:1.6;margin:0;color:#57606a}.paper,.entry,nav,footer,.footer,blockquote{border:0!important;box-shadow:none!important}.badge,.badge b,.badge span{border:0!important;border-radius:0!important;background:transparent!important;color:#202124!important}.filter{border:0!important;border-radius:0!important;background:transparent!important;padding-left:0!important;padding-right:0!important}.notes{color:#202124!important}.paper-figure img{cursor:zoom-in}@media(max-width:700px){.figure-caption{font-size:14px}.figure-image img{max-height:440px}}
+</style><style id="paper-figure-final-text-theme">.muted,.date,.venue,p{color:#202124!important}a,a:visited,a *{color:#0969DA!important}</style></head><body><main><p><a href="README.html">返回论文目录</a></p>
+<h1 id="发展重点与时间线">发展重点与时间线</h1>
+<p>首次提交、arXiv修订与会议时间分开。ICML2026会期为7月；PMLR页面公开日期另列，不混作首次预印本时间。</p>
+<table>
+<thead>
+<tr>
+  <th>时间</th>
+  <th>代表路线</th>
+  <th>发展重点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>2023-04 → UIST2023-10</td>
+  <td>Generative Agents</td>
+  <td>记忆/反思/计划支撑社会行为可信度；社会模拟与求解任务分开。</td>
+</tr>
+<tr>
+  <td>2023-08 → ICLR2024-05</td>
+  <td>MetaGPT / AutoGen</td>
+  <td>SOP工件与可编程会话提供两种接口，执行反馈与人类/工具参与成为比较条件。</td>
+</tr>
+<tr>
+  <td>2024-04 → AACL2026-11</td>
+  <td>INMS</td>
+  <td>跨角色经验共享与检索器更新；首挂2024不能写成2026首次提出。</td>
+</tr>
+<tr>
+  <td>2025-02 → ICLR2026-04</td>
+  <td>MASS</td>
+  <td>先优化角色提示，再做有益拓扑搜索与全局优化。</td>
+</tr>
+<tr>
+  <td>2025-02 → ICML2025-07</td>
+  <td>MaAS</td>
+  <td>从搜索单个固定团队，转为学习按查询采样和早退的结构分布。</td>
+</tr>
+<tr>
+  <td>2025-05 → NeurIPS2025-12</td>
+  <td>Puppeteer</td>
+  <td>按执行状态和成本学习下一agent，转向动态选择与终止。</td>
+</tr>
+<tr>
+  <td>2025-07 ACL</td>
+  <td>VirSci</td>
+  <td>把科研团队构建、候选生成、独立检索投票与摘要修订分成阶段；人评关联支持代理而非真实新实验。</td>
+</tr>
+<tr>
+  <td>2025-11—12 → ICML/ACL2026-07</td>
+  <td>LatentMAS / Interlat / Grammar Search</td>
+  <td>KV/hidden两条通信路线及受约束模块搜索；访问和训练条件各异。</td>
+</tr>
+<tr>
+  <td>2026-01 → ICML2026-07</td>
+  <td>L²-VMAS</td>
+  <td>把视觉与推理轨迹分池，外部训练门控与短latent注入；不归为免训练。</td>
+</tr>
+<tr>
+  <td>2026-02 → EMNLP2026-10</td>
+  <td>LatentMem</td>
+  <td>从同构文字经验转向角色条件latent记忆；composer后训练与bank在线更新分开。</td>
+</tr>
+<tr>
+  <td>2026-02 → ICML2026-07</td>
+  <td>AgentConductor</td>
+  <td>离线训小编排器，在同一实例执行失败后生成新YAML拓扑。</td>
+</tr>
+<tr>
+  <td>2026-03 → 修订2026-06</td>
+  <td>CCPO / SEPO</td>
+  <td>角色信用下沉至奖励构造层，与GRPO/GSPO优化器区分；反事实评估产生额外成本。</td>
+</tr>
+<tr>
+  <td>2026-03 → 修订2026-10</td>
+  <td>C3 / Trace Is the State</td>
+  <td>从整团队消融转向恢复同决策前缀的消息反事实；明确完整状态条件，并用独立续跑审计估计器。</td>
+</tr>
+<tr>
+  <td>2026-03—05</td>
+  <td>GoAgent / Temporal–Structural Credit</td>
+  <td>把图搜索单位提升为组，或固定结构交替优化角色/聚合提示，两类反馈对象不同。</td>
+</tr>
+<tr>
+  <td>2026-05 arXiv</td>
+  <td>Coordination Layer</td>
+  <td>固定信息入口与模型，分解架构、预测校准和总费用；小样本下保留统计不确定性。</td>
+</tr>
+<tr>
+  <td>2026-06 → EMNLP2026-10</td>
+  <td>StreamMA</td>
+  <td>从完整输出交接转为步骤流水，定义不同计时口径和失效条件。</td>
+</tr>
+<tr>
+  <td>2026-06—07</td>
+  <td>GateMem / StateFuse</td>
+  <td>记忆从检索准确扩展到权限、遗忘、冲突表面与撤回，治理与任务正确性拆开。</td>
+</tr>
+<tr>
+  <td>2026-06作者稿</td>
+  <td>KG-MoA Summarization</td>
+  <td>抽取、图谱社区与自修订输出融合，AMF是提示级权重；正式期刊身份与所读作者版本日期分列。</td>
+</tr>
+<tr>
+  <td>2026-07 ICML</td>
+  <td>OMAC / Component Attribution</td>
+  <td>可优化轴细化的同时，用组件开关检验固定角色是否真有独立收益。</td>
+</tr>
+<tr>
+  <td>2026-07 ICML</td>
+  <td>ProtocolBench / HeraSys / ScaleSim</td>
+  <td>协议、工作流和缓存层分别处理部署摩擦，系统提速不能直接当准确率提升。</td>
+</tr>
+<tr>
+  <td>2026-07 ICML</td>
+  <td>Decrypto / Biased Consensus / Debate Diagnostics</td>
+  <td>同伴建模、偏共识与过程质量补充最终答案指标，保留一致与正确的差别。</td>
+</tr>
+<tr>
+  <td>2026-07 ICML</td>
+  <td>TRUCE / CORE / PrivAct / StitchCUDA / LLawCo</td>
+  <td>轨迹反馈分配到规则、伙伴恢复、隐私偏好与工具技能，明确训练开销和负例。</td>
+</tr>
+<tr>
+  <td>2026-07 ICML / ACL Findings</td>
+  <td>Search-R2 / Learning to Share / Debate2Create / MAC-Reasoner</td>
+  <td>训练修订、临时共享、物理闭环和符号证据分别解决不同瓶颈，不以角色数量解释所有收益。</td>
+</tr>
+<tr>
+  <td>2026-07 ICML → 2026-10接收稿</td>
+  <td>E-mem / AgentWebBench / AMU</td>
+  <td>证据局部读取、网站边界与衍生源列权限；九往返可行性与规模验证不混淆。</td>
+</tr>
+<tr>
+  <td>2026-07 ICML；论文集2026-09</td>
+  <td>EvoMAS / MAS-Orchestra / MonoScale / MASPO</td>
+  <td>系统搜索、完整编排训练、扩员路由记忆与联合提示优化分化；成本要覆盖搜索和熟悉阶段。</td>
+</tr>
+<tr>
+  <td>2026-07 正式会议</td>
+  <td>MAGE / RADAR / HieraMAS / MAS-Architect / MASPOB</td>
+  <td>细化图生成、结构冗余、模型池、声明式实现和固定图提示组合；不同搜索空间不硬拼均值。</td>
+</tr>
+<tr>
+  <td>2026-07 正式会议</td>
+  <td>CoLLM / TeamTR / DECOR / LMNet</td>
+  <td>从只增加测试角色转为训练协作接口、critic/分布控制及可微通信；分别核资源与理论条件。</td>
+</tr>
+<tr>
+  <td>2026-09 → 11</td>
+  <td>AgentWorld / ZSC / CollabBench / HiddenBench</td>
+  <td>评测从结果聚合延伸到事实披露、陌生伙伴、情感互动和长程因果贡献；正式状态与arXiv版本分别记。</td>
+</tr>
+<tr>
+  <td>2026-09 → 修订2026-11</td>
+  <td>Local / Global Agreement</td>
+  <td>分开测局部有序与全局共识，不把意见一致当任务准确性。</td>
+</tr>
+<tr>
+  <td>2026-09-26</td>
+  <td>Theory of Scene</td>
+  <td>公共角色和场景耦合支撑无通信分工；保留异构与部分可观测边界。</td>
+</tr>
+<tr>
+  <td>2026-09—10</td>
+  <td>AIM / MASBench-PO</td>
+  <td>用多用户CRUD和部分可见协作拆解记忆/协议/路由；局部费用指标明确。</td>
+</tr>
+<tr>
+  <td>2026-10 EMNLP / Findings</td>
+  <td>CARL / MAS-TTS / AgentAuditor</td>
+  <td>协作从是否扩大转向是否值得、怎样分配预算、如何保留正确少数；单体与聚合费用单独计量。</td>
+</tr>
+<tr>
+  <td>2026-10 EMNLP Findings</td>
+  <td>MACRO-LLM / Tacit Coordination</td>
+  <td>有通信的邻域提案与无通信焦点协调分开；增加推理长度不自动改善群体行为。</td>
+</tr>
+<tr>
+  <td>2026-10 arXiv</td>
+  <td>ACTS / Competence-Aware</td>
+  <td>按角色和估计能力调节参与及通信，显式区分训练查询数与模型调用预算。</td>
+</tr>
+<tr>
+  <td>2026-10-12</td>
+  <td>ScaleMAS</td>
+  <td>从agent间广播转向有界读取的共享引用底座；团体规模与完整成本一起看。</td>
+</tr>
+<tr>
+  <td>2026-11</td>
+  <td>Evidence Handoff / CRT</td>
+  <td>从读取更多走向能否保留冲突两端、是否需要弃权，以及串行与并发状态区别。</td>
+</tr>
+<tr>
+  <td>2026-11 → 12 arXiv</td>
+  <td>FIG-MAC / COS</td>
+  <td>图结构文献证据与可重生脚本的任务记忆并行推进；假设新颖性与科学基准正确性分别验证。</td>
+</tr>
+<tr>
+  <td>2026-11-30</td>
+  <td>Communication in Games</td>
+  <td>沟通在不同互惠制度下可修复合作，也可放大搭便车与欺骗。</td>
+</tr>
+<tr>
+  <td>2026-12</td>
+  <td>LatentCommBench</td>
+  <td>在小模型受控协议中加入消息反事实干预与实际载荷，追问接收者是否真正利用消息。</td>
+</tr>
+<tr>
+  <td>2026正式论文集</td>
+  <td>AgentAsk / GTD / DITS / MA-Mesh / GMR / PAC / MAS-Bench / BusMA / Seed Alignment</td>
+  <td>边缘修复、共享状态和验证协议细化；首次日期未知的条目按正式年月记录，不反推。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="逐篇时间">逐篇时间</h2>
+<table>
+<thead>
+<tr>
+  <th>首次预印本</th>
+  <th>arXiv修订</th>
+  <th>会议/条目年月</th>
+  <th>论文集页面日期</th>
+  <th>论文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>2023-04-07</td>
+  <td>2023-08-06</td>
+  <td>2023-10 · UIST 2023</td>
+  <td>—</td>
+  <td><a href="https://arxiv.org/abs/2304.03442">Generative Agents</a></td>
+</tr>
+<tr>
+  <td>2023-08-01</td>
+  <td>2024-11-01</td>
+  <td>2024-05 · ICLR 2024</td>
+  <td>2024-05-31</td>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2024/hash/6507b115562bb0a305f1958ccc87355a-Abstract-Conference.html">MetaGPT</a></td>
+</tr>
+<tr>
+  <td>2023-08-16</td>
+  <td>2023-10-03</td>
+  <td>2023-08 · arXiv 2023</td>
+  <td>—</td>
+  <td><a href="https://arxiv.org/abs/2308.08155">AutoGen</a></td>
+</tr>
+<tr>
+  <td>2024-04-15</td>
+  <td>2026-10-04</td>
+  <td>2026-11 · AACL 2026</td>
+  <td>2026-11</td>
+  <td><a href="https://aclanthology.org/2026.aacl-long.108/">INMS</a></td>
+</tr>
+<tr>
+  <td>2025-02-04</td>
+  <td>2026-01-31</td>
+  <td>2026-04 · ICLR 2026</td>
+  <td>—</td>
+  <td><a href="https://arxiv.org/abs/2502.02533">MASS</a></td>
+</tr>
+<tr>
+  <td>2025-02-06</td>
+  <td>2025-06-09</td>
+  <td>2025-07 · ICML 2025</td>
+  <td>2025-10-06</td>
+  <td><a href="https://proceedings.mlr.press/v267/zhang25bi.html">MaAS</a></td>
+</tr>
+<tr>
+  <td>2025-05-26</td>
+  <td>2025-10-21</td>
+  <td>2025-12 · NeurIPS 2025</td>
+  <td>2026-04-23</td>
+  <td><a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/f1320d2e2842169c6fc89dcbd80e94d0-Abstract-Conference.html">Puppeteer</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2025-07 · ACL 2025</td>
+  <td>2025-7</td>
+  <td><a href="https://aclanthology.org/2025.acl-long.1368/">VirSci</a></td>
+</tr>
+<tr>
+  <td>2025-11-12</td>
+  <td>2026-07-13</td>
+  <td>2026-07 · ACL 2026</td>
+  <td>2026-7</td>
+  <td><a href="https://aclanthology.org/2026.acl-long.1248/">Interlat</a></td>
+</tr>
+<tr>
+  <td>2025-11-25</td>
+  <td>2026-08-03</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/zou26k.html">LatentMAS</a></td>
+</tr>
+<tr>
+  <td>2025-12-16</td>
+  <td>2025-12-16</td>
+  <td>2026-07 · ACL 2026</td>
+  <td>2026-7</td>
+  <td><a href="https://aclanthology.org/2026.acl-long.75/">Grammar Search</a></td>
+</tr>
+<tr>
+  <td>2026-01-31</td>
+  <td>2026-06-05</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/yu26bf.html">L²-VMAS</a></td>
+</tr>
+<tr>
+  <td>2026-02-03</td>
+  <td>2026-03-09</td>
+  <td>2026-10 · EMNLP 2026</td>
+  <td>2026-10</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.457/">LatentMem</a></td>
+</tr>
+<tr>
+  <td>2026-02-19</td>
+  <td>2026-02-19</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/wang26fk.html">AgentConductor</a></td>
+</tr>
+<tr>
+  <td>2026-03-06</td>
+  <td>2026-10-07</td>
+  <td>2026-03 · arXiv 2026</td>
+  <td>—</td>
+  <td><a href="https://arxiv.org/abs/2603.06859">C3 / Trace Is the State</a></td>
+</tr>
+<tr>
+  <td>2026-03-20</td>
+  <td>—</td>
+  <td>2026-03 · arXiv 2026</td>
+  <td>—</td>
+  <td><a href="https://arxiv.org/abs/2603.19677">GoAgent</a></td>
+</tr>
+<tr>
+  <td>2026-03-23</td>
+  <td>2026-06-11</td>
+  <td>2026-03 · arXiv 2026</td>
+  <td>—</td>
+  <td><a href="https://arxiv.org/abs/2603.21563">CCPO / SEPO</a></td>
+</tr>
+<tr>
+  <td>2026-05-05</td>
+  <td>—</td>
+  <td>2026-05 · arXiv 2026</td>
+  <td>—</td>
+  <td><a href="https://arxiv.org/abs/2605.03310">Coordination Layer</a></td>
+</tr>
+<tr>
+  <td>2026-05-28</td>
+  <td>—</td>
+  <td>2026-05 · arXiv 2026</td>
+  <td>—</td>
+  <td><a href="https://arxiv.org/abs/2605.30227">Temporal–Structural Credit</a></td>
+</tr>
+<tr>
+  <td>2026-06-02</td>
+  <td>2026-06-23</td>
+  <td>2026-06 · arXiv 2026</td>
+  <td>—</td>
+  <td><a href="https://arxiv.org/abs/2606.03867">KG-MoA Summarization</a></td>
+</tr>
+<tr>
+  <td>2026-06-03</td>
+  <td>2026-10-27</td>
+  <td>2026-10 · EMNLP 2026</td>
+  <td>2026-10</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.244/">StreamMA</a></td>
+</tr>
+<tr>
+  <td>2026-06-17</td>
+  <td>—</td>
+  <td>2026-06 · arXiv 2026</td>
+  <td>—</td>
+  <td><a href="https://arxiv.org/abs/2606.18829">GateMem</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ACL Findings 2026</td>
+  <td>2026-7</td>
+  <td><a href="https://aclanthology.org/2026.findings-acl.1552/">PAC-Bench</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ACL Findings 2026</td>
+  <td>2026-7</td>
+  <td><a href="https://aclanthology.org/2026.findings-acl.1698/">MAS-Bench / CAMOC</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ACL 2026</td>
+  <td>2026-7</td>
+  <td><a href="https://aclanthology.org/2026.acl-long.1764/">GTD</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ACL 2026</td>
+  <td>2026-7</td>
+  <td><a href="https://aclanthology.org/2026.acl-long.1294/">AgentAsk</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ACL 2026</td>
+  <td>2026-7</td>
+  <td><a href="https://aclanthology.org/2026.acl-long.296/">DITS</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/chen26gp.html">DECOR</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/yadav26a.html">Zero-cost Cooperation</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/yang26dy.html">Concurrency Control · Position</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/chi26b.html">EvoCF</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/wu26cc.html">BPD</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/liu26k.html">CoLLM-CC / DC</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/zhao26af.html">MAGE</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/xie26o.html">TeamTR</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/guan26i.html">MOC</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/yao26h.html">HieraMAS</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/hong26l.html">MASPOB</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/zhang26ji.html">RADAR</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/huang26by.html">MAS-Architect</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/hagag26a.html">Architecture &amp; Security</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/wu26bg.html">LMNet</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/jin26c.html">Agent Primitives</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/hu26bg.html">EvoMAS</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/geng26a.html">RelayCaching</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/li26ej.html">HiddenBench</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/ke26c.html">MAS-Orchestra</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/pappu26a.html">Expertise Gap</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/pei26d.html">Tact / TRM</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/pei26a.html">CLSR / LSF</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/ruan26e.html">AOrchestra</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/shao26e.html">MonoScale</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/venkataramani26a.html">MAS-ProVe</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/qian26c.html">CollabBench</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/tewolde26a.html">CoopEval</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/wang26ew.html">MASPO</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/asad26a.html">RedDebate</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/bridgeford26a.html">TDKPS</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/du26l.html">ProtocolBench</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/ha26a.html">Distance-based Debate</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/kim26ba.html">MAS Component Attribution</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/kumar26f.html">Evolved Constitutions</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/li26bf.html">OMAC</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/li26fz.html">HeraSys</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/lupu26a.html">Decrypto</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/okawa26a.html">Biased Consensus</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/pan26k.html">ScaleSim</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/panchal26b.html">MOSAIC</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/pitre26a.html">Debate Diagnostics</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/qiao26a.html">UMAD</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/he26u.html">Strat-Reasoner</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/li26jc.html">StitchCUDA</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/ran26a.html">MCCE</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/park26h.html">Multi²</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/potter26b.html">Representation–Interaction</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/wang26ee.html">E-mem</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/wu26p.html">OpenDeception</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/wu26an.html">MulFCoder</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/wu26bp.html">TRUCE</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/xiong26p.html">FusionRoute</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/xu26ax.html">AcMAS</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/xu26bb.html">TIPEX</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/zhang26jb.html">Near-Benign Defense</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/zhong26n.html">AgentWebBench</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/zhou26i.html">LLawCo</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/fang26f.html">Debate with Images</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/mishra26a.html">CORE</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/cheng26o.html">PrivAct</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/fang26d.html">GAPG / Device–Cloud</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/chen26et.html">Critic–Reasoner</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/he26o.html">Search-R2</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/li26gs.html">Retro-Expert</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/miao26b.html">SDR</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/noorani26a.html">Online Collaboration Calibration</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/qiu26c.html">Debate2Create</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/seo26a.html">OG-MAR</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/sun26v.html">CyberJurors</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/wang26cb.html">HetMedAgent</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/wang26jo.html">BACO</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/xin26d.html">BFS-Prover-V2</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/zhao26bh.html">AutoMS</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/fioresi26a.html">Learning to Share</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/guo26k.html">Upward Deception</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>2026-09-29</td>
+  <td><a href="https://proceedings.mlr.press/v306/zhou26bx.html">EngiAgent</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · Findings of ACL 2026</td>
+  <td>2026-7</td>
+  <td><a href="https://aclanthology.org/2026.findings-acl.233/">MAC-Reasoner</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ACL 2026 Findings</td>
+  <td>2026-07</td>
+  <td><a href="https://aclanthology.org/2026.findings-acl.787/">DataSeer</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ACL 2026 Findings</td>
+  <td>2026-07</td>
+  <td><a href="https://aclanthology.org/2026.findings-acl.1393/">CollabCoder</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>—</td>
+  <td><a href="https://proceedings.mlr.press/v306/ramesh26a.html">Hanabi Cooperation</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ICML 2026</td>
+  <td>—</td>
+  <td><a href="https://proceedings.mlr.press/v306/yang26dh.html">MARS-SQL</a></td>
+</tr>
+<tr>
+  <td>2026-07-07</td>
+  <td>—</td>
+  <td>2026-07 · arXiv 2026</td>
+  <td>—</td>
+  <td><a href="https://arxiv.org/abs/2607.05844">StateFuse</a></td>
+</tr>
+<tr>
+  <td>2026-09-11</td>
+  <td>—</td>
+  <td>2026-09 · arXiv 2026</td>
+  <td>—</td>
+  <td><a href="https://arxiv.org/abs/2609.12320">AIM / MUMBench</a></td>
+</tr>
+<tr>
+  <td>2026-09-25</td>
+  <td>—</td>
+  <td>2026-09 · arXiv 2026</td>
+  <td>—</td>
+  <td><a href="https://arxiv.org/abs/2609.31590">AgentWorld</a></td>
+</tr>
+<tr>
+  <td>2026-09-26</td>
+  <td>2026-09-26</td>
+  <td>2026-09 · arXiv 2026</td>
+  <td>—</td>
+  <td><a href="https://arxiv.org/abs/2609.32939">Theory of Scene</a></td>
+</tr>
+<tr>
+  <td>2026-09-27</td>
+  <td>2026-11-11</td>
+  <td>2026-09 · arXiv 2026</td>
+  <td>—</td>
+  <td><a href="https://arxiv.org/abs/2609.35885">Local / Global Agreement</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-10 · EMNLP 2026</td>
+  <td>2026-10</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.1443/">MA-Mesh</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-10 · EMNLP 2026</td>
+  <td>2026-10</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.218/">Alignment Propagation</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-10 · EMNLP 2026</td>
+  <td>2026-10</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.1735/">Gated-Memory Routing</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-10 · Findings of EMNLP 2026</td>
+  <td>2026-10</td>
+  <td><a href="https://aclanthology.org/2026.findings-emnlp.427/">MAS-TTS / M500</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-10 · EMNLP 2026</td>
+  <td>2026-10</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.2214/">CARL</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-10 · Findings of EMNLP 2026</td>
+  <td>2026-10</td>
+  <td><a href="https://aclanthology.org/2026.findings-emnlp.979/">MACRO-LLM</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-10 · EMNLP 2026</td>
+  <td>2026-10</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.2642/">AgentAuditor / ACPO</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-10 · Findings of EMNLP 2026</td>
+  <td>2026-10</td>
+  <td><a href="https://aclanthology.org/2026.findings-emnlp.2015/">Tacit Coordination / Focal Points</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-10 · EMNLP 2026</td>
+  <td>2026-10</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.878/">MASCOT</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-10 · EMNLP 2026</td>
+  <td>2026-10</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.1194/">COLLABMEM</a></td>
+</tr>
+<tr>
+  <td>2026-10-03</td>
+  <td>2026-11-04</td>
+  <td>2026-10 · arXiv 2026</td>
+  <td>—</td>
+  <td><a href="https://arxiv.org/abs/2610.04672">MASBench-PO</a></td>
+</tr>
+<tr>
+  <td>2026-10-05</td>
+  <td>—</td>
+  <td>2026-10 · arXiv 2026</td>
+  <td>—</td>
+  <td><a href="https://arxiv.org/abs/2610.07258">AMU / Lineage Governance</a></td>
+</tr>
+<tr>
+  <td>2026-10-09</td>
+  <td>—</td>
+  <td>2026-10 · arXiv 2026</td>
+  <td>—</td>
+  <td><a href="https://arxiv.org/abs/2610.13144">Competence-Aware</a></td>
+</tr>
+<tr>
+  <td>2026-10-12</td>
+  <td>2026-10-12</td>
+  <td>2026-10 · arXiv 2026</td>
+  <td>—</td>
+  <td><a href="https://arxiv.org/abs/2610.16120">ScaleMAS</a></td>
+</tr>
+<tr>
+  <td>2026-10-19</td>
+  <td>—</td>
+  <td>2026-10 · arXiv 2026</td>
+  <td>—</td>
+  <td><a href="https://arxiv.org/abs/2610.25851">ACTS</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-11 · AACL 2026</td>
+  <td>2026-11</td>
+  <td><a href="https://aclanthology.org/2026.aacl-long.31/">BusMA</a></td>
+</tr>
+<tr>
+  <td>2026-11-04</td>
+  <td>—</td>
+  <td>2026-11 · arXiv 2026</td>
+  <td>—</td>
+  <td><a href="https://arxiv.org/abs/2611.06409">ZSC / CFD</a></td>
+</tr>
+<tr>
+  <td>2026-11-17</td>
+  <td>2026-11-18</td>
+  <td>2026-11 · arXiv 2026</td>
+  <td>—</td>
+  <td><a href="https://arxiv.org/abs/2611.22245">Evidence Handoff</a></td>
+</tr>
+<tr>
+  <td>2026-11-25</td>
+  <td>—</td>
+  <td>2026-11 · arXiv 2026</td>
+  <td>—</td>
+  <td><a href="https://arxiv.org/abs/2611.33563">FIG-MAC</a></td>
+</tr>
+<tr>
+  <td>2026-11-30</td>
+  <td>2026-11-30</td>
+  <td>2026-11 · arXiv 2026</td>
+  <td>—</td>
+  <td><a href="https://arxiv.org/abs/2611.40554">Communication in Games</a></td>
+</tr>
+<tr>
+  <td>2026-11-30</td>
+  <td>—</td>
+  <td>2026-11 · arXiv 2026</td>
+  <td>—</td>
+  <td><a href="https://arxiv.org/abs/2611.41382">CRT</a></td>
+</tr>
+<tr>
+  <td>2026-12-02</td>
+  <td>—</td>
+  <td>2026-12 · arXiv 2026</td>
+  <td>—</td>
+  <td><a href="https://arxiv.org/abs/2612.03504">COS</a></td>
+</tr>
+<tr>
+  <td>2026-12-02</td>
+  <td>—</td>
+  <td>2026-12 · arXiv 2026</td>
+  <td>—</td>
+  <td><a href="https://arxiv.org/abs/2612.03355">LatentCommBench</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-10 · EMNLP2026</td>
+  <td>2026-10</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.1785/">DCA</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ACL2026</td>
+  <td>2026-07</td>
+  <td><a href="https://aclanthology.org/2026.acl-long.468/">ExtAgents</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-07 · ACL2026</td>
+  <td>2026-07</td>
+  <td><a href="https://aclanthology.org/2026.acl-long.1399/">MHGPO</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-10 · EMNLP2026</td>
+  <td>2026-10</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.369/">Agent-as-Peer-Debriefer</a></td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>—</td>
+  <td>2026-10 · EMNLP2026</td>
+  <td>2026-10</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.398/">Delegated Misalignment</a></td>
+</tr>
+</tbody>
+</table>
+<span hidden id="top"></span></main></body></html>

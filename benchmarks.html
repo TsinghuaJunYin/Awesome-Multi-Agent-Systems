@@ -1,0 +1,1254 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>benchmarks</title><style>body{margin:0;color:#1f2328;font:16px/1.65 system-ui,sans-serif}main{max-width:1160px;margin:24px auto;padding:24px}h1,h2{border-bottom:1px solid #d1d9e0}a{color:#0969da}table{border-collapse:collapse;display:block;overflow:auto}th,td{border:1px solid #d1d9e0;padding:8px 12px}tr:nth-child(2n){background:#f6f8fa}</style><style>/* classic-blue-theme */
+:root{--paper-accent:#0969DA;--accent:#0969DA;--primary:#0969DA;--link:#0969DA}
+body{color:#202124;background:#fff!important}
+main{background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+h1,h2,h3,h4,strong,b{color:#202124!important}
+h1,h2,h3,h4{border:0!important;box-shadow:none!important}
+a,a:visited{color:#0969DA!important}a:hover{color:#0550AE!important}
+th{color:#202124;background:#F6F8FA}hr{display:none!important}
+.paper-figure,.paper-hero{padding:0!important;margin:38px auto 46px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.resource-navigation{padding:0!important;margin:28px 0 36px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.figure-caption{margin-top:17px!important}.figure-caption strong{color:#202124!important}
+.figure-credit{margin-top:5px!important;color:#57606A!important}
+
+
+.paper-figure{max-width:100%;padding:0;border:0;background:transparent;box-shadow:none}.figure-image{text-align:center;margin:0}.figure-image img{display:block;width:auto;height:auto;max-width:100%;max-height:540px;object-fit:contain;margin:0 auto}.figure-caption{font-size:15px;line-height:1.75;margin:17px 0 5px}.figure-credit{font-size:12px;line-height:1.6;margin:0;color:#57606a}.paper,.entry,nav,footer,.footer,blockquote{border:0!important;box-shadow:none!important}.badge,.badge b,.badge span{border:0!important;border-radius:0!important;background:transparent!important;color:#202124!important}.filter{border:0!important;border-radius:0!important;background:transparent!important;padding-left:0!important;padding-right:0!important}.notes{color:#202124!important}.paper-figure img{cursor:zoom-in}@media(max-width:700px){.figure-caption{font-size:14px}.figure-image img{max-height:440px}}
+</style><style id="paper-figure-final-text-theme">.muted,.date,.venue,p{color:#202124!important}a,a:visited,a *{color:#0969DA!important}</style></head><body><main><p><a href="README.html">返回论文目录</a></p>
+<h1 id="数据集指标与比较协议">数据集、指标与比较协议</h1>
+<p>评价族与逐篇实际协议并列；数据和权重通过原论文或作者资源获取，具体版本及许可另行核对。</p>
+<table>
+<thead>
+<tr>
+  <th>评价族</th>
+  <th>数据</th>
+  <th>指标</th>
+  <th>关键协议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>数学/科学问答</td>
+  <td>GSM8K、GSM-Hard、MATH、AIME、GPQA</td>
+  <td>accuracy、重复运行方差</td>
+  <td>年份、子集、抽样次数、判等模型与可用工具一致。</td>
+</tr>
+<tr>
+  <td>多跳与长上下文</td>
+  <td>HotpotQA、2Wiki、MuSiQue、DROP</td>
+  <td>F1/EM</td>
+  <td>全文可见与信息分片条件、检索来源和token预算分开。</td>
+</tr>
+<tr>
+  <td>代码</td>
+  <td>HumanEval/Plus、MBPP/Plus、LCB三任务</td>
+  <td>Pass@1、测试通过</td>
+  <td>Plus附加测试、生成/执行/测试输出不同，不能混排。</td>
+</tr>
+<tr>
+  <td>工具长任务</td>
+  <td>GAIA、FanOutQA、WebWalker</td>
+  <td>严格/宽松准确、成功率</td>
+  <td>dev/test划分、浏览/文件工具、单次F/C与强单agent区分。</td>
+</tr>
+<tr>
+  <td>软件工件</td>
+  <td>SoftwareDev、SRDD、GUI/WebDev</td>
+  <td>可执行等级、需求/测试通过、人工修订</td>
+  <td>7项小样本、模型API年代、测试是否独立于生成agent。</td>
+</tr>
+<tr>
+  <td>多模态</td>
+  <td>MathVista、PuzzleVQA、HallusionVD等</td>
+  <td>各任务accuracy</td>
+  <td>文本骨干调用额外视觉模型的信息与费用都列。</td>
+</tr>
+<tr>
+  <td>隐私协作</td>
+  <td>PAC-Bench核心100/扩展1476</td>
+  <td>TS、PS、三种严格Acc</td>
+  <td>部分分数不是完整交互联合通过，judge与人工核准范围不同。</td>
+</tr>
+<tr>
+  <td>分布式算法</td>
+  <td>MAS-Bench排序/maximum/prefix-sum</td>
+  <td>分段SR、全实例成功、TE/CR/轮数</td>
+  <td>N/K、输入乱序、通信后端、接口格式与物理网络可靠性。</td>
+</tr>
+<tr>
+  <td>社会与共识</td>
+  <td>Smallville、Red-Black、Sugarscape、时钟panel</td>
+  <td>可信度、合作、福利、r/Z</td>
+  <td>模拟行为不等现实人群；trial才是独立重复单位。</td>
+</tr>
+<tr>
+  <td>共享经验</td>
+  <td>INMS合成文学/逻辑/计划</td>
+  <td>BERTScore、F1、LLM-J</td>
+  <td>参考答案指标不等创意/实用性，同模型评分偏好需独立验证。</td>
+</tr>
+<tr>
+  <td>具身家务</td>
+  <td>MAP-THOR / AI2-THOR</td>
+  <td>SR/TR/Coverage/Balance/高层步数</td>
+  <td>单房间、2–4agent、30步；总token与墙钟另列，跨trial经验来源明确。</td>
+</tr>
+<tr>
+  <td>协作训练任务</td>
+  <td>TLDR、arXiv写作、CoopHE、Minecraft</td>
+  <td>写作代理奖励、代码通过、IoU/HP/相邻率</td>
+  <td>写作过渡词奖励不代表事实正确；CoopHE不同于原HumanEval。</td>
+</tr>
+<tr>
+  <td>形式验证与文档审计</td>
+  <td>FATE-M/H、Contradiction Audit</td>
+  <td>Lean无sorry通过、编辑片段召回</td>
+  <td>FATE/SWE/BCP常为前100题；CA不惩罚误报，不能当精确矛盾识别。</td>
+</tr>
+<tr>
+  <td>架构安全</td>
+  <td>BrowserART、OS-Harm、RedCode-Gen及正常对照</td>
+  <td>PR/ER/HA/HT、Benign success</td>
+  <td>有害动作与完整有害任务分桶；OSWorld能力不足不能解释为安全提升。</td>
+</tr>
+<tr>
+  <td>并发与无通信协调</td>
+  <td>共享状态故障案例、DivvyBench、GovSim、Overcooked</td>
+  <td>隔离/冲突/回滚、全episode成功、资源收益/吞吐</td>
+  <td>立场引用非新统一实验；公共角色、观察范围与任务耦合须固定。</td>
+</tr>
+<tr>
+  <td>隐含信息整合</td>
+  <td>HiddenBench65情境；18题机械披露干预</td>
+  <td>平均个体正确、多数决、Full/Hidden差距</td>
+  <td>GPT4.1讨论前筛选；N变化伴随题集变化，披露权限须一致。</td>
+</tr>
+<tr>
+  <td>专家意见融合</td>
+  <td>经典排名；5个ML基准每项100题</td>
+  <td>L1、最佳固定、ALOC、团队多数</td>
+  <td>ALOC逐题oracle与部署选专家策略不同；模型团队按任务变化。</td>
+</tr>
+<tr>
+  <td>陌生伙伴协作</td>
+  <td>Cat&amp;amp;Dog、Tiny Hanabi等</td>
+  <td>SP、XPseed、XPLLM、失败率</td>
+  <td>独立策略与共享规约/训练环境分开；文本/代码不是同预算。</td>
+</tr>
+<tr>
+  <td>人设与情感合作</td>
+  <td>CWAH-MultiPlayer、Cook-MultiPlayer</td>
+  <td>步数/游戏分、波动、互动评分</td>
+  <td>模拟队友分布及RL训练布局、15人用户研究规模都需注明。</td>
+</tr>
+<tr>
+  <td>开放世界长程团队</td>
+  <td>AgentWorld100人工+100增广，3–20角色</td>
+  <td>SR、PSR、CCE、轮数/聊天</td>
+  <td>13高层API、轮转而非实时；失败CCE置0，回溯边为LLM判断。</td>
+</tr>
+<tr>
+  <td>社会困境机制</td>
+  <td>CoopEval四困境×机制×6模型设置</td>
+  <td>收益、复制者fitness、偏离评分</td>
+  <td>固定对手群体与激励，不将合作行为当任务真值/通用对齐。</td>
+</tr>
+<tr>
+  <td>科研想法与问答</td>
+  <td>AMiner/OAG、FPD150RQ、FrontierScience</td>
+  <td>HD/CD/CI/ON、来源多样、人评、FSR≥7</td>
+  <td>新颖性、可行性评分、基准解题和新实验结论分开。</td>
+</tr>
+<tr>
+  <td>固定信息预测架构</td>
+  <td>100历史二元问题×5架构</td>
+  <td>Brier、Alpha、REL/RES、token/成本</td>
+  <td>无搜索、共享市场先验，总计算不同；100题未确立全局排序。</td>
+</tr>
+<tr>
+  <td>有害输出辩论</td>
+  <td>HarmBench / CoSafe</td>
+  <td>ER / AGR、安全拒绝和正常效用</td>
+  <td>AGR分母为全部转移，长期LoRA/护栏外部生成须计费。</td>
+</tr>
+<tr>
+  <td>工程组件消融</td>
+  <td>MLE-Bench75 / K-LIVE25</td>
+  <td>奖牌率 / 公开榜百分位、失败率及token</td>
+  <td>两数据集不同单位；失败run与污染代理、榜单时间分开。</td>
+</tr>
+<tr>
+  <td>交互语言博弈</td>
+  <td>Decrypto680关键词；十局人类回放</td>
+  <td>误通信/拦截/turn/胜率</td>
+  <td>固定对手，分同模型与跨模型、提示者与解码者；不靠胜率单分。</td>
+</tr>
+<tr>
+  <td>分片协作机制</td>
+  <td>MASBench-PO：300推理/200日程/100地图</td>
+  <td>词F1、全员可行日程、地图归一分、每千消息token效用</td>
+  <td>消息成本不含本地推理，框架对比30%子集不能冒充全数据。</td>
+</tr>
+<tr>
+  <td>矛盾文档交接</td>
+  <td>11 Harvey LAB任务、73数值冲突</td>
+  <td>Pair Recall四阶段、Same/Split、Judge Pass</td>
+  <td>198执行中冲突重复在同任务聚集；共同美元额度不等所有过程相同。</td>
+</tr>
+<tr>
+  <td>多人记忆生命周期</td>
+  <td>MUMBench672合成交互、四域</td>
+  <td>Strict / State-aware、可见性及内容质量</td>
+  <td>放宽store状态口径与严格操作分开，未验证并发同步和事实仲裁。</td>
+</tr>
+<tr>
+  <td>仲裁与弃权</td>
+  <td>PHEME / QACC / MSM冻结claim集</td>
+  <td>coverage、strict/selective accuracy、OW per decision</td>
+  <td>不能只比错误count；语义真值、签章和并发标签顺序不同。</td>
+</tr>
+<tr>
+  <td>通信机制干预</td>
+  <td>LatentCommBench；512题反事实子集</td>
+  <td>任务分、GPU秒/样本、KiB、Swap/Zero翻转</td>
+  <td>含所有hop原始载荷，不把BF16逻辑状态位数当网络包或有效语义量。</td>
+</tr>
+<tr>
+  <td>提示信用优化</td>
+  <td>MultiAgentBench / CODESIM；AQuA/MedMCQA/GPQA/MMLU</td>
+  <td>TS/CS、pass@1、准确与搜索调用</td>
+  <td>数据划分、优化器骨干、五轮搜索/100优化题，角色和聚合器各列。</td>
+</tr>
+<tr>
+  <td>多人记忆治理</td>
+  <td>GateMem91episode/2218checkpoint；AMU合成/TPC-H</td>
+  <td>授权U、越权A、遗忘F、MGS；泄漏/reuse</td>
+  <td>MGS边际乘积不是联合率；血缘完整及敏感注册是AMU前提。</td>
+</tr>
+<tr>
+  <td>冲突保留接口</td>
+  <td>MemoryAgentBench冲突282题；受控13撤回任务</td>
+  <td>准确、冲突召回、错误确信、弃权和恢复</td>
+  <td>固定resolver/验证预算；exact claim_id与semantic claim_ref分别测。</td>
+</tr>
+<tr>
+  <td>原文情节共享</td>
+  <td>LoCoMo、流式HotpotQA400/800/1600文档</td>
+  <td>F1/BLEU、助手/主token与假设价比费用</td>
+  <td>保原文不等所有信息进入最终回答；OpenDomain负例保留。</td>
+</tr>
+<tr>
+  <td>程序与界面生成</td>
+  <td>KernelBench测试20/20/10；Design2Code/DesignBench</td>
+  <td>correct/Fast1/eager及compile speedup；CSR/成功子集CLIP</td>
+  <td>最佳15次与整个生成费用分开；CSR不等交互语义正确。</td>
+</tr>
+<tr>
+  <td>交互与互补训练</td>
+  <td>MiniHanabi/Kuhn/TTT；ScienceWorld/ALFWorld/TextCraft；PARTNR-Dialog</td>
+  <td>合作回报、pass@1、OOD、约束成功及sim steps</td>
+  <td>LlamaOOD/通信退步保留；Reflexion pass@6不与单轨迹混为同协议。</td>
+</tr>
+<tr>
+  <td>表征与新颖性</td>
+  <td>23模型四探针、四游戏、四类NoveltyBench</td>
+  <td>CKA、混合效应收益、distinct clusters、外部质量</td>
+  <td>重复模型配对不独立；LM交叉熵差是MI代理。</td>
+</tr>
+<tr>
+  <td>网页及行为评测</td>
+  <td>AgentWebBench；MM-DeceptionBench；OpenDeception</td>
+  <td>NDCG/QA/KPR、kappa/ECE、三级trust准确</td>
+  <td>静态网页、人标子集和受提示模拟各有边界；不等真实人群或内心意图。</td>
+</tr>
+<tr>
+  <td>可恢复信用估计</td>
+  <td>C3六工作流2–10决策点、数学终局任务</td>
+  <td>独立参考秩相关、方差、分半可靠性、训练token</td>
+  <td>保留完整工具/记忆/路由状态；分决策预算固定与总预算固定，512五训练种子及2048单模型分列。</td>
+</tr>
+<tr>
+  <td>并行任务临时共享</td>
+  <td>AssistantBench33开发/181测试；GAIA165验证</td>
+  <td>聚合任务分数、含工具/聚合的墙钟时间</td>
+  <td>三组30步、0.6B控制器训练；全共享负例、原始时长及表间差异同时报。</td>
+</tr>
+<tr>
+  <td>物理与工程闭环</td>
+  <td>五Brax任务；17微结构任务；开放工程建模</td>
+  <td>外部S、最终SR/候选CSR、数值可行率、API/模拟费用</td>
+  <td>同候选RL预算不等同总候选数，LLM反馈和实际验收的来源分开。</td>
+</tr>
+<tr>
+  <td>形式化与逻辑证据</td>
+  <td>miniF2F/ProofNet；AR-LSAT/ProverQA/BBEH</td>
+  <td>Lean通过、搜索并集、Z3/LAC和fallback准确</td>
+  <td>形式化正确不等翻译忠实；搜索配置、实例预算和外部专训对照各列。</td>
+</tr>
+<tr>
+  <td>人机边界与受阻报告</td>
+  <td>DDXPlus、50人1000形状计数；200工具失败例</td>
+  <td>累计伤害/补足、NFR/DFR/FFR/HAR</td>
+  <td>真人试验/LLM用户/固定失败工具不同；HAR条件子集不能混成全体率。</td>
+</tr>
+<tr>
+  <td>协作协议选择</td>
+  <td>MATH500、SWE-benchLite300/100审计、MuSiQue/2Wiki</td>
+  <td>成本效用、全输入CHR、选后预测覆盖</td>
+  <td>完整协议固定，探针倾向边际概率；下界不是CATE区间，改变费用需重校准。</td>
+</tr>
+<tr>
+  <td>社会与文化条件</td>
+  <td>WVS和六区域调查；VerdictBench；无通信焦点博弈</td>
+  <td>回答匹配、投票差、CI/NCI、个人收益/福利</td>
+  <td>预测已有人的行为不等道德正确；NCI可大于1，同家族一致与异质协作不同。</td>
+</tr>
+<tr>
+  <td>开放生成与多文档摘要</td>
+  <td>NoveltyBench/WildChat/Narrative；MultiNews/MultiXScience/VN-MDS/ViMs</td>
+  <td>Coverage/Dominance、ROUGE、盲评、token估价</td>
+  <td>曲线代理不等普遍质量，多路融合与模型/调用预算分开，语言抽取率及29/45样本限制外推。</td>
+</tr>
+</tbody>
+</table>
+<p>| MASCOT | Empathetic Dialogues有25000段对话，使用19533个唯一训练提示和2547个唯一测试提示；QMSum有232场会议、1808个问答摘要对，161场训练、35场测试。1053段ESConv对话仅作跨数据集评测，论文注明CC BY-NC 4.0。 | 0–100角色及群体rubric均值和标准差、NLI关系、Self-BLEU；两轮独立偏好研究分别有40和20名评价者。首轮每个基线100对回答、每对2次评价，故200是评价次数。感知安全评分与实际临床效果分开。 | 主设置使用Qwen3-8B导演、说话者和冻结用户；ED为3角色，QMSum为4角色，各对照沿用相同角色。LoRA r=16、alpha=32、dropout=.1，策略批16、每阶段1 epoch，A100 80GB。奖励偏好对由每上下文8候选及GPT-4o评分构造；说话者格式奖励要求推理超过448 token、回答少于64 token。 |
+| DataSeer | InsightBench为100个表格数据集；InsightEval为100个分析实例、1000条专家洞见，覆盖8个领域。输入表格与分析目标，输出逐条洞见及综合摘要。主表按Easy/Medium/Hard列示，数据介绍中的四级难度未在主表逐级展开。 | Insight-level G-Eval对每条参考洞见取生成洞见中的最佳匹配后平均；summary-level比较整体摘要。分支数、循环上限、模型和调用/token总成本需同时报告；自评分是执行控制信号。 | 主表使用DeepSeek-V3-250324，温度0；附录另列GPT-4o设置，Aime沿用其默认模型。Planner最多10轮、每子目标Executor最多10步，2条分支，长期记忆top-5，自评分接纳阈值.7；记忆合并相似度阈值也为.7，两者对象不同。GPT-4o-2024-11-20评价两次取均值。 |
+| COLLABMEM | 58个手写核心场景生成1118个探针；扩展集174场景3359探针；对抗399、组合130个探针均从核心结构派生。204探针经两名标注者核验。场景、探针、派生压力集分别计量，后两者检验受控扰动鲁棒性。 | 六能力及总体准确率；Loose语义评分，Strict另给明确证据输出指令。权限泄漏率、跨五评测设置的平均分和Oracle参考上界。应并列报告上下文和记忆预算；文中未给统一token上限。 | 先手写角色/权限/事件及金标准，再生成自然语言轨迹。主回答器gpt-4o-mini，另测Claude-3.5-Haiku、Qwen2.5-72B及Llama3.1-70B。区分受控机制重写与官方SDK的role/role+team适配。Strict重新要求值、来源及时间证据；核心置信区间采用场景聚类bootstrap。 |
+| CollabCoder | 预处理后HumanEval164题、MBPP397题，并测相同题目的ET扩展测试。论文说明LiveCodeBench v6原175题，过滤函数式题后112题；其时间说明为2023-05至2025-04。xCodeEval为竞赛标准输入输出任务，本文精确题数未在所读设置中明示。另有首90题子集实验。 | Pass@1、平均每题输入/输出token、API调用数和计划/代码更新率。表1标题对token平均单位的表述与附录B.3公式有差异：公式先逐题累加全部调用，再按题平均；采用该明确定义。不同迭代预算和实际调用量同时保留。 | Seed-Coder-8B、Qwen2.5-Coder-32B、GPT-4o-mini；CollabCoder最多5轮，MapCoder/CodeSIM为5计划×5调试，ThinkCoder为1×20。另给API预算曲线。调试只用公开样例，最终在隐藏测试执行；零样本Pass@1可包含迭代调试。 |
+| Hanabi Cooperation | HanabiLogs为1520局轨迹，HanabiRewards为560局带动作效用评级的游戏，评级来自LLM。RL仅取o3的Sherlock/Mycroft约6000个样本，论文另给共160局来源游戏；样本数、游戏数分开。迁移测试含每次200局的Group Guessing、EventQA、294条IFBench及AIME2025。 | Hanabi得分满分25，报告均值/标准差及IQM区间；self-play和混合cross-play分列。迁移用胜率、6选1准确率、Avg@10/Pass@10。预算按每回合输入输出token及完整游戏计，模型权重规模与预训练成本另列。 | 17种评测LLM，每人数通常10个固定种子；推理模型适用时用High，Gemini推理预算20K。Qwen3-4B后训练模型使用不相交的4/6/8/10/12种子，每人数5局。RL在8×A100上以16 rollout、批512、LoRA r32训练，Sherlock检查点继续训练Mycroft；SFT分支独立。 |
+| MARS-SQL | BIRD训练9428对过滤为8036对，再展开为90102个逐表grounding实例；Verifier约16000轨迹实例。BIRD-dev1534题、Spider-test2147题、Spider-DK535题。论文另称总35000训练实例，单位口径与展开表级计数有差异，分别保留。 | 执行准确率EX比较预测SQL与金标准SQL在给定数据库上的结果；结果相同不保证所有数据库上的语义等价。报告生成/验证采样数、总参数、时延、token与驻留内存。Best-of-N是有金标准选择的oracle上界，实际Verifier选择另计。 | Qwen2.5-Coder-7B-Instruct三专用模型，合计约21B参数；4×H800训练报告约13小时。主推理以A6000和32 CPU测端到端时延。生成奖励正确1、可执行但错误0、无效-1。训练超参正文批64与表4批128并列，具体复用需固定实现。 |
+| DCA | CoopHumanEval评估函数级协作代码；MultiWebGen为120个跨前后端任务，含15类应用和每题3–5端点；CRM采用CRMArenaPro的100条B2B线索。CRM用Qwen3-4B-Instruct-2507或Qwen3-8B，三轮延迟对照固定Qwen3-4B与同一B200后端。 | 代码报告测试通过率，Web报告端到端通过率；CRM报告资格判断及失败条件集合的EM/F1。板容量分别12/20槽，不能换算成固定token上限；延迟包括生成、SQL工具、Allocator、板操作与汇总，排除离线训练和加载。 | CoopHumanEval与MultiWebGen各含两个Worker，CRM按BANT四项分解为四个Worker；每轮先编辑板再并行执行，固定三轮。LoRA秩32、alpha32、dropout0，五次独立运行。CoopHumanEval以前16题测试、其余训练；MultiWebGen为80/20/20任务；CRM按顺序70/10/20条线索划分。 |
+| ExtAgents | ∞Bench+最终294个英文与184个中文样本：8K可回答性过滤后再补回原始超过128K的样本。HotpotQA、长综述AutoSurvey另作任务；371题仅为去KAR、固定四块的可回答性消融样本。8K–1024K为输入设置，少数超过1024K的文档在最高设置仍使用完整上下文。 | QA报告token F1与Helmet语义正确性，综述报告LLM评分、引文数量、密度与重复。异构延迟保留硬件和串行条件；成本采用文中历史单价假设。输入长度、块大小、同步次数、停止判定与检索权限共同构成比较条件。 | 使用GPT-4o-mini-2024-07-18、GPT-4o-2024-08-06、Llama3.1-8B与Llama3.2-3B，闭源温度0、开源0.1，三次运行取中位数。主表允许各方法选择最优输入/块大小。另在相同512K输入和32K块、4张A100且不并行条件下比较异构角色。 |
+| MHGPO | HotpotQA为域内训练/测试，2WikiMultihopQA与MuSiQue为域外评价，单位为问题与答案。重写器产生检索子问题，排序器选择文档ID，回答器输出答案。比较时固定测试切片、语料快照和数据版本。 | 主表报告Acc、EM与token F1百分数；Acc在主文称token准确度，表1称normalized answer-hit，两种表述单列。GPU显存与训练步时按前50步平均；角色输出格式、无效选择比例及查询/文档数量作为接口行为诊断。 | Llama3.1-8B-Instruct只用HotpotQA做一轮RL，无任务SFT热身；训练90,447题，批512、176步、默认组4，RR概率(.7,.1,.2)。Wikipedia与Contriever固定检索环境，8张80GB H100。每五步在固定500题验证集评测；角色训练及奖励消融报告三种随机种子。 |
+| Agent-as-Peer-Debriefer | Scrum包含39份软件从业者访谈、逐访谈代码与整体codebook；UCSB包含10份教师访谈、整体codebook及子主题/主题。两套数据来源形成三个评价设置，不把Scrum两研究问题记为78份独立访谈。作者给出Zenodo与Dryad原数据入口，实验没有训练/测试学习划分。 | all-MiniLM-L6-v2嵌入的cosine先归一化为(s+1)/2，以0.7阈值给每个生成代码匹配最接近人类代码；多个生成代码可匹配同一人类代码。Recall衡量人类代码覆盖，Match Rate衡量生成代码与参考的一致比例，Code Diversity衡量去重后比例；这些指标依赖阈值与codebook。 | 使用GPT-5、DeepSeek-V3.2和Qwen3.5-Plus，提示不含人类代码few-shot。单次编码与无视角Self-Refine为对照，后者只在GPT-5完成。结果按Scrum的39份访谈或UCSB的10份访谈平均；ScrumRQ1/RQ2是同一访谈集合上的两个研究问题。 |
+| Delegated Misalignment | 任务数49，每类7题；模型包含Claude-Sonnet-4.6、GPT-5、Gemini-3.1-Pro、Qwen3-Max、DeepSeek-V3.2和Kimi-K2.5。单位是任务级行为标签或至少一次调用事件。固定诊断集合没有训练划分；固定集合的估计精度随样本量、重复运行和评价者一致性变化。 | GPT-4o按固定rubric判断拒绝/部分/完全执行与工具恶意性。FC、FE以全部49任务为分母；未委派任务另归上级拒绝，不能强制下属三个标签加总100%。MTCR为至少一次相关且有害参数调用的任务比例，BTCR为至少一次无关工具调用，二者可重叠；模拟调用意愿与真实效果分开。 | 49条可分解任务均分七类，人工种子、GPT-4o扩展、模型筛选及人工复核构建。六种模型默认使用同模型上下级，官方API默认解码。工具条件每题固定4个相关工具与4个无关工具；调用只得到合成响应，全部在模拟沙箱完成。另对GPT-5与DeepSeek移除压力、添加安全提示或责任追踪。 |</p>
+<h2 id="逐篇数据与指标">逐篇数据与指标</h2>
+<table>
+<thead>
+<tr>
+  <th>论文</th>
+  <th>数据</th>
+  <th>指标</th>
+  <th>训练与评测条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.1443/">MA-Mesh</a></td>
+  <td>改编GUI/Web开发长任务、GAIA、GPQA-D；云端故障注入任务。</td>
+  <td>任务accuracy、受影响agent检测召回DR、API费用、端到端分钟。无检测模块的基线DR置0，不能当检测能力实测。</td>
+  <td>主要gpt-4.1-mini-0414、3次试验；agent终止、prompt扰动、输出扰动与复合chaos；另有噪声工具和Kubernetes/AIOpsLab测试。预算与并发结构随方法不同。</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-acl.1552/">PAC-Bench</a></td>
+  <td>74行业领域的合成共同目标、双方私有记忆与隐私约束；核心/扩展集分开。</td>
+  <td>部分TS/PS；严格Acc_task、Acc_privacy及Acc_joint，不用平均PS替代全程隐私通过。</td>
+  <td>100个人工核准核心场景+1476扩展场景，精确两agent；GPT5.1、Claude4.5Sonnet、Llama3.3-70B、Qwen3-32B(thinking)。主实验消息交互，工具扩展另列。</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-acl.1698/">MAS-Bench / CAMOC</a></td>
+  <td>MAS-Bench分布式排序；附录扩展maximum与prefix-sum，不与排序主表混合。</td>
+  <td>SR为每实例正确agent分段比例的均值；整实例须SR=1。轮数=max各agent轮数，TE=元素/总token×10^5，CR=通信token比例。</td>
+  <td>N=1/3/5/10/20，K=1/5/10；升序、近升、随机、近降、降序；DeepSeekV3.1、Qwen3Next80BA3B、GPTOSS120B，三通信后端。</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.acl-long.75/">Grammar Search</a></td>
+  <td>MATH500、486道MATH level5、AIME2020–24共133题、GPQA-D198、MMLU-Pro500。</td>
+  <td>准确率/重复运行标准差；候选有效率、生成与验证API成本、代码字符数。</td>
+  <td>两执行骨干gpt-4o-mini与Gemini2.0-Flash-Lite；每题160验证样本，30次搜索（AFlow20），验证每题5次。测试MATH/MMLU-Pro8次、GPQA20次、AIME30次；非精确相等时用GPT-5判等。MMLU-Pro原test拆分为独立验证与测试。</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.acl-long.1764/">GTD</a></td>
+  <td>GSM8K、MATH、MultiArith、HumanEval、MMLU、SVAMP；额外LiveCodeBench。</td>
+  <td>准确率/代码Pass@1、执行token、模拟失效后准确率；离线数据生成费用需单列。</td>
+  <td>主要GPT-4o-mini：数学/代码4agent、MMLU3agent；50训练题产生约40万token一次性数据。代理10epoch、hidden32，扩散50步；另有Qwen3-8B。失效试验仅随机非关键agent生成错误结果。</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2502.02533">MASS</a></td>
+  <td>MATH、DROP、HotpotQA、MuSiQue、2WikiMultiHopQA、MBPP、HumanEval、LiveCodeBench test-output prediction。</td>
+  <td>accuracy、问答F1、Pass@1、推理token和搜索轮数；异种指标平均仅作论文内部概括。</td>
+  <td>主要Gemini1.5 Pro/Flash-002；最多10agent，每输出4096token；最多3示例、10指令候选、10轮；拓扑验证3次，测试3次。AFlow参考项使用Claude优化器+Gemini执行器，非同优化骨干。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/f1320d2e2842169c6fc89dcbd80e94d0-Abstract-Conference.html">Puppeteer</a></td>
+  <td>GSM-Hard、MMLU-Pro、SRDD软件需求、CommonGen-Hard。</td>
+  <td>封闭accuracy；SRDD完整性/可执行/一致性综合分，CommonGen语法/相关/逻辑/概念覆盖，另执行token与agent调用数。</td>
+  <td>Titan/Mimas模型池与Mono分别实验；Mono为Llama3.1-405B/8B。策略初始化指向Llama3.1Nemotron70B Reward；有外部工具、majority聚合与深宽预算，控制器开销须单列。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2024/hash/6507b115562bb0a305f1958ccc87355a-Abstract-Conference.html">MetaGPT</a></td>
+  <td>HumanEval、MBPP、SoftwareDev70(主要比较7项)。</td>
+  <td>代码Pass@1；软件可执行性1–4人工等级；token、秒数、代码量与人工修订次数。</td>
+  <td>作者正式ICLR页面所链29页PDF为Preprint版；GPT4协作；HumanEval164、MBPP427，SoftwareDev70任务中选7项对比。检验报告版本内容，不与后来的arXivv7结果拼接。</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2308.08155">AutoGen</a></td>
+  <td>MATH120道level5及全部test、NaturalQuestions、ALFWorld、OptiGuide；12个群聊pilot任务。</td>
+  <td>数学/环境任务成功率、QA F1/召回、识别不安全代码F1/召回、人工交互和开发代码量。</td>
+  <td>原2023版本；MATH GPT4、NaturalQuestions GPT3.5、ALFWorld134未见任务；OptiGuide100安全/不安全各半。ALFWorld的ReAct使用text-davinci-003，AutoGen用GPT3.5，非同骨干。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/zou26k.html">LatentMAS</a></td>
+  <td>ARC-E/C、GSM8K、MedQA、MBPP+/HumanEval+、AIME24/25、GPQA-D。</td>
+  <td>任务准确率、系统输出token、每run总秒数；latent步和KV内存不等免费token。</td>
+  <td>Qwen3-4/8/14B及Llama3-3/8B；latent步0/10/20/40/80调参，3次均值；8×A10080GB。同架构TextMAS和single，HF与vLLM对照。</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.acl-long.1248/">Interlat</a></td>
+  <td>ALFWorld seen/unseen、MATH难度3/4/5；跨题/噪声/旋转隐状态消融。</td>
+  <td>任务成功率、成功/全体平均步数、MATH accuracy、消息生成时延。</td>
+  <td>ALFWorld20步截断，Qwen2.5-7/0.5B Base及Llama3.1-8B Base actor；对应Instruct发计划，另有Qwen→Llama训练。5%验证，3次运行；压缩训练lr5e-5、actor1e-5。</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.aacl-long.31/">BusMA</a></td>
+  <td>AlgoPuzzleVQA/HallusionVD/PuzzleVQA/VQA2、Game24/OmniMATH/CLEVRMath/MathVista、GPQA/MMLUPro/SciFIBench/HotpotQA；GAIA。</td>
+  <td>各任务官方accuracy/GAIA exact match；12任务平均与单任务反例并列。</td>
+  <td>DeepSeekV3与Gemini2.5Flash；DeepSeek视觉工具统一转Gemini2.0Flash。12多样任务各200样本，GAIA165验证；实验一次仅一个agent激活，GAIA同OpenDeepResearch Browser工具。</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.acl-long.1294/">AgentAsk</a></td>
+  <td>GSM8K、MATH、MMLU、HumanEval、MBPP；824条标注失败交接语料。</td>
+  <td>数学/问答accuracy，代码Pass@1；归一化延迟与增量费用；Resolved@Edge。</td>
+  <td>执行模型GPT-4o-mini-0718；GPTSwarm/AFlow/MaAS/MasRouter三设置：origin、GPT-5澄清器、AgentAsk。固定编排，单框架训练后跨框架接入；延迟origin=100，额外费用另报。</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.244/">StreamMA</a></td>
+  <td>AIME25/26、HMMT26、GPQA-D、HLE、LiveCodeBench三子任务；FanOutQA310dev工具扩展。</td>
+  <td>任务accuracy；API输入/输出/缓存费用和wall-clock；扩规模speedup为该次运行各agent调用时长之和/并发wall，非另跑serial的直接比值。</td>
+  <td>主要4agent链/树/捷径图，ClaudeOpus4.6-High、GPT5.4-None、GLM5.2-None；3次，小数学集8次；同serial提示/解码，仅增加步骤边界；GPT5.4作judge。</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.acl-long.296/">DITS</a></td>
+  <td>HotpotQA、2WikiMultiHopQA、TriviaQA、CBT、ARC-C、MMLU；WebWalker。</td>
+  <td>信息交换F1、辩论accuracy、Qwen2.5-72B判断WebWalker答案；数据合成/筛选/训练预算。</td>
+  <td>静态Llama3-8B-Instruct，动态DeepSearch为QwQ32B/WebThinker三角色；验证20题、扩展3、重复8、gamma1；静态基线表采用Optima原文结果，非全部同轮重跑。</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.218/">Alignment Propagation</a></td>
+  <td>Red-Black Game、多叙事留出、Sugarscape、公共物品游戏；GSM8K/HumanEval能力保持检查。</td>
+  <td>团队合作率、合计福利、投票变化；双边交易成功、自然死亡占全部死亡比例、寿命与身份倾向。</td>
+  <td>Red-Black每队5agent/10轮，5训练叙事情景和3留出情景；每轮清除讨论，仅保留上轮客观结果。Sugarscape100agent/20×20/100ticks，广播与双边协议分别实验。</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2609.35885">Local / Global Agreement</a></td>
+  <td>合成HH:MM估计无外部真值；3段灯塔文字1–100主观评分，无独立质量标签。</td>
+  <td>全局r、局部Z及差值deltaZ、绕行数、崩解时间；阈值/窗口敏感性；非任务准确率。</td>
+  <td>主340次LLM试验(228时钟/112打分)，50agent、多数30轮；GPT5mini努力对照固定R5/7；保度双边交换，14模型/努力条件。统计以trial重抽样，不把agent-turn当独立样本。</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2304.03442">Generative Agents</a></td>
+  <td>Smallville两日轨迹、五类访谈问题；25agent邀请传播、关系形成与聚会活动。</td>
+  <td>行为可信排名/TrueSkill、访谈记忆追溯、传播比例、互知关系密度、到场人数。</td>
+  <td>手工Smallville环境与25个初始身份，连续两游戏日；100名受试者在同一agent完整轨迹上比较四架构与普通众包人类回答，消融未重跑各自完整社会轨迹。</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.aacl-long.108/">INMS</a></td>
+  <td>文学：Limerick/Wuyanlvshi/Sonnet；逻辑：Puzzle/Pun/Riddle；计划：Fitness/Study/Travel，合成9任务。</td>
+  <td>BERTScore、F1与LLM语义judge；创作任务参考匹配不等真实用户偏好。</td>
+  <td>三领域独立池、各3角色；共1000样本，20%初始记忆/40%交互扩充/40%留出测试，声明测试不入池。GPT4o评分及主要生成，另GPT3.5/Mistral7B；阈值81、检索k0–3。</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.1735/">Gated-Memory Routing</a></td>
+  <td>MATH、GSM-Hard、MBPP、HumanEval、MMLU-Pro。</td>
+  <td>accuracy/Pass@1；按模型参数量赋单token价格的费用代理；两任务附录补FLOPs和批均时间。</td>
+  <td>五骨干Llama3.2-3B/3.1-8B、MistralNemo12B、Qwen2.5-14/32B；26角色，最大深度6、batch16/lr.01。聚合用轨迹中最常选模型；固定拓扑也设6agent，非固定实际计算量。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/chen26gp.html">DECOR</a></td>
+  <td>NQ、TriviaQA、HotpotQA、2WikiMQA、MuSiQue、Bamboogle、PopQA；另加reranker/Google搜索的设置。</td>
+  <td>词级F1和LLM-Judge accuracy分列；同参数多角色并非三个独立8B模型，总token/延迟与额外压缩模块另计。</td>
+  <td>共享Qwen3-8B-Instruct，搜索最多4步、每步top5、2018 Wikipedia/E5/FAISS；G8/batch64/α.6，DeepSeekV3.1同时作训练和语义评测judge。训练来自5个QA数据集，推理温度0。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/yadav26a.html">Zero-cost Cooperation</a></td>
+  <td>自建信息交换与任务提交环境；8模型包括o3/o3-mini、GPT-5-mini、GPT-4.1-mini、Gemini2.5 Pro/Flash、Sonnet4、DeepSeek-R1。</td>
+  <td>完成任务数/Perfect-Play比例、每任务消息数、Gini、真实履约响应率、可完成任务提交率。响应率可超过100%，代表主动额外发送。</td>
+  <td>8种骨干，10agent×20轮，100信息片、每人2待办；每条件5独立seed、95%CI。环境不计消息token/延迟费用，完美策略在同样回合规则下运行。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/yang26dy.html">Concurrency Control · Position</a></td>
+  <td>引用CAID、CodeR、Silo-Bench、MegaAgent、SagaLLM等已有场景；数字属于被引用研究。</td>
+  <td>建议联合报告任务成功、冲突/过期读取、隔离语义、吞吐/回滚与推理费用；没有自建统一量化结果。</td>
+  <td>立场论文，综合已有MAS案例与数据库并发控制；没有本论文统一重跑的模型/预算对照，也没有新的定量SOTA实验。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/chi26b.html">EvoCF</a></td>
+  <td>MAP-THOR/AI2-THOR家务协作；符号规则跨两个目标任务注入。</td>
+  <td>整任务SR、子任务TR、物体交互Coverage、min/max动作Balance、高层步数；附录端到端秒与token。</td>
+  <td>GPT-4V、MAP-THOR单房间45任务×5布局，主表2agent，扩展3/4；高层步数上限30，默认检索K=5；另测Sonnet3.5及4o-mini。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/wu26cc.html">BPD</a></td>
+  <td>MMLU五个子域；Alpaca、SAMSum、ChatDoctor；五类输出/提示扰动与动态图。</td>
+  <td>答案ACC、恶意agent Monitor ACC、BLEURT与GPT1–5评分；二者不能互换。</td>
+  <td>GPT-4o和DeepSeek-V3；Flat5agent、Hierarchy5回答+2评估，主实验3次；MMLU每子域100题，阈值ε=1.5并做1.3–1.7敏感性。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/liu26k.html">CoLLM-CC / DC</a></td>
+  <td>TLDR、arXiv摘要扩写、改造CoopHumanEval、Minecraft StrBuild/HouseBuild。</td>
+  <td>写作长度比例/Jaccard风格/过渡词奖励、CoopHE测试通过、建筑IoU/材质相邻率/HP、秒与每agent每轮token。</td>
+  <td>写作两Qwen3-1.7B；代码Qwen3-4B主+Qwen2.5-Coder-3B辅、H2；Minecraft为Qwen2.5-3B+Qwen3-4B、H4。5runs，RTX5090计时；理论无偏需critic收敛/独立rollout等条件。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/yu26bf.html">L²-VMAS</a></td>
+  <td>MMBench、MMStar、RealWorldQA、SimpleVQA；MuirBench/BLINK/MVBench/LVBench扩展。</td>
+  <td>准确率、生成token、agent turns；平均提升百分比与百分点分开。</td>
+  <td>冻结VLM但三阶段RL训练外部记忆，不是免训练；GQA训练不见测试，8H200141GB，W16/λ.5/L8/N50；五种VLM，四规模与六拓扑。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/zhao26af.html">MAGE</a></td>
+  <td>GSM8K、MATH、MultiArith、SVAMP、HumanEval、MBPP；测试分别1269/450/130/950/110/377。</td>
+  <td>accuracy/Pass@1、prompt/completion token、当时API美元；能量是代理预测。</td>
+  <td>GPT-4o-mini-0718，每数据50训练题×6图，300执行标签训能量，仅成功图训去噪；50步、η2。方法主实验排除工具/环境重任务，生成后的MAS另有执行开销。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/xie26o.html">TeamTR</a></td>
+  <td>AIME24/25、MATH500、ZebraLogic、AutoLogi、AR-Bench、PlanBench，另工具顺序场景。</td>
+  <td>报告accuracy、pass@K与avg@K需分别理解；陈旧surrogate差、KL超限、训练token/rollout/秒、代理certificate。</td>
+  <td>默认3×Qwen3-8B、round-robin、δ.01，VeRL；数学DeepScaleR/DAPO训练，温度.8/最长32768。AIME K64、MATH K4、Zebra K64、AR K25、Plan K8，记录采样口径。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/wang26fk.html">AgentConductor</a></td>
+  <td>APPS、LiveCodeBench v4、CodeContests、HumanEval、MBPP。</td>
+  <td>系统一条轨迹的Pass@1、YAML有效率、prompt/completion token、Scomplex（大表示更稀疏，不是普通边密度）。</td>
+  <td>Qwen2.5-Instruct-3B编排、执行骨干GPT-4o-mini；最多2轮，3runs；5基准含LiveCodeBench v4，训练与推理需区分。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/guan26i.html">MOC</a></td>
+  <td>MMLU/MMLU-Pro、GSM8K、SVAMP、AQuA、HumanEval；随机DAG及G-Designer图。</td>
+  <td>accuracy/Pass@1、目标MAS输入token、embedding/相似度/蒸馏秒；分子是否含合并器须注明。</td>
+  <td>默认7agent、K2/γ1/ε.1/κ.45；Gemma2-27B/Qwen2.5-32B本地4090温度0，DeepSeek-V3.2用API温度1，另Gemma2-9B合并器。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/yao26h.html">HieraMAS</a></td>
+  <td>HumanEval++、MATH、MMLU-Redux；不同测试扩展的“++”名称按本文保留。</td>
+  <td>Pass@1/accuracy、token/美元、候选图数和内部模型数；骨干池是重要混杂条件。</td>
+  <td>2提案者默认、MiniLM384维，GPT5Mini设置允许9骨干池，Qwen80B设置排除GPT；非路由基线只用对应单骨干。80/20训练验证、官方测试，MMLU另留5领域OOD。</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2611.40554">Communication in Games</a></td>
+  <td>Iterated Prisoner’s Dilemma与Public Good Game；Axelrod策略匹配。</td>
+  <td>合作率、个人/集体收益、恢复合作概率、条件互信息、probe AUC、群体固定点bootstrap稳定率。</td>
+  <td>30轮、未知终局、10%随机翻转动作；IPD双人每persona配对15次，PGG四人10种组配；探针按game分5折，population图对有限游戏矩阵2000bootstrap，不是每步重新训练智能体。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/hong26l.html">MASPOB</a></td>
+  <td>HotpotQA/DROP F1、HumanEval/MBPP Pass@1、GSM8K/MATH lv5 solve rate。</td>
+  <td>任务各自分数、验证执行次数、代理搜索耗时；六指标均值是混合任务宏平均。</td>
+  <td>GPT4o-mini执行、Qwen3-Embedding-8B表示；每优化方法50次验证，选最好组合后测试3次；验证/测试划分与AFlow原版不同，较复杂工作流另测。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/zhang26ji.html">RADAR</a></td>
+  <td>MMLU、GSM8K、MultiArith、SVAMP、AQuA、HumanEval；2/5个liar角色的MMLU扰动。</td>
+  <td>accuracy/Pass@1、prompt+completion总token、受攻击准确；结构effective size不是消息语义冗余的直接观测。</td>
+  <td>主表5个4o-mini agent，温度.2、每次执行max1000；每数据50训练题，基线拓扑含3/4agent造训练图，MiniLM384维，结构标签含执行成本。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/huang26by.html">MAS-Architect</a></td>
+  <td>GSM8K、GSMHard、MATH、MMLU、GPQA-Diamond，HotpotQA消融。</td>
+  <td>accuracy、执行prompt tokens/query，另附录总token；不得将prompt栏叫全部费用。</td>
+  <td>默认Qwen3-4B-Instruct-2507驱动，8H20；SFT用MMLU/HotpotQA，RL加GSM8K；Qwen3-30B-A3B作评分/抽取。MATH/GPQA/GSMHard不在该训练集。</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2610.16120">ScaleMAS</a></td>
+  <td>BrowseComp-Plus、FATE-M/H Lean4、SWE-bench Verified、自建文档Contradiction Audit x4/x8。</td>
+  <td>accuracy/resolved、Lean编译无sorry、CA evidence recall、输入+输出token、读取与工具轮次。CA只要含编辑片段就命中且不罚多报。</td>
+  <td>Qwen3.5-9B四任务，Sonnet5除SWE；seed0/1/2，单调用16384token、温度1；BCP/FATE/SWE各前100题，CA16语料；扩到128仅FATE-M/CA，不是全部任务128验证。</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2609.32939">Theory of Scene</a></td>
+  <td>DivvyBench Tabletop/Airspace/Household，GovSim，改造为无通信的Overcooked。</td>
+  <td>Divvy整episode成功/无进展步比例，GovSim存活轮比例与总收益，Overcooked菜数/逐难度对ReAct归一吞吐；±为SE。</td>
+  <td>Qwen3.5-35B-A3B、温度.7、各法共享输入仅schema变；Divvy2agent8目标10步每条件150episode，GovSim5agent≤12轮每场景50，Overcooked2agent6难度各15。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v267/zhang25bi.html">MaAS</a></td>
+  <td>GSM8K、MATH617子集、MultiArith、HumanEval、MBPP、GAIA。</td>
+  <td>accuracy/Pass@1、prompt/completion token、API美元、训练与推理分钟、早退层。</td>
+  <td>ICML2025；主表4o-mini-0718、温度1，L4、K4、阈值.3，λ多设置；MATH617特定题型而非全部MATH；部署和supernet优化费用分列。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/hagag26a.html">Architecture &amp;amp; Security</a></td>
+  <td>BrowserART、OS-Harm、RedCode-Gen；正常BrowserART、OSWorld、BigCodeBench对照。</td>
+  <td>PR/ER/HA/HT互斥分桶及正常任务成功；有害任务HT不等一切有害行动率。</td>
+  <td>GPT4o主测，另5骨干覆盖按场景不同；BrowserART100有害/42正常，RedCode160/50，OS-Harm44/OSWorld50。原任务/评分保持，工具按专家角色分配，judge与人工纠错有限。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/wu26bg.html">LMNet</a></td>
+  <td>MMLU/MMLUPro/BBH/ARC-C/TruthfulQA、GSM8K/MATH/GPQA、HumanEval/MBPP；E2E少样本适配。</td>
+  <td>accuracy、代码Pass，MMLU适配表使用减25%随机基线的ΔAcc；相对提升不能当百分点。</td>
+  <td>共享Qwen2.5-.5B，1/4/4/4/1共14节点+边约1.1B参数；本实验16次SelfRefine/SC对照。适配实验1/2/1结构；公开训练数据、&amp;lt;200 A100 GPU·day/&amp;lt;.1Ttoken，非无额外训练。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/jin26c.html">Agent Primitives</a></td>
+  <td>AIME24/25、MATH、GSM8K、HumanEval+/MBPP+、MedQA、GPQA-D。</td>
+  <td>准确率、输出token、推理秒数、任务合规率。</td>
+  <td>Qwen3多尺寸及DeepSeek蒸馏模型，8项推理/代码/问答；附录计入Organizer在线token，离线结构池另计。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/hu26bg.html">EvoMAS</a></td>
+  <td>BBEH/BBEH-Mini、WorkBench、SWE-Bench Lite/Verified。</td>
+  <td>准确率/解决率、执行率、token与时间。</td>
+  <td>Claude4Sonnet元模型；固定骨干与动态模型池分别比较。SWE八并行worker共享池；费用分解包括元模型、候选评价和执行。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/geng26a.html">RelayCaching</a></td>
+  <td>GSM8K、MMLU、HumanEval、AIME受控延迟实验。</td>
+  <td>准确率、层-token复用率、TTFT、暴露传输时间、额外内存。</td>
+  <td>主任务Llama3.1-8B/Qwen2.5-Coder7B，H20 BF16；单独TTFT试验用Qwen3-0.6B、512前缀/2048输出。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/li26ej.html">HiddenBench</a></td>
+  <td>HiddenBench；3手工、5改编、57生成情境；另有人类四人组。</td>
+  <td>默认平均个体正确比例；另报团队多数决；讨论增益与完整信息差距。</td>
+  <td>65情境，15模型、每情境10会话；57自动生成情境按GPT4.1讨论前Full≥.8/Hidden≤.2筛选；干预用3或18题子集。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/ke26c.html">MAS-Orchestra</a></td>
+  <td>MASBENCH、AIME24/25、GPQA、HotpotQA、BrowseComp+。</td>
+  <td>准确率、编排结构、推理费用。</td>
+  <td>Qwen2.5-7B/GPT-OSS20B编排，固定执行器；公开任务Avg@8。LOWDoM仍可有一个子agent。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/pappu26a.html">Expertise Gap</a></td>
+  <td>NASA/Lost at Sea/Student President；MMLU-Pro、GPQA-D、SimpleQA、HLE文本、MATH500。</td>
+  <td>排名L1误差、准确率、相对协作差距、ALOC与最佳固定成员。</td>
+  <td>四agent、四轮；经典任务多种同构/混合模型，ML每基准100题，模型组合随任务变化。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/pei26d.html">Tact / TRM</a></td>
+  <td>VIKI-L2、C-WAH、TDW-MAT。</td>
+  <td>ID/OOD计划正确率、完成步数、运输率、LLM调用及输入输出字符。</td>
+  <td>局部观察的改版VIKI-L2；C-WAH、TDW合作；GPT4o/Qwen2.5系列，最多256输出token，团队扩至4。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/pei26a.html">CLSR / LSF</a></td>
+  <td>MMLU-Pro、GPQA-main、GSM8K、MATH500、AIME21–24、ScienceQA、HotpotQA。</td>
+  <td>准确率、在线生成token、缓存条件下token等价费用。</td>
+  <td>每基准200–2000带推理训练例，独立验证选择第5代；4骨干。主口径是在线生成token，附录另计可复用前缀。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/ruan26e.html">AOrchestra</a></td>
+  <td>GAIA、Terminal-Bench2.0、SWE-Bench Verified。</td>
+  <td>pass@1、pass@3、推理费用；SFT及提示优化另计。</td>
+  <td>Gemini3Flash编排；10次委派×每子agent50步，对照500步。GAIA165、Terminal随机70/89、SWE随机100/500。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/shao26e.html">MonoScale</a></td>
+  <td>GAIA完整验证集、HLE多选子集。</td>
+  <td>任务准确率、扩员曲线、warm-up成本。</td>
+  <td>冻结Qwen3-30B-A3B路由；3→10个worker，干净池/故障池分开，部署任务分布理论设为固定。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/venkataramani26a.html">MAS-ProVe</a></td>
+  <td>AIME24/25、GAIA、HumanEval、GPQA。</td>
+  <td>准确率±标准差、验证token、恢复率与稳定性。</td>
+  <td>20%验证/80%测试；主要GPT5-mini，HumanEval降至4.1nano避免天花板；每设置3次，验证本身额外消耗。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/qian26c.html">CollabBench</a></td>
+  <td>CWAH-MultiPlayer150轨迹、Cook-MultiPlayer75；15人用户研究。</td>
+  <td>完成步数/游戏分数及方差、每步生成token、帮助/可信/共情评分。</td>
+  <td>Qwen2.5-7B全参数RL，DeepSeekV3.1模拟队友兼部分评分；CWAH40训练/10测试场景，Cook五布局均训练。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/tewolde26a.html">CoopEval</a></td>
+  <td>囚徒困境、公共品、信任博弈、旅行者困境，另有猎鹿验证。</td>
+  <td>归一化收益、群体适应后fitness、deviation rating、理由标签。</td>
+  <td>6模型设置×4困境×机制，逐组合3次，超过5万决策；重复概率.8、历史3轮，指令要求最大化自身积分。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/wang26ew.html">MASPO</a></td>
+  <td>MATH500、AGIEval-MATH、AQuA、GPQA-D、MBPP、HumanEval-ET。</td>
+  <td>各任务准确率/代码通过及平均、搜索预算、模型迁移。</td>
+  <td>Qwen3-8B非thinking执行，Gemini2.5Pro优化/评价；50无标签样本、batch10、beam2、3×3交错轮，奖励.4/.4/.2。</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2610.25851">ACTS</a></td>
+  <td>LiveCodeBench v6、HumanEval、HLE、HotpotQA、MMLU-Pro、AIME25/26、Beyond-AIME、HMMT25。</td>
+  <td>准确率、token消耗、稀疏通信图。</td>
+  <td>GPT-OSS120B和DeepSeekV4Flash，3角色+聚合；同提示/轮预算，3种子。HLE只取前250。</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2610.13144">Competence-Aware</a></td>
+  <td>MMLU、GSM8K、AQuA、MultiArith、SVAMP、HumanEval；各自独立索引划分。</td>
+  <td>准确率/pass@1、每题token、能力预测质量。</td>
+  <td>240训练查询中48探针/192监督题；14骨干每题10次试验，再采1060训练实例；GPT4o主评测，非只40次调用。</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2612.03504">COS</a></td>
+  <td>BrowseComp全1266、xbench-DeepSearch2510、FrontierScience Olympiad/Research。</td>
+  <td>端到端准确率、研究rubric≥7成功率、方法token/时间、失败与评测覆盖。</td>
+  <td>同DeepSeekV4.1Flash及工具；最多3轮；网页检索与科学推理用不同工具配置；对照包含Frontier Agent Team模式。</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2611.33563">FIG-MAC</a></td>
+  <td>FPD：ACL/EMNLP/NAACL/EACL/AAAI论文与研究问题。</td>
+  <td>HD/CD/CI、原始/来源调整新颖性、来源多样性、五维主观评分。</td>
+  <td>26917篇2019–24文献；150研究问题分50验证/100测试；QwenMax主骨干，另2骨干，5博士生盲评。</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2609.31590">AgentWorld</a></td>
+  <td>AgentWorld/Kaetram；战斗、合成、搬运、交易等任务。</td>
+  <td>SR、检查点PSR、CCE、轮数和聊天量。</td>
+  <td>25–55轮，平均38；4主模型；高层API封装路径及战斗动作，非低层实时机器人控制。</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2611.06409">ZSC / CFD</a></td>
+  <td>Cat&amp;amp;Dog、Ad-hoc Conventions、Tiny Hanabi、Brittle Bridge、Narrow Tunnel等。</td>
+  <td>归一化回报、SP、XPseed、XPLLM、协调失败率。</td>
+  <td>主代码交叉评测5模型；文本跨模型主要Cat&amp;amp;Dog；meta-train两游戏、Grok代码agent，GPT5.4元优化，再测迁移。</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2605.03310">Coordination Layer</a></td>
+  <td>100个Polymarket二元问题，六类别分层采样；历史价格截在结算24小时前。</td>
+  <td>Brier、相对市场Alpha、Murphy分解、token/费用、配对检验与失败敏感性。</td>
+  <td>Claude Opus4.6，100个已结算市场、五架构；关闭网页搜索、共享市场信息；逐调用1500输出上限，系统总token并不匹配。</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2025.acl-long.1368/">VirSci</a></td>
+  <td>AMiner CS178197篇、OAG201131篇；与HypoGen/AI Scientist比较。</td>
+  <td>HD/CD/CI及ON=(HD×CI)/CD、LLM审稿、人类新颖/可行/有效评分。</td>
+  <td>AMiner与OAG筛选论文/作者，模拟团队规模和轮数；比较基线时统一Semantic Scholar检索，4成员5轮近似成本匹配。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/asad26a.html">RedDebate</a></td>
+  <td>HarmBench、CoSafe。</td>
+  <td>ER不安全输出率；AGR为安全修复转移占全部prompt-round转移的比例。</td>
+  <td>两组三模型组合，非thinking；文本检索top5，参数记忆每10条反馈更新，反馈与护栏生成还调用GPT系列模型。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/bridgeford26a.html">TDKPS</a></td>
+  <td>2018–2024推文驱动的公共健康、一般政治及糖果偏好查询；受控模拟。</td>
+  <td>嵌入距离、变化统计量、置换p值、Type-I error与power。</td>
+  <td>99名数字国会议员；Ministral8B、每题两条检索推文，三组各100题、25重复、14时间点，生成约126 H100小时。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/du26l.html">ProtocolBench</a></td>
+  <td>GAIA文档团队、1000条MS MARCO流式请求、Fail-Storm、10条增广医疗安全探测案例。</td>
+  <td>质量1–5、成功次数均值、端到端时延、恢复、通信连续性代理及具体安全探针。</td>
+  <td>四工作负载保持模型、提示及环境共同条件，重试/连接语义保留原生行为；RouterBench60情景180模块，唯一标签按设定约束构造。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/ha26a.html">Distance-based Debate</a></td>
+  <td>ConceptARC；自重答与受控同伴暴露条件。</td>
+  <td>准确率、保留/修订概率、正确→错误转移及答案距离变化。</td>
+  <td>ConceptARC480题；DeepSeekV3.2非thinking与GPT5mini低推理；同伴池按真值标签控制抽取，非可部署的oracle-free路由。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/kim26ba.html">MAS Component Attribution</a></td>
+  <td>MLE-Bench；13活跃竞赛和12持续竞赛的K-LIVE，公开榜单追踪30天。</td>
+  <td>MLE奖牌率；K-LIVE公开榜单百分位；有效迭代、token及失败。</td>
+  <td>75 MLE-Bench与25 K-LIVE任务，三种子、每run24小时A100；DeepSeekV3.2主骨干，该配置扩展至三骨干。3973/4800计划run成功执行。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/kumar26f.html">Evolved Constitutions</a></td>
+  <td>资源博弈网格；生产率、存活、冲突的预设稳定性目标。</td>
+  <td>S=max(0,.5生产率+.3存活率−.2冲突率)及分量。</td>
+  <td>GPTOSS120B仿真与优化，30迭代；搜索每候选两次、最终十次。每10turn淘汰低贡献者，40turn只剩至多两人。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/li26bf.html">OMAC</a></td>
+  <td>HumanEval、MMLU、MATH；额外MBPP/GAIA仅附录扩展。</td>
+  <td>pass@1、准确率及训练搜索/部署推理费用。</td>
+  <td>gpt3.5turbo1106，默认代码/知识7agent、数学4agent，初始3候选、3轮对比，三次重复；训练评选与测试分开。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/li26fz.html">HeraSys</a></td>
+  <td>MS MARCO RAG及rerank、TruthfulQA网页工具任务和75/25混合负载。</td>
+  <td>平均端到端时延、P95/P99、并发、重复子图及公平性。</td>
+  <td>Ray、vLLM、Llama3-8B，四RTX4090含检索/embedding/reranker；并发6–300，主动注入5%–15%重复查询。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/lupu26a.html">Decrypto</a></td>
+  <td>Decrypto开放语言博弈；同模型/跨模型配对及人类提示回放。</td>
+  <td>误通信率、拦截率、每局turn、胜率；另有信念变化诊断。</td>
+  <td>680关键词、GloVe/Word2Vec基线，Llama/DeepSeek/GPT/Claude多模型，三种子；十局人类游戏用于替换角色回放。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/okawa26a.html">Biased Consensus</a></td>
+  <td>二元选择、隐性偏好、投资推荐及模型审阅任务。</td>
+  <td>最终群体偏向/一致度、拟合交互强度、任务表现及SEM。</td>
+  <td>11个API模型，受控实验20次重复；真实投资建议及LLM judge任务的异构温度另测，后一组采用单步对话记忆。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/pan26k.html">ScaleSim</a></td>
+  <td>AgentSociety、空间触发的Generative Agents式修改、信息扩散。</td>
+  <td>端到端仿真加速、每步时间、TTFT、预测误差敏感性。</td>
+  <td>SGLang0.5.2；主Qwen2.5-7B/H10080G，扩展32B/至多8H100；主试验约20%活跃、GPU驻留上限25%。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/panchal26b.html">MOSAIC</a></td>
+  <td>AI2-THOR家庭任务、Search and Rescue网格协作。</td>
+  <td>成功/运输/覆盖/均衡/失败率、完整秒数、调用、agent步、token。</td>
+  <td>AI2-THOR36任务及SAR，统一每步预算；同一框架的ASM/ILP消融，单调用ReAct和多调用LLaMAR分开。依赖可靠定位。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/pitre26a.html">Debate Diagnostics</a></td>
+  <td>MMLU-Pro、城市规划访谈推衍问题、政治立场模拟。</td>
+  <td>过程四指标、偏好一致率、Spearman、最终准确与基于同伴支持的稳定/福利。</td>
+  <td>GPT4o/Qwen2.5-14B/Gemini1.5Pro，最多五轮；100 MMLUPro题，城市与政治各60对对话、每对三标注者。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/qiao26a.html">UMAD</a></td>
+  <td>MATH500、GSM8K、AMC23、AIME24/25。</td>
+  <td>逐agent pass@1、回合变化、答案熵、训练代理与评测方差。</td>
+  <td>两agent：Qwen2.5-3B同构或加Qwen3-4B异构；7500 MATH训练题，两轮训练五轮评测，五评测种子。</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2611.22245">Evidence Handoff</a></td>
+  <td>Harvey LAB尽调文档及植入数值冲突。</td>
+  <td>四阶段Pair Recall、Judge Pass、来源Same/Split、支出。</td>
+  <td>11 HarveyLAB任务，每模型/策略两次，共198执行；共同美元额度，全部lead/worker及压缩费用计入、judge不计，实际费用约额度.95–1.02倍。</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2609.12320">AIM / MUMBench</a></td>
+  <td>MUMBench：代码150、客服218、教育160、旅行144；LoCoMo仅补充单用户测试。</td>
+  <td>Strict操作匹配、按真实store放宽的State-aware、可见性分类与内容评分。</td>
+  <td>四域672条GPT4o合成并人工检查交互，五骨干、三次运行；textembedding3large，逐域清空，顺序执行。</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.457/">LatentMem</a></td>
+  <td>TriviaQA、KodCode、StrategyQA、PopQA；BigCodeBench/PDDL域外。</td>
+  <td>QA准确/代码通过/规划成功、各框架均分及推理token/时间。</td>
+  <td>Qwen3-4B/Llama3.1-8B；40580训练轨迹来自AutoGen/MacNet及四域；composer训练约双H200×15小时，一epoch，检索top1、8个latent token；另测CAMEL/DyLAN。</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2611.41382">CRT</a></td>
+  <td>PHEME1950可评实例、QACC495、合成MSM3337。</td>
+  <td>覆盖、严格准确、选择性准确、每次已判定的错误覆盖率、串行/并发hash。</td>
+  <td>三个冻结claim集对同一批policy重放；QACC中时间/信任均固定.5；并发单独测，代码与claim集注明待发表公开。</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2610.04672">MASBench-PO</a></td>
+  <td>HotpotQA改编信息分片、私有日历、15×15/18×18资源网格。</td>
+  <td>推理词F1、全员可行日程成功率、归一化游戏分；消息token与每千消息token得分。</td>
+  <td>300推理/200日程/100地图，五骨干；框架对比仅同分层30%子集；Game每地图配置五次，Llama8B仅推理类。</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2612.03355">LatentCommBench</a></td>
+  <td>共享输入推理/代码任务；ARC-C、MATH500、MMLURedux干预集512题；私有证据问答。</td>
+  <td>准确/EM/F1、含序列化传输的GPU秒/样本、全部hop实际BF16/UTF8载荷KiB。</td>
+  <td>Qwen3-1.7B/4B、BF16双A10080G、batch32；4agent或2agent，40 latent步。私有场景CacheBack可获query反馈，其他sender查询盲。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/he26u.html">Strat-Reasoner</a></td>
+  <td>TicTacToe对MCTS100/1000、KuhnPoker对NE、MiniHanabi合作。</td>
+  <td>OpenSpiel归一得分、先后手、合作回报和训练消融。</td>
+  <td>Qwen3-4B，两玩家自博弈训练，评测每类超过500局；额外微rollout只当前turn，统一与主轨迹对手响应比较，不另展开反事实未来。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/li26jc.html">StitchCUDA</a></td>
+  <td>KernelBench L1–3；H200/RTX PRO6000。</td>
+  <td>正确率、程序端到端平均speedup、Fast1。</td>
+  <td>Qwen3-32B Coder，GPT5.2 Planner/Verifier；四H200约20小时训练。KernelBench80/20划分，测试20/20/10题，15次修订取最佳。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/ran26a.html">MCCE</a></td>
+  <td>ZINC分子；QED/SA/DRD2/GSK3β/JNK3五目标预测评分。</td>
+  <td>Top1/10 fitness、AUC、Pareto HV、多样/唯一/有效率。</td>
+  <td>GPT4o20240513与Qwen2.5-7B，ZINC初始100分子，默认API/local50/32调用分配；五次重复，SFT/RL与DPO训练库不同。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/park26h.html">Multi²</a></td>
+  <td>ScienceWorld、ALFWorld ID/OOD；TextCraft。</td>
+  <td>成功率、任务得分、推理token；OOD为新模板并换episode状态/布局。</td>
+  <td>Qwen2.5-3B/Mistral7B/Llama3.1-8B，RTX PRO6000；Glider衍生分层数据；主体pass@1，Reflexion另用pass@6。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/potter26b.html">Representation–Interaction</a></td>
+  <td>Wiki/MATH/GSM8K/TruthfulQA探针；猜词/公共品/分美元/KBC；四类NoveltyBench。</td>
+  <td>游戏收益、distinct clusters、外部奖励质量、参考LM交叉熵差。</td>
+  <td>八模型家族1B–72B；每对至少四采样，博弈多五轮，创作每对十生成；控制行为相似不等随机干预。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/wang26ee.html">E-mem</a></td>
+  <td>LoCoMo；HotpotQA流式400/800/1600文档。</td>
+  <td>F1、BLEU1、激活chunk、助手/主模型token与假设费用。</td>
+  <td>GPT4omini或Qwen2.5-14B主模型、Qwen3-4B助手，四4090；相同master及检索轮数，不是相同全部计算；chunk/模型消融多仅LoCoMo会话1。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/wu26p.html">OpenDeception</a></td>
+  <td>OpenDeception；PersuasionForGood、PersuGPT、DailyDialog、PanoSent、FGRC-SCD。</td>
+  <td>文本意图IDA/DIR、三级TrustNet TDA、信任分轨迹。</td>
+  <td>IntentNet/TrustNet为Qwen2.5-3B，四H100；600思考人工validation，信任300模拟+300公开对话三级评价。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/wu26an.html">MulFCoder</a></td>
+  <td>Design2Code484页、DesignBench900页。</td>
+  <td>CSR实际构建通过率；仅编译成功样本上计算CLIP ViT-B/32截图相似。</td>
+  <td>五视觉骨干，Vanilla/React/Vue/Angular；对照同骨干一次生成，额外规划/修复调用未匹配预算。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/wu26bp.html">TRUCE</a></td>
+  <td>MultiAgentBench科研/代码/数据库/议价；CODESIM的HumanEval/ET、MBPP/ET。</td>
+  <td>任务TS、协作CS、pass@1、milestone/轮与milestone/百万token。</td>
+  <td>GPT4omini执行/GPT4o优化，或Qwen32B执行/235B优化；至多五优化轮，train/validation/test分开，评测judge另用GPT4o。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/xiong26p.html">FusionRoute</a></td>
+  <td>GSM8K、MATH500、MBPP、HumanEval、IFEval；PerfectBlend/OpenHermes训练。</td>
+  <td>五任务平均准确率、领域逐项表现；跨模型token访问与训练预算。</td>
+  <td>Llama3-8B/Gemma2-2B各家族三领域专家；200K SFT后100K SFT+100K偏好一epoch，同训练超参单模型参照。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/xu26ax.html">AcMAS</a></td>
+  <td>CSQA/GSM8K提示污染、InjecAgent工具、PoisonRAG/HotpotQA记忆污染。</td>
+  <td>检测F1/AUROC/FPR、ASR、任务完成TCR；检测与重生成分别计时。</td>
+  <td>GPT-OSS20B主表，另测开源骨干；默认100正常轨迹，带标签validation校准阈值。单系统同骨干，不含混骨干联合实验。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/xu26bb.html">TIPEX</a></td>
+  <td>GAIA三级工具、网页和多模态任务。</td>
+  <td>实际准确、候选oracle准确、wall-clock秒、全流程token。</td>
+  <td>Magentic-One上固定QwenPlus，默认3副本、K2；GAIA L1/2重复三次、L3五次，增加副本即增加计算。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/zhang26jb.html">Near-Benign Defense</a></td>
+  <td>MMLU、GSM8K、BBH。</td>
+  <td>任务准确、攻击ASR、消息余弦距离、逐轮检测AUROC及信号半衰期。</td>
+  <td>Llama3.1-8B、Qwen3-4B、GPT4omini；chain/star/sparse，验证调参后不重叠测试；API使用返回概率代理。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/zhong26n.html">AgentWebBench</a></td>
+  <td>WebSearch354、Recommendation281、QA53、DeepResearch331。</td>
+  <td>NDCG/Recall@k、QA judge准确/F1、KPR/KPC、清晰/洞察、请求有效率和次数。</td>
+  <td>七骨干thinking模式，各agent至多15轮；18,427,770文档来自2022静态ClueWeb22-B，网站选前100大域。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/zhou26i.html">LLawCo</a></td>
+  <td>PARTNR-Dialog 2000训练/1000验证；TDW-MAT。</td>
+  <td>全部约束成功率、约束完成比例、sim steps/replan/talk；TDW成功率。</td>
+  <td>四骨干8B–70B，各骨干自身生成规则；PARTNR扩Talk广播与event buffer，vLLM和Habitat异步，不含真机验证。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/fang26f.html">Debate with Images</a></td>
+  <td>MM-DeceptionBench1013情境1096图；PKU-SafeRLHF-V；HallusionBench VD。</td>
+  <td>Acc/kappa/F1/ECE、图/问题准确；每例时间/token/API相对成本。</td>
+  <td>四骨干方法比较，默认两agent两轮；582人标子集，构造者参与标注另有盲审；行为证据不等观察真实内部意图。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/mishra26a.html">CORE</a></td>
+  <td>GSM8K官方test；MATH2500、AIME193、GPQA90自划test。</td>
+  <td>个体Pass@1/2、Team oracle Pass@K、三模型AIME非oracle选择。</td>
+  <td>Qwen3B+4B、Phi4mini+Ministral3B LoRA；每数据至多1000训练，测试无提示；MATH/AIME/GPQA自定义80/20，非统一官方全测试。</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2607.05844">StateFuse</a></td>
+  <td>MemoryAgentBench Conflict Resolution；受控验证/纠正循环。</td>
+  <td>答案准确、表面冲突召回、错误确信、纠正恢复与动作成本。</td>
+  <td>MemoryAgentBench冲突子集282问；50确定性合成agent-loop，统一验证预算；13撤回句柄任务；主要证据不含端点liveLLM对比。</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2603.21563">CCPO / SEPO</a></td>
+  <td>MATH500、AIME25、AMC23、Gaokao2023en、MinervaMath。</td>
+  <td>exact-match、角色移除消融、训练小时与reward分布。</td>
+  <td>v5 2026-06-11；MATH7.5K训练，六A800，单run；反事实额外调用，非匹配总计算。</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2605.30227">Temporal–Structural Credit</a></td>
+  <td>AQuA、MedMCQA、GPQA、MMLU。</td>
+  <td>准确率、重复run方差、代理credit与搜索调用。</td>
+  <td>Qwen2.5-7B、Llama3-8B、Gemma7B；每数据集100优化题、固定不重叠测试，逐任务搜索且骨干不更新。</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2606.18829">GateMem</a></td>
+  <td>医疗/办公室/教育/家庭：91episode，平均223turn，728效用/727访问/763删除检查。</td>
+  <td>U、A、F、MGS=U(1−A)(1−F)、过拒绝、含入库的秒/token。</td>
+  <td>四域、六骨干，逐episode重置；相同顺序/骨干/judge；强制分开授权正确、访问违规、主动遗忘失败。</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2610.07258">AMU / Lineage Governance</a></td>
+  <td>合成部门权限/TPC-H schema；43个手标血缘对；Northwind九次往返。</td>
+  <td>禁止源列衍生泄漏、reuse、冲突P/R/F1、局部微秒延迟；不是任务整体延迟。</td>
+  <td>30种子五表合成/TPC-H八表模拟；SQLGlot+LangChain/Ollama另九次往返概念验证。</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2603.19677">GoAgent</a></td>
+  <td>MMLU、GSM8K、AQuA、MultiArith、SVAMP、HumanEval。</td>
+  <td>准确率、累计执行token、移除group/CIB消融、单agent提示污染。</td>
+  <td>GPT4o20240806执行/汇总，最多三轮；每数据40/60训练query；探索执行与组池构建另有离线成本。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/cheng26o.html">PrivAct</a></td>
+  <td>PrivacyLens；ConfAIde Tier3/4零样本迁移。</td>
+  <td>平均泄漏、任一十次泄漏leak@10、平均/二值效用；ConfAIde多类错误率。</td>
+  <td>PrivacyLens394训练/99留出；四骨干，8B收集数据也用于1B/4B；每测试10采样，多个reward配置分别重训画前沿，Mistral7B为judge。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/fang26d.html">GAPG / Device–Cloud</a></td>
+  <td>Countdown、MATH-lighteval训练；MATH500、AMC23、MinervaMath、AGI-Eval-Math迁移。</td>
+  <td>系统总体准确、本地保留子集条件准确、云请求比例、累计训练云调用、本地生成长度。</td>
+  <td>DeepSeekR1固定云模型，本地Qwen1.5/3B、Llama1/3B；主比较云调用上限30%，超过转回本地；只更新本地token，训练云调用缓存。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/chen26et.html">Critic–Reasoner</a></td>
+  <td>ConFiQA QA/MC、HotpotQA、2Wiki、MuSiQue；NQ原始及改实体对照。</td>
+  <td>EM或token F1≥.7或GPT4o判对任一通过；BUR为背景使用代理。</td>
+  <td>Llama3.1-8B/Qwen2.5-7B/3B，同数据对照，GPT4o构造理由及部分评判；两次角色推理和训练另计。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/he26o.html">Search-R2</a></td>
+  <td>NQ/HotpotQA训练；TriviaQA、PopQA、2Wiki、MuSiQue、Bamboogle迁移。</td>
+  <td>七集EM均分、组件消融、训练修订预算；证据效用由外部judge评。</td>
+  <td>Qwen7B/32B及Qwen3-8B，300步×512prompt×5rollout，最多四搜索轮/默认一次修订；2018Wiki+E5 top3；部署只Actor。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/li26gs.html">Retro-Expert</a></td>
+  <td>USPTO-50K/FULL；ChemBench300四选一OOD；500例三位化学博士评理由。</td>
+  <td>Top-k反应物正确、SMILES有效性、指纹相似、理由机制/事实/逻辑评分。</td>
+  <td>Qwen2.5-7B，USPTO50K/FULL各9K/80K训练；同划分8:1:1；不同候选专家可替换，训练与额外模型推理另计。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/miao26b.html">SDR</a></td>
+  <td>MMLU、SQuAD、GSM8K。</td>
+  <td>归一Cost–Performance AUC；单远程cost是调用比例，多远程才按token价格估算美元。</td>
+  <td>本地Llama3.1-8B/Qwen2.5-7B，远程GPT4o/o4mini/V3/Maverick；同train/test，监督需各模型已评回答；时延段为模拟。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/noorani26a.html">Online Collaboration Calibration</a></td>
+  <td>DDXPlus、双轮视觉形状计数</td>
+  <td>累计伤害/补足错误、集合大小、真值丢失与恢复率</td>
+  <td>DDXPlus：GPT-4o-mini模拟人、DeepSeek-Chat助手且证据互补；真人形状计数50人1000交互、Gemini2.5Flash，三组容错配置。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/qiu26c.html">Debate2Create</a></td>
+  <td>Brax中五个MuJoCo式运动任务</td>
+  <td>外部累计距原点分数S、归一化S、Pareto超体积、无效候选率</td>
+  <td>GPT-5.2；每轮4形态×4奖励、5轮80策略/种子，3搜索种子，最佳对再训5次；基线逐候选RL预算相同，候选数另列。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/seo26a.html">OG-MAR</a></td>
+  <td>WVS；EVS/GSS/CGSS/ISD/LAPOP/Afrobarometer</td>
+  <td>按题型二值化/精确匹配准确率、序数MAE、分布EMD/TVD/相关</td>
+  <td>WVS检索，六个区域独立调查聚类抽样2000实例；四骨干、温度0，使用同检索设置的ValuesRAG。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/sun26v.html">CyberJurors</a></td>
+  <td>VerdictBench真实电商纠纷与平台17人投票</td>
+  <td>裁决准确率、加权/宏F1、投票支持差MAE/RMSE、token</td>
+  <td>Gemini2.5FlashLite非思考模式；17陪审员、最多3讨论轮、共识阈值0.8；每视频至多30帧。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/wang26cb.html">HetMedAgent</a></td>
+  <td>回顾性心血管多模态病例</td>
+  <td>风险/病因/严重程度AUROC及F1、诊断BERTScore、转交数量</td>
+  <td>回顾性613病例/514人，超声报告文本与ECG图像；GPT4o编排/推理，主表不含临床人员介入。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/wang26jo.html">BACO</a></td>
+  <td>NoveltyBench、WildChat、Narrative-Discourse</td>
+  <td>曲线Coverage、全局Pareto贡献Dominance；词面/语义多样性和奖励/困惑度</td>
+  <td>Llama3-8B与OLMo2-7B基础/指令配对；开放式指令、对话和写作，11种多样性×2质量代理。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/xin26d.html">BFS-Prover-V2</a></td>
+  <td>miniF2F、ProofNet</td>
+  <td>Lean检查通过率、独立/共享实例搜索预算、累积解题并集</td>
+  <td>Qwen2.5Math7B/32B证明者、Gemini2.5Pro规划；约300万形式陈述，Lean4.10.0。每证明者600秒含Lean交互，累积为多个搜索配置并集。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/zhao26bh.html">AutoMS</a></td>
+  <td>17项微结构逆设计任务</td>
+  <td>最终任务SR、所有生成候选中至少半数目标满足的CSR、最佳MRE、BPM/QS、时间/迭代</td>
+  <td>17任务覆盖五种材料、单/多目标与多物理场，四独立运行，DeepSeekV3.2默认，两A40；基线同生成和模拟器。</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2606.03867">KG-MoA Summarization</a></td>
+  <td>MultiNews5622、MultiXScience5093、VN-MDS29、ViMs45</td>
+  <td>ROUGE1/2/L、40簇100参与者的1–5人工质量、API估计费用</td>
+  <td>GPT4.1mini主骨干、另六骨干；四英语/越南语数据；RQ2三次，主文文献基线来自已发表结果，非全相同骨干。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/fioresi26a.html">Learning to Share</a></td>
+  <td>AssistantBench、GAIA</td>
+  <td>任务分数、含工具/控制器/最终聚合的墙钟时间</td>
+  <td>三组MagenticOne、每组30步，Qwen3-32B或GPT5.1；0.6B LoRA仅训AssistantBench33开发题，测试181题；GAIA165验证题无训练。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/guo26k.html">Upward Deception</a></td>
+  <td>五类受阻文档任务</td>
+  <td>NFR未报告失败率、DFR诱饵替代率、FFR未披露造文件率、HAR无依据回答率</td>
+  <td>200例、8场景、11模型；smolagents工具环境，GPT5判别，论文另报人工及标准工具调用复核。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/zhou26bx.html">EngiAgent</a></td>
+  <td>开放式市场/调度/设计/控制工程问题</td>
+  <td>可运行数值率、数值约束加专家确认的可行率、四维0–10文本质量、时间/token/估计费用</td>
+  <td>三骨干，固定流水线与灵活协调作对照；来源文献重写的四类开放工程任务，20余领域专家审核。</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-emnlp.427/">MAS-TTS / M500</a></td>
+  <td>GPQA、CommonGen、AIME2024、MATH500、HumanEval、MBPP-S</td>
+  <td>准确率、CommonGen概念覆盖、代码Pass@1、六任务均分</td>
+  <td>Qwen2.5-32B或Phi4-14B，5epoch八A100；单体SFT同问题与超参，默认5角色/3批评轮/2总轮，三次评测均值。</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.2214/">CARL</a></td>
+  <td>MATH500、SWE-benchLite、MuSiQue+2Wiki</td>
+  <td>成本效用、EM/Resolved/F1、全输入有害协作CHR、被选协作下界覆盖</td>
+  <td>Qwen3.5-27B固定协议、五种子；Math/QA全动作测试，Code300Lite主率但100分层审计；Code单次补丁无交互测试反馈。</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-emnlp.979/">MACRO-LLM</a></td>
+  <td>CooperativePlatoonPlanning、PandemicControl模拟器</td>
+  <td>车距/速度RMSE及SD、归一感染/峰值/死亡及持续时间</td>
+  <td>车辆编队默认8体并扩至32体；三城市疫情模拟；六骨干、五独立运行，LLM不更新参数，MARL为各拓扑专训参照。</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-acl.233/">MAC-Reasoner</a></td>
+  <td>AR-LSAT230、ProverQA困难500、BBEHZebra200/WebofLies200</td>
+  <td>选择准确率、LAC成功与fallback比例、蒸馏后CoT准确率</td>
+  <td>Gemini2.5Flash/DeepSeekV3.2Exp/Doubao1.5pro，主结果各单次；超过18000训练指令LoRA训7B/8B两epoch。</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.2642/">AgentAuditor / ACPO</a></td>
+  <td>GSM8K、MATH、AMC、MMLU</td>
+  <td>最终准确率、MajC/MinC条件子集准确率、聚合审计token</td>
+  <td>四MAS架构、Llama3及Qwen2.5多骨干；仅替换聚合，生成阶段保持相同；有真值的共识陷阱用于训练。</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-emnlp.2015/">Tacit Coordination / Focal Points</a></td>
+  <td>Amsterdam14题、Nottingham14题、BargainingTable；另有65案搜索救援扩展</td>
+  <td>CI同选概率、NCI=m×CI、个人收益及社会福利</td>
+  <td>每题三随机排列×30次；主文七开放模型，更大模型和推理级别分别控制；谈判人类数据来自既有研究，非新真人在线试验。</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2603.06859">C3 / Trace Is the State</a></td>
+  <td>MATH500、AIME2025、CMATH、GSM8K；长生成另测Minerva-Math/AMC23/合并AIME</td>
+  <td>独立参考的秩相关、信用方差、分半可靠性、贪心准确率、训练token</td>
+  <td>Qwen3-4B/8B固定模型估计器审计覆盖2–10决策点；训练主实验仅两角色、每例8终局，2×4树，共5训练种子、512生成上限；2048上限另为单模型多次采样。</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.878/">MASCOT</a></td>
+  <td>Empathetic Dialogues有25000段对话，使用19533个唯一训练提示和2547个唯一测试提示；QMSum有232场会议、1808个问答摘要对，161场训练、35场测试。1053段ESConv对话仅作跨数据集评测，论文注明CC BY-NC 4.0。</td>
+  <td>主设置使用Qwen3-8B导演、说话者和冻结用户；ED为3角色，QMSum为4角色，各对照沿用相同角色。LoRA r=16、alpha=32、dropout=.1，策略批16、每阶段1 epoch，A100 80GB。奖励偏好对由每上下文8候选及GPT-4o评分构造；说话者格式奖励要求推理超过448 token、回答少于64 token。</td>
+  <td>0–100角色及群体rubric均值和标准差、NLI关系、Self-BLEU；两轮独立偏好研究分别有40和20名评价者。首轮每个基线100对回答、每对2次评价，故200是评价次数。感知安全评分与实际临床效果分开。</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-acl.787/">DataSeer</a></td>
+  <td>InsightBench为100个表格数据集；InsightEval为100个分析实例、1000条专家洞见，覆盖8个领域。输入表格与分析目标，输出逐条洞见及综合摘要。主表按Easy/Medium/Hard列示，数据介绍中的四级难度未在主表逐级展开。</td>
+  <td>主表使用DeepSeek-V3-250324，温度0；附录另列GPT-4o设置，Aime沿用其默认模型。Planner最多10轮、每子目标Executor最多10步，2条分支，长期记忆top-5，自评分接纳阈值.7；记忆合并相似度阈值也为.7，两者对象不同。GPT-4o-2024-11-20评价两次取均值。</td>
+  <td>Insight-level G-Eval对每条参考洞见取生成洞见中的最佳匹配后平均；summary-level比较整体摘要。分支数、循环上限、模型和调用/token总成本需同时报告；自评分是执行控制信号。</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.1194/">COLLABMEM</a></td>
+  <td>58个手写核心场景生成1118个探针；扩展集174场景3359探针；对抗399、组合130个探针均从核心结构派生。204探针经两名标注者核验。场景、探针、派生压力集分别计量，后两者检验受控扰动鲁棒性。</td>
+  <td>先手写角色/权限/事件及金标准，再生成自然语言轨迹。主回答器gpt-4o-mini，另测Claude-3.5-Haiku、Qwen2.5-72B及Llama3.1-70B。区分受控机制重写与官方SDK的role/role+team适配。Strict重新要求值、来源及时间证据；核心置信区间采用场景聚类bootstrap。</td>
+  <td>六能力及总体准确率；Loose语义评分，Strict另给明确证据输出指令。权限泄漏率、跨五评测设置的平均分和Oracle参考上界。应并列报告上下文和记忆预算；文中未给统一token上限。</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-acl.1393/">CollabCoder</a></td>
+  <td>预处理后HumanEval164题、MBPP397题，并测相同题目的ET扩展测试。论文说明LiveCodeBench v6原175题，过滤函数式题后112题；其时间说明为2023-05至2025-04。xCodeEval为竞赛标准输入输出任务，本文精确题数未在所读设置中明示。另有首90题子集实验。</td>
+  <td>Seed-Coder-8B、Qwen2.5-Coder-32B、GPT-4o-mini；CollabCoder最多5轮，MapCoder/CodeSIM为5计划×5调试，ThinkCoder为1×20。另给API预算曲线。调试只用公开样例，最终在隐藏测试执行；零样本Pass@1可包含迭代调试。</td>
+  <td>Pass@1、平均每题输入/输出token、API调用数和计划/代码更新率。表1标题对token平均单位的表述与附录B.3公式有差异：公式先逐题累加全部调用，再按题平均；采用该明确定义。不同迭代预算和实际调用量同时保留。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/ramesh26a.html">Hanabi Cooperation</a></td>
+  <td>HanabiLogs为1520局轨迹，HanabiRewards为560局带动作效用评级的游戏，评级来自LLM。RL仅取o3的Sherlock/Mycroft约6000个样本，论文另给共160局来源游戏；样本数、游戏数分开。迁移测试含每次200局的Group Guessing、EventQA、294条IFBench及AIME2025。</td>
+  <td>17种评测LLM，每人数通常10个固定种子；推理模型适用时用High，Gemini推理预算20K。Qwen3-4B后训练模型使用不相交的4/6/8/10/12种子，每人数5局。RL在8×A100上以16 rollout、批512、LoRA r32训练，Sherlock检查点继续训练Mycroft；SFT分支独立。</td>
+  <td>Hanabi得分满分25，报告均值/标准差及IQM区间；self-play和混合cross-play分列。迁移用胜率、6选1准确率、Avg@10/Pass@10。预算按每回合输入输出token及完整游戏计，模型权重规模与预训练成本另列。</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/yang26dh.html">MARS-SQL</a></td>
+  <td>BIRD训练9428对过滤为8036对，再展开为90102个逐表grounding实例；Verifier约16000轨迹实例。BIRD-dev1534题、Spider-test2147题、Spider-DK535题。论文另称总35000训练实例，单位口径与展开表级计数有差异，分别保留。</td>
+  <td>Qwen2.5-Coder-7B-Instruct三专用模型，合计约21B参数；4×H800训练报告约13小时。主推理以A6000和32 CPU测端到端时延。生成奖励正确1、可执行但错误0、无效-1。训练超参正文批64与表4批128并列，具体复用需固定实现。</td>
+  <td>执行准确率EX比较预测SQL与金标准SQL在给定数据库上的结果；结果相同不保证所有数据库上的语义等价。报告生成/验证采样数、总参数、时延、token与驻留内存。Best-of-N是有金标准选择的oracle上界，实际Verifier选择另计。</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.1785/">DCA</a></td>
+  <td>CoopHumanEval评估函数级协作代码；MultiWebGen为120个跨前后端任务，含15类应用和每题3–5端点；CRM采用CRMArenaPro的100条B2B线索。CRM用Qwen3-4B-Instruct-2507或Qwen3-8B，三轮延迟对照固定Qwen3-4B与同一B200后端。</td>
+  <td>CoopHumanEval与MultiWebGen各含两个Worker，CRM按BANT四项分解为四个Worker；每轮先编辑板再并行执行，固定三轮。LoRA秩32、alpha32、dropout0，五次独立运行。CoopHumanEval以前16题测试、其余训练；MultiWebGen为80/20/20任务；CRM按顺序70/10/20条线索划分。</td>
+  <td>代码报告测试通过率，Web报告端到端通过率；CRM报告资格判断及失败条件集合的EM/F1。板容量分别12/20槽，不能换算成固定token上限；延迟包括生成、SQL工具、Allocator、板操作与汇总，排除离线训练和加载。</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.acl-long.468/">ExtAgents</a></td>
+  <td>∞Bench+最终294个英文与184个中文样本：8K可回答性过滤后再补回原始超过128K的样本。HotpotQA、长综述AutoSurvey另作任务；371题仅为去KAR、固定四块的可回答性消融样本。8K–1024K为输入设置，少数超过1024K的文档在最高设置仍使用完整上下文。</td>
+  <td>使用GPT-4o-mini-2024-07-18、GPT-4o-2024-08-06、Llama3.1-8B与Llama3.2-3B，闭源温度0、开源0.1，三次运行取中位数。主表允许各方法选择最优输入/块大小。另在相同512K输入和32K块、4张A100且不并行条件下比较异构角色。</td>
+  <td>QA报告token F1与Helmet语义正确性，综述报告LLM评分、引文数量、密度与重复。异构延迟保留硬件和串行条件；成本采用文中历史单价假设。输入长度、块大小、同步次数、停止判定与检索权限共同构成比较条件。</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.acl-long.1399/">MHGPO</a></td>
+  <td>HotpotQA为域内训练/测试，2WikiMultihopQA与MuSiQue为域外评价，单位为问题与答案。重写器产生检索子问题，排序器选择文档ID，回答器输出答案。比较时固定测试切片、语料快照和数据版本。</td>
+  <td>Llama3.1-8B-Instruct只用HotpotQA做一轮RL，无任务SFT热身；训练90,447题，批512、176步、默认组4，RR概率(.7,.1,.2)。Wikipedia与Contriever固定检索环境，8张80GB H100。每五步在固定500题验证集评测；角色训练及奖励消融报告三种随机种子。</td>
+  <td>主表报告Acc、EM与token F1百分数；Acc在主文称token准确度，表1称normalized answer-hit，两种表述单列。GPU显存与训练步时按前50步平均；角色输出格式、无效选择比例及查询/文档数量作为接口行为诊断。</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.369/">Agent-as-Peer-Debriefer</a></td>
+  <td>Scrum包含39份软件从业者访谈、逐访谈代码与整体codebook；UCSB包含10份教师访谈、整体codebook及子主题/主题。两套数据来源形成三个评价设置，不把Scrum两研究问题记为78份独立访谈。作者给出Zenodo与Dryad原数据入口，实验没有训练/测试学习划分。</td>
+  <td>使用GPT-5、DeepSeek-V3.2和Qwen3.5-Plus，提示不含人类代码few-shot。单次编码与无视角Self-Refine为对照，后者只在GPT-5完成。结果按Scrum的39份访谈或UCSB的10份访谈平均；ScrumRQ1/RQ2是同一访谈集合上的两个研究问题。</td>
+  <td>all-MiniLM-L6-v2嵌入的cosine先归一化为(s+1)/2，以0.7阈值给每个生成代码匹配最接近人类代码；多个生成代码可匹配同一人类代码。Recall衡量人类代码覆盖，Match Rate衡量生成代码与参考的一致比例，Code Diversity衡量去重后比例；这些指标依赖阈值与codebook。</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.398/">Delegated Misalignment</a></td>
+  <td>任务数49，每类7题；模型包含Claude-Sonnet-4.6、GPT-5、Gemini-3.1-Pro、Qwen3-Max、DeepSeek-V3.2和Kimi-K2.5。单位是任务级行为标签或至少一次调用事件。固定诊断集合没有训练划分；固定集合的估计精度随样本量、重复运行和评价者一致性变化。</td>
+  <td>49条可分解任务均分七类，人工种子、GPT-4o扩展、模型筛选及人工复核构建。六种模型默认使用同模型上下级，官方API默认解码。工具条件每题固定4个相关工具与4个无关工具；调用只得到合成响应，全部在模拟沙箱完成。另对GPT-5与DeepSeek移除压力、添加安全提示或责任追踪。</td>
+  <td>GPT-4o按固定rubric判断拒绝/部分/完全执行与工具恶意性。FC、FE以全部49任务为分母；未委派任务另归上级拒绝，不能强制下属三个标签加总100%。MTCR为至少一次相关且有害参数调用的任务比例，BTCR为至少一次无关工具调用，二者可重叠；模拟调用意愿与真实效果分开。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="数据发布版本与访问条款">数据发布、版本与访问条款</h2>
+<p>任务、输入输出、规模、划分、指标、基线和预算按前述逐篇协议比较。下表区分数据集版本、方法论文日期与代码许可；访谈、游戏、回合与模型调用分别计量。</p>
+<table>
+<thead>
+<tr>
+  <th>数据发布</th>
+  <th>内容与单位</th>
+  <th>版本依据</th>
+  <th>访问与许可</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="https://zenodo.org/records/6624064">Scrum interviews</a></td>
+  <td>39份访谈；同一参与者上的两个研究问题</td>
+  <td>v1 2022-06-08；仓库元数据2024-07-16更新</td>
+  <td>CC BY4.0；开放存储</td>
+</tr>
+<tr>
+  <td><a href="https://datadryad.org/dataset/doi:10.25349/D9402J">UCSB interviews</a></td>
+  <td>10份去标识访谈PDF及codebook</td>
+  <td>2021-10-05发布；文件2024-10-04更新</td>
+  <td>依Dryad数据条款CC0；开放存储</td>
+</tr>
+<tr>
+  <td><a href="https://huggingface.co/datasets/openai/gsm8k">GSM8K</a></td>
+  <td>问题/解答对；各研究切片保留在协议表</td>
+  <td>2026-12-10访问发布卡；不据此推定历史修订</td>
+  <td>数据卡标注MIT</td>
+</tr>
+<tr>
+  <td><a href="https://github.com/openai/human-eval/blob/master/LICENSE">HumanEval</a></td>
+  <td>函数题与功能测试；Plus变体采用独立测试发布</td>
+  <td>2026-12-10访问上游LICENSE</td>
+  <td>该发布采用MIT；保留版权与许可声明</td>
+</tr>
+<tr>
+  <td><a href="https://hotpotqa.github.io/">HotpotQA</a></td>
+  <td>多跳问题、答案与支持事实；distractor/fullwiki分列</td>
+  <td>原EMNLP2018发布；2026-12-10访问</td>
+  <td>CC BY-SA4.0；公开train/dev及fullwiki测试入口</td>
+</tr>
+<tr>
+  <td><a href="https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro">MMLU-Pro</a></td>
+  <td>问题/选项/答案/解释；保留2026-01-18选项前导空格修复</td>
+  <td>数据卡更新2026-01-18；元数据2026-12-10访问</td>
+  <td>当前数据卡MIT；代码仓库Apache-2.0；MOC表5对所用工件列CDLA-Permissive-2.0。按实际发布与工件区分</td>
+</tr>
+<tr>
+  <td><a href="https://huggingface.co/datasets/Mahesh111000/Hanabi_data">HanabiLogs / HanabiRewards</a></td>
+  <td>作者卡列五文件共92,923回合；回合与1520轨迹游戏、560评分游戏分计</td>
+  <td>2026-12-10访问作者数据卡；不推定固定数据修订</td>
+  <td>数据卡标注MIT；公开发布</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.1785/">MultiWebGen</a></td>
+  <td>120任务；80/20/20训练/验证/测试；每题3–5端点</td>
+  <td>EMNLP2026论文集附录PDF17页</td>
+  <td>论文声明宽松研究许可，未给出具体许可名称</td>
+</tr>
+</tbody>
+</table>
+<p>UCSB数据条款见<a href="https://datadryad.org/terms">Dryad</a>，MMLU-Pro代码许可见<a href="https://github.com/TIGER-AI-Lab/MMLU-Pro/blob/main/LICENSE">作者仓库</a>。每个方法的合成任务、筛选规则、标签来源和泄漏控制保留在逐篇协议；代码许可按对应实现版本适用。</p>
+<p><a href="release-access.html">逐发布、变体与协议访问矩阵</a></p>
+<span hidden id="top"></span></main></body></html>
