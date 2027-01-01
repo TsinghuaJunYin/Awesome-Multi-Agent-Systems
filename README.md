@@ -570,6 +570,9 @@
 - **[2026-11 · first submission][CRT] Deterministic Conflict Resolution for Shared Memory in Multi-Agent LLM Systems** [arXiv 2026] [Paper](https://arxiv.org/abs/2611.41382) · [PDF](https://arxiv.org/pdf/2611.41382)
   将共享记忆的写入仲裁移到可回放中间层，允许保留未决冲突。
 
+- **[2026-11 · first submission][MixUA / CrossLearnBench] Who Remembers What? Multi-Granularity Memory Extraction for Multi-User, Multi-Agent Interaction** [arXiv 2026] [Paper](https://arxiv.org/abs/2611.10439) · [PDF](https://arxiv.org/pdf/2611.10439)
+  从各用户—agent的独立轨迹中提炼经验，按受益对象与可披露内容写入用户—agent对、用户、agent或全局范围；CrossLearnBench在既有agent任务上加入用户偏好与隐私探针。
+
 - **[2026-10 · conference month][Gated-Memory Routing] Learning What to Retain: Gated-Memory Routing for Efficient Collaboration in Multi-Agent LLM Systems** [EMNLP 2026] [Paper](https://aclanthology.org/2026.emnlp-main.1735/) · [PDF](https://aclanthology.org/2026.emnlp-main.1735.pdf)
   联合学习写入、检索、角色、模型与停止决策，用选择性执行记忆压缩协调状态；费用主要采用参数量加权token代理。
 
